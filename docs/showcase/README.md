@@ -1,5 +1,21 @@
 # YSnip 操作实录 · YSnip in action
 
+## YSnip 功能示意图 · Feature previews
+
+以下示意图使用示例内容。点击图片可查看大图。原始录屏和上游素材保留在下方各节。
+
+These illustrations use sample content. Click an image to enlarge it. The original recordings and upstream examples follow below.
+
+| 功能 / Feature | 中文界面 | English UI |
+| --- | --- | --- |
+| 截图取色 / Color picker | [![从海面取色，复制 HEX 或 HSL](stills/ysnip-color-picker.png)](stills/ysnip-color-picker.png) | [![Pick a color and copy HEX or HSL](stills/ysnip-color-picker-en.png)](stills/ysnip-color-picker-en.png) |
+| 表格识字 / Table OCR | [![识字窗口显示三站的高度和里程，点击「复制表格」后可粘贴为 Markdown](stills/ysnip-table-ocr.png)](stills/ysnip-table-ocr.png) | [![The OCR window and the Markdown table copied from a three-stop trail log](stills/ysnip-table-ocr-en.png)](stills/ysnip-table-ocr-en.png) |
+| 多码与水印 / QR codes and watermarks | [![两个二维码分别显示 GitHub 链接和 Wi-Fi 复制按钮，右侧是平铺水印设置](stills/ysnip-multi-qr.png)](stills/ysnip-multi-qr.png) | [![GitHub and Wi-Fi actions above two QR codes, with tiled watermark controls on the right](stills/ysnip-multi-qr-en.png)](stills/ysnip-multi-qr-en.png) |
+| 截图原位翻译 / In-place translation | [![蓝湾渡轮的中文译文覆盖在截图选区内，上方显示按住对比原文的提示](stills/ysnip-in-place.png)](stills/ysnip-in-place.png) | [![English ferry instructions in the selected area with a hint to hold for the original](stills/ysnip-in-place-en.png)](stills/ysnip-in-place-en.png) |
+| 输入框替换 / Translate and replace | [![在同一封邮件里按 ⌥⇧X，把选中的英文替换成中文](stills/ysnip-input-replace.png)](stills/ysnip-input-replace.png) | [![Pressing ⌥⇧X replaces the selected Chinese sentence with English in the same draft](stills/ysnip-input-replace-en.png)](stills/ysnip-input-replace-en.png) |
+| 最近截图 / Recent screenshots | [![YSnip 菜单展示三张最近截图的缩略图、时间和尺寸](stills/ysnip-recent.png)](stills/ysnip-recent.png) | [![The YSnip menu shows three recent screenshots with thumbnails, times and dimensions](stills/ysnip-recent-en.png)](stills/ysnip-recent-en.png) |
+| 暂存架与拼图 / Top Shelf and collage | [![在暂存架依次选中四张海岸插画，下方显示按顺序拼出的四格图](stills/ysnip-shelf.png)](stills/ysnip-shelf.png) | [![Four numbered illustrations on the Top Shelf and the resulting grid in selection order](stills/ysnip-shelf-en.png)](stills/ysnip-shelf-en.png) |
+
 ## 吸附、标注、打码、翻译并直投终端 · Snap, annotate, redact, translate & paste into Terminal
 
 按 **⌥A** 依次精准吸附代码块、`.env.local` 与报错卡并单击锁定整个诊断面板；快速画红框加箭头，点击「一键隐码」离线遮盖 API Key 与邮箱（保留变量名），点击「原位翻译」用 Apple 离线翻译就地译出报错内容，复制后在终端按 **⌘V** 直接贴出 PNG 文件路径供 `claude` 读取。
@@ -45,9 +61,9 @@ Both screenshot workflows start with Capture Area (default **⌥A**). **Y** uses
 
 ## 从菜单栏到沿岸图册 · From the menu bar to a coastal atlas
 
-暂存架与多图拼接已使用新版界面完整重录（侧栏按布局、样式、角标与水印、导出分组），四张沿岸地图从顶边暂存架多选直接进入拼图工作台并导出成品图册。
+以下上游实录展示如何从暂存架选中四张沿岸地图，进入拼图工作台并导出图册。
 
-The Shelf and Collage clips are freshly recorded on the latest grouped-sidebar UI, following four coastal map cards from top-edge Shelf multi-select straight into Collage Studio and final export.
+The upstream clips show how to select four coastal maps on the Shelf, arrange them in Collage Studio and export the atlas.
 
 | 操作 / Workflow | 中文界面 | English UI | 成品 / Result |
 | --- | --- | --- | --- |

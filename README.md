@@ -68,7 +68,13 @@ Release builds use `-Osize`, LLVM Outliner, and symbol stripping, with a size ch
 <a id="see-it-in-action"></a>
 ## See it in action
 
-These macOS recordings from the [upstream project](https://github.com/xy-tuoren/MSnip) show sample web pages, code and configuration files. [Full bilingual gallery](docs/showcase/README.md) · [Download the 7 translation clips (MP4s in a ZIP)](docs/showcase/outputs/translation-clips.zip?raw=true)
+The YSnip illustrations use sample content. Some recordings come from the [upstream project](https://github.com/xy-tuoren/MSnip). [Full bilingual gallery](docs/showcase/README.md) · [Download the 7 translation clips (MP4s in a ZIP)](docs/showcase/outputs/translation-clips.zip?raw=true)
+
+### Pick a color from a screenshot
+
+Select an area, click the eyedropper beside Translate, then click a pixel. Click the **HEX** or **HSL** row to copy its value.
+
+[![The YSnip eyedropper samples the sea and shows #138F7D and hsl(171, 77%, 32%)](docs/showcase/stills/ysnip-color-picker-en.png)](docs/showcase/stills/ysnip-color-picker-en.png)
 
 ### Everyday tools
 
@@ -92,13 +98,13 @@ These macOS recordings from the [upstream project](https://github.com/xy-tuoren/
       <a id="table-ocr"></a>
       <b>Table OCR to Markdown</b><br/>
       <sub>Select a table, press <code>T</code> for offline Apple Vision OCR, then click <b>Copy Table</b> to paste clean Markdown or TSV rows and columns.</sub><br/><br/>
-      <a href="docs/showcase/table-ocr-en.gif">Watch upstream demo</a>
+      <a href="docs/showcase/stills/ysnip-table-ocr-en.png"><img src="docs/showcase/stills/ysnip-table-ocr-en.png" width="100%" alt="The OCR window and the Markdown table copied from a three-stop trail log"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="multi-qr-watermark"></a>
       <b>Multi-QR pills &amp; quick watermark</b><br/>
       <sub>Frame multiple QR codes to get a compact pill above each code to open links or copy Wi-Fi credentials; the three side buttons handle corners, watermarks, and window snapping.</sub><br/><br/>
-      <a href="docs/showcase/stills/multi-qr-watermark-en.png">View upstream screenshot</a>
+      <a href="docs/showcase/stills/ysnip-multi-qr-en.png"><img src="docs/showcase/stills/ysnip-multi-qr-en.png" width="100%" alt="GitHub and Wi-Fi actions above two QR codes, with tiled watermark controls on the right"/></a>
     </td>
   </tr>
 </table>
@@ -111,13 +117,13 @@ These macOS recordings from the [upstream project](https://github.com/xy-tuoren/
       <a id="translate-in-place"></a>
       <b>Translate screenshots in place</b><br/>
       <sub>Select foreign text and press <code>Y</code> to paint Apple offline translation over the original background; hold to compare, or press <code>⌥Y</code> for <a href="docs/showcase/translate-side-by-side-en.gif">side-by-side view</a>.</sub><br/><br/>
-      <a href="docs/showcase/translate-in-place-en.gif">Watch upstream demo</a>
+      <a href="docs/showcase/stills/ysnip-in-place-en.png"><img src="docs/showcase/stills/ysnip-in-place-en.png" width="100%" alt="English ferry instructions in the selected area with a hint to hold for the original"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="input-translate-replace"></a>
       <b>Translate &amp; replace inside inputs</b><br/>
       <sub>Type in GitHub, Slack, Mail or any focused text field and press <code>⌥⇧X</code> to translate and replace right in place — zero popups, full <code>⌘Z</code> undo, clipboard untouched.</sub><br/><br/>
-      <a href="docs/showcase/input-translate-replace-en.gif">Watch upstream demo</a>
+      <a href="docs/showcase/stills/ysnip-input-replace-en.png"><img src="docs/showcase/stills/ysnip-input-replace-en.png" width="100%" alt="Pressing ⌥⇧X replaces the selected Chinese sentence with English in the same draft"/></a>
     </td>
   </tr>
   <tr>
@@ -206,13 +212,13 @@ These macOS recordings from the [upstream project](https://github.com/xy-tuoren/
       <a id="find-recent-screenshots-in-the-menu-bar"></a><a id="menu-bar"></a>
       <b>Find recent screenshots in the menu bar</b><br/>
       <sub>Hover over <b>Recent Screenshots</b> to preview thumbnails, timestamps and pixel dimensions; click one to copy it.</sub><br/><br/>
-      <a href="docs/showcase/menu-bar-en.webp">Watch upstream demo</a>
+      <a href="docs/showcase/stills/ysnip-recent-en.png"><img src="docs/showcase/stills/ysnip-recent-en.png" width="100%" alt="The YSnip menu shows three recent screenshots with thumbnails, times and dimensions"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="top-shelf"></a><a id="open-the-shelf-from-the-menu-bar"></a>
       <b>Top Shelf &amp; image collage</b><br/>
       <sub>Move the pointer to the top screen edge to slide down the Shelf, <code>⌘-click</code> cards in order, and open Collage Studio in one click. <a href="docs/showcase/outputs/coast-atlas-en.png">Finished atlas</a></sub><br/><br/>
-      <a href="docs/showcase/top-shelf-en.gif">Watch upstream demo</a>
+      <a href="docs/showcase/stills/ysnip-shelf-en.png"><img src="docs/showcase/stills/ysnip-shelf-en.png" width="100%" alt="Four numbered illustrations on the Top Shelf and the resulting grid in selection order"/></a>
     </td>
   </tr>
 </table>

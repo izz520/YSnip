@@ -68,7 +68,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
 <a id="操作实录"></a>
 ## 操作实录
 
-以下实录来自[上游项目](https://github.com/xy-tuoren/MSnip)，以网页、示例代码和配置文件演示操作。[完整双语实录](docs/showcase/README.md) · [翻译素材包（7 段 MP4）](docs/showcase/outputs/translation-clips.zip?raw=true)
+YSnip 功能示意图使用示例内容，部分实录来自[上游项目](https://github.com/xy-tuoren/MSnip)。[完整双语实录](docs/showcase/README.md) · [翻译素材包（7 段 MP4）](docs/showcase/outputs/translation-clips.zip?raw=true)
+
+### 截图取色
+
+框选后点击翻译旁的吸管，再点选区内的像素。点击 **HEX** 或 **HSL** 那一行即可复制色值。
+
+[![YSnip 从海面取色，取色卡显示 #138F7D 和 hsl(171, 77%, 32%)](docs/showcase/stills/ysnip-color-picker.png)](docs/showcase/stills/ysnip-color-picker.png)
 
 ### 常用效率功能
 
@@ -92,13 +98,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="表格识字"></a>
       <b>表格识字转 Markdown</b><br/>
       <sub>框住表格按 <code>T</code> 离线识别，点左下角「复制表格」按原行列结构粘贴为 Markdown 或 TSV。</sub><br/><br/>
-      <a href="docs/showcase/table-ocr.gif">查看上游实录</a>
+      <a href="docs/showcase/stills/ysnip-table-ocr.png"><img src="docs/showcase/stills/ysnip-table-ocr.png" width="100%" alt="识字窗口显示三站的高度和里程，点击「复制表格」后可粘贴为 Markdown"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="多码识别与水印"></a>
       <b>多码识别与快捷水印</b><br/>
       <sub>框选命中多张二维码时，每张码上方各弹出一个小气泡，可直接打开链接或复制 Wi-Fi 密码；右侧三个按钮可顺手加圆角和水印。</sub><br/><br/>
-      <a href="docs/showcase/stills/multi-qr-watermark.png">查看上游截图</a>
+      <a href="docs/showcase/stills/ysnip-multi-qr.png"><img src="docs/showcase/stills/ysnip-multi-qr.png" width="100%" alt="两个二维码分别显示 GitHub 链接和 Wi-Fi 复制按钮，右侧是平铺水印设置"/></a>
     </td>
   </tr>
 </table>
@@ -111,13 +117,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="原位翻译"></a>
       <b>截图原位翻译</b><br/>
       <sub>框住外文网页按 <code>Y</code>，Apple 离线译文自动匹配原底色覆盖在原位，按住选区对比原文；按 <code>⌥Y</code> 切到<a href="docs/showcase/translate-side-by-side.gif">双栏对照</a>。</sub><br/><br/>
-      <a href="docs/showcase/translate-in-place.gif">查看上游实录</a>
+      <a href="docs/showcase/stills/ysnip-in-place.png"><img src="docs/showcase/stills/ysnip-in-place.png" width="100%" alt="蓝湾渡轮的中文译文覆盖在截图选区内，上方显示按住对比原文的提示"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="输入框原地翻译"></a>
       <b>输入框原地翻译并替换</b><br/>
       <sub>在 GitHub、Slack、邮件或任意输入框写完母语直接按 <code>⌥⇧X</code>，零弹窗就地翻译替换；保留 <code>⌘Z</code> 撤回原文，不污染剪贴板。</sub><br/><br/>
-      <a href="docs/showcase/input-translate-replace.gif">查看上游实录</a>
+      <a href="docs/showcase/stills/ysnip-input-replace.png"><img src="docs/showcase/stills/ysnip-input-replace.png" width="100%" alt="在同一封邮件里按 ⌥⇧X，把选中的英文替换成中文"/></a>
     </td>
   </tr>
   <tr>
@@ -206,13 +212,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="从菜单栏找回最近截图"></a><a id="菜单栏入口"></a>
       <b>从菜单栏找回最近截图</b><br/>
       <sub>悬停菜单栏「最近截图」即可查看缩略图、时间与像素尺寸，单击直接复制回剪贴板。</sub><br/><br/>
-      <a href="docs/showcase/menu-bar.webp">查看上游实录</a>
+      <a href="docs/showcase/stills/ysnip-recent.png"><img src="docs/showcase/stills/ysnip-recent.png" width="100%" alt="YSnip 菜单展示三张最近截图的缩略图、时间和尺寸"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="顶部暂存架"></a><a id="从菜单栏打开暂存架"></a>
       <b>顶部暂存架与拼图</b><br/>
       <sub>鼠标移到屏幕顶边呼出暂存架，按住 <code>⌘</code> 依次点选卡片排好顺序，一键送进拼图工作台。<a href="docs/showcase/outputs/coast-atlas.png">查看成品图册</a></sub><br/><br/>
-      <a href="docs/showcase/top-shelf.gif">查看上游实录</a>
+      <a href="docs/showcase/stills/ysnip-shelf.png"><img src="docs/showcase/stills/ysnip-shelf.png" width="100%" alt="在暂存架依次选中四张海岸插画，下方显示按顺序拼出的四格图"/></a>
     </td>
   </tr>
 </table>
