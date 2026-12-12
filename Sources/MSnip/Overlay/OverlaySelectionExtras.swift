@@ -30,7 +30,7 @@ final class OverlaySidePillsView: NSView {
         super.init(frame: NSRect(origin: .zero, size: Self.viewSize))
         wantsLayer = true
         layer?.masksToBounds = false
-        layer?.shadowColor = NSColor(srgbRed: 0.04, green: 0.08, blue: 0.16, alpha: 1.0).cgColor
+        layer?.shadowColor = NSColor.black.cgColor
         layer?.shadowOpacity = 0.16
         layer?.shadowRadius = 7
         layer?.shadowOffset = CGSize(width: 0, height: 2)
@@ -530,7 +530,7 @@ final class OverlayCornerSliderView: NSView, NSTextFieldDelegate {
         super.init(frame: NSRect(origin: .zero, size: Self.barSize))
         wantsLayer = true
         layer?.masksToBounds = false
-        layer?.shadowColor = NSColor(srgbRed: 0.04, green: 0.08, blue: 0.16, alpha: 1.0).cgColor
+        layer?.shadowColor = NSColor.black.cgColor
         layer?.shadowOpacity = 0.16
         layer?.shadowRadius = 8
         layer?.shadowOffset = CGSize(width: 0, height: 3)
@@ -565,7 +565,7 @@ final class OverlayCornerSliderView: NSView, NSTextFieldDelegate {
         let pct = Int((ratio * 100).rounded())
         percentField.textColor = isEditingInput
             ? MSnipUITheme.inkPrimary
-            : (pct > 0 ? MSnipUITheme.accent : MSnipUITheme.inkSecondary)
+            : (pct > 0 ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary)
         percentField.placeholderAttributedString = NSAttributedString(
             string: "0",
             attributes: [.font: NSFont.monospacedDigitSystemFont(ofSize: 11.5, weight: .semibold), .foregroundColor: MSnipUITheme.inkMuted]
@@ -693,7 +693,7 @@ final class OverlayCornerSliderView: NSView, NSTextFieldDelegate {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 9.0)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
 
         let cy = bounds.height * 0.5, trackH: CGFloat = 5.0, trackW = trackMaxX - trackMinX
         let trackRect = CGRect(x: trackMinX, y: round(cy - trackH * 0.5), width: trackW, height: trackH)

@@ -394,27 +394,15 @@ private final class ShelfClotheslineView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let isDark = GeekTheme.isDark
 
-        // 1) 柔和毛玻璃润色层：浅色下清透乳白不发灰，深色下沉稳深炭有层次
-        let tint = isDark
-            ? NSColor(srgbRed: 0.11, green: 0.12, blue: 0.15, alpha: 0.62)
-            : NSColor(srgbRed: 0.97, green: 0.975, blue: 0.985, alpha: 0.72)
-        ctx.setFillColor(tint.cgColor)
+        ctx.setFillColor(GeekTheme.cardBg.cgColor)
         ctx.fill(bounds)
 
-        // 2) 内圈 0.75pt 光学镜面细边（接近 macOS 控制中心 / Raycast 质感）
-        let inner = bounds.insetBy(dx: 0.9, dy: 0.9)
-        let innerPath = CGPath(roundedRect: inner, cornerWidth: 13.2, cornerHeight: 13.2, transform: nil)
-        ctx.setStrokeColor((isDark ? NSColor.white.withAlphaComponent(0.11) : NSColor.white.withAlphaComponent(0.62)).cgColor)
-        ctx.setLineWidth(0.75)
-        ctx.addPath(innerPath); ctx.strokePath()
-
-        // 3) 右侧实用工具列精致竖向分割线
         if dividerX > 10 && dividerX < bounds.width - 10 {
             ctx.setFillColor((isDark ? NSColor.white.withAlphaComponent(0.10) : NSColor.black.withAlphaComponent(0.08)).cgColor)
             ctx.fill(CGRect(x: floor(dividerX) + 0.5, y: 11, width: 1, height: bounds.height - 22))
         }
 
-        // 4) 拖入文件/文字时的虚线高亮反馈
+        // 拖入文件/文字时的虚线高亮反馈
         guard isDragTargeted else { return }
         let r = bounds.insetBy(dx: 2.5, dy: 2.5)
         let path = CGPath(roundedRect: r, cornerWidth: 12, cornerHeight: 12, transform: nil)
@@ -473,9 +461,7 @@ extension ShelfPanelController {
         panel?.appearance = app
         effectView?.appearance = app
         effectView?.layer?.borderColor = (isDark ? NSColor.white.withAlphaComponent(0.16) : NSColor.black.withAlphaComponent(0.12)).cgColor
-        emptyLabel?.textColor = isDark
-            ? NSColor(srgbRed: 0.52, green: 0.57, blue: 0.65, alpha: 1.0)
-            : NSColor(srgbRed: 0.44, green: 0.49, blue: 0.56, alpha: 1.0)
+        emptyLabel?.textColor = GeekTheme.inkSecondary
         if let rootView { ResultWindowChrome.invalidateSubtree(rootView) }
     }
 

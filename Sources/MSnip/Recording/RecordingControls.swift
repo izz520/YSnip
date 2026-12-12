@@ -26,7 +26,7 @@ final class RecordingControlBarView: NSView {
     static let shadowPad: CGFloat = 12
     private static let outerPad: CGFloat = 7
     private static let btnH: CGFloat = 30
-    private static let btnRadius: CGFloat = 7.5
+    private static let btnRadius: CGFloat = 8
     private static let coral = NSColor(srgbRed: 0.93, green: 0.21, blue: 0.31, alpha: 1.0)
 
     var onAction: ((Action) -> Void)?
@@ -146,18 +146,18 @@ final class RecordingControlBarView: NSView {
             let nowW = max(94, ceil(GeekTheme.measureTextWidth(L("立即开始"), font: NSFont.systemFont(ofSize: 12.0, weight: .semibold)) + 28))
             let nowRect = CGRect(x: x, y: y, width: nowW, height: h)
             list.append(HitSlot(rect: nowRect, tip: L("跳过倒计时立即开始录制 (↩)"), action: .startRecording) { ctx, rect, hov in
-                MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: rect, radius: Self.btnRadius, color: MSnipUITheme.danger, hovered: hov)
+                MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: rect, radius: Self.btnRadius, recording: true, hovered: hov)
                 Self.drawIconAndLabel(symbol: "play.fill", symPt: 9.5, text: L("立即开始"), in: rect, color: .white)
             })
             x += nowW + 6
-            list.append(iconSlot(x: &x, y: y, symbol: "xmark", tip: L("取消录制 (Esc)"), tint: MSnipUITheme.inkSecondary, filledBg: true, action: .cancel))
+            list.append(iconSlot(x: &x, y: y, symbol: "xmark", tip: L("取消录制 (Esc)"), tint: MSnipUITheme.danger, filledBg: true, action: .cancel))
         } else if !isRecording {
             for fmt in RecordingFormat.allCases {
                 let active = (format == fmt)
                 let r = CGRect(x: x, y: y, width: 46, height: h)
                 list.append(HitSlot(rect: r, tip: L("切换为 %@ 格式", fmt.badgeTitle), action: .selectFormat(fmt)) { ctx, rect, hov in
                     ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: active, hovered: hov)
-                    Self.drawOpticalLabel(fmt.badgeTitle, in: rect, font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold), color: active ? MSnipUITheme.accent : MSnipUITheme.inkSecondary)
+                    Self.drawOpticalLabel(fmt.badgeTitle, in: rect, font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold), color: active ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary)
                 })
                 x += 48
             }
@@ -173,11 +173,11 @@ final class RecordingControlBarView: NSView {
             let recW = max(96, ceil(GeekTheme.measureTextWidth(L("开始录制"), font: NSFont.systemFont(ofSize: 12.0, weight: .semibold)) + 28))
             let recRect = CGRect(x: x, y: y, width: recW, height: h)
             list.append(HitSlot(rect: recRect, tip: L("开始录制选区画面 (↩)"), action: .startRecording) { ctx, rect, hov in
-                MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: rect, radius: Self.btnRadius, color: MSnipUITheme.danger, hovered: hov)
+                MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: rect, radius: Self.btnRadius, recording: true, hovered: hov)
                 Self.drawDotAndLabel(text: L("开始录制"), in: rect, color: .white)
             })
             x += recW + 6
-            list.append(iconSlot(x: &x, y: y, symbol: "xmark", tip: L("取消 (Esc)"), tint: MSnipUITheme.inkSecondary, filledBg: true, action: .cancel))
+            list.append(iconSlot(x: &x, y: y, symbol: "xmark", tip: L("取消 (Esc)"), tint: MSnipUITheme.danger, filledBg: true, action: .cancel))
         } else {
             let timerW = ceil(("00:00" as NSString).size(withAttributes: [.font: NSFont.monospacedDigitSystemFont(ofSize: 12.5, weight: .semibold)]).width)
             let divX = round(pad + 12 + 12 + 7 + timerW + 7 + tagW + 10)
@@ -200,7 +200,7 @@ final class RecordingControlBarView: NSView {
             let okRect = CGRect(x: x, y: y, width: okW, height: h)
             list.append(HitSlot(rect: okRect, tip: L("完成并复制 %@ 到剪贴板 (↩)", format.badgeTitle), action: .finishCopy) { ctx, rect, hov in
                 MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: rect, radius: Self.btnRadius, hovered: hov)
-                Self.drawIconAndLabel(symbol: "checkmark", symPt: 10.5, text: L("完成"), in: rect, color: .white)
+                Self.drawIconAndLabel(symbol: "checkmark", symPt: 10.5, text: L("完成"), in: rect, color: MSnipUITheme.primaryInk)
             })
             x += okW
         }
@@ -234,16 +234,10 @@ final class RecordingControlBarView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let pad = Self.shadowPad
         let barRect = bounds.insetBy(dx: pad, dy: pad)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -4), blur: 10, color: NSColor.black.withAlphaComponent(0.20).cgColor)
-        ctx.setFillColor(MSnipUITheme.cardBg.cgColor)
-        ctx.addPath(CGPath(roundedRect: barRect, cornerWidth: 12.0, cornerHeight: 12.0, transform: nil))
-        ctx.fillPath()
-        ctx.restoreGState()
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: barRect, radius: 12.0)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: barRect)
 
         if isEncoding {
-            Self.drawOpticalLabel(L("正在封装 %@…", format.badgeTitle), in: barRect, font: NSFont.systemFont(ofSize: 12.5, weight: .semibold), color: MSnipUITheme.accent)
+            Self.drawOpticalLabel(L("正在封装 %@…", format.badgeTitle), in: barRect, font: NSFont.systemFont(ofSize: 12.5, weight: .semibold), color: MSnipUITheme.inkPrimary)
             return
         }
 

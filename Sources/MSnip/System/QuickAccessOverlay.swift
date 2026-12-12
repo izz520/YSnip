@@ -346,9 +346,7 @@ final class QuickAccessCardView: NSView, NSDraggingSource {
 
     func syncProgressColors() {
         let isDark = GeekTheme.isDark
-        let accent = isDark
-            ? NSColor(srgbRed: 0.310, green: 0.565, blue: 1.000, alpha: 0.85)
-            : NSColor(srgbRed: 0.047, green: 0.431, blue: 0.953, alpha: 0.85)
+        let accent = MSnipUITheme.accent.withAlphaComponent(0.85)
         progressTrack.backgroundColor = (isDark ? NSColor.white.withAlphaComponent(0.10) : NSColor.black.withAlphaComponent(0.08)).cgColor
         progressFill.backgroundColor = accent.cgColor
     }
@@ -448,8 +446,7 @@ final class QuickAccessCardView: NSView, NSDraggingSource {
         let c = cardRect(), path = CGPath(roundedRect: c, cornerWidth: 12.5, cornerHeight: 12.5, transform: nil)
 
         ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -5), blur: 14, color: NSColor.black.withAlphaComponent(isDark ? 0.42 : 0.16).cgColor)
-        ctx.setFillColor((isDark ? NSColor(srgbRed: 0.115, green: 0.125, blue: 0.155, alpha: 1.0) : NSColor(srgbRed: 0.985, green: 0.988, blue: 0.996, alpha: 1.0)).cgColor)
+        ctx.setFillColor(MSnipUITheme.cardBg.cgColor)
         ctx.addPath(path); ctx.fillPath()
         ctx.restoreGState()
 
@@ -459,7 +456,7 @@ final class QuickAccessCardView: NSView, NSDraggingSource {
         ctx.restoreGState()
 
         drawThumbnailStage(in: ctx, isDark: isDark)
-        drawActionButtons(in: ctx, isDark: isDark)
+        drawActionButtons(in: ctx)
     }
 
     private func drawThumbnailStage(in ctx: CGContext, isDark: Bool) {
@@ -478,9 +475,7 @@ final class QuickAccessCardView: NSView, NSDraggingSource {
             ctx.interpolationQuality = .high; ctx.draw(cg, in: dst)
             ctx.restoreGState()
         } else {
-            let mutedTint = isDark
-                ? NSColor(srgbRed: 0.52, green: 0.57, blue: 0.65, alpha: 1.0)
-                : NSColor(srgbRed: 0.42, green: 0.47, blue: 0.55, alpha: 1.0)
+            let mutedTint = MSnipUITheme.inkMuted
             GeekTheme.drawSymbol(isMediaFile ? "film" : "photo", pointSize: 22, weight: .light, in: tr, alpha: 0.65, tint: mutedTint)
         }
         if hoveredThumb {
@@ -510,32 +505,20 @@ final class QuickAccessCardView: NSView, NSDraggingSource {
         ctx.restoreGState()
     }
 
-    private func drawActionButtons(in ctx: CGContext, isDark: Bool) {
+    private func drawActionButtons(in ctx: CGContext) {
         let rects = actionRects()
-        let accent = isDark
-            ? NSColor(srgbRed: 0.310, green: 0.565, blue: 1.000, alpha: 1.0)
-            : NSColor(srgbRed: 0.047, green: 0.431, blue: 0.953, alpha: 1.0)
-        let normalFg = isDark
-            ? NSColor(srgbRed: 0.949, green: 0.961, blue: 0.980, alpha: 1.0)
-            : NSColor(srgbRed: 0.102, green: 0.125, blue: 0.173, alpha: 1.0)
-        let normalBg = isDark
-            ? NSColor.white.withAlphaComponent(0.10)
-            : NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.065)
-        let normalBorder = isDark
-            ? NSColor.white.withAlphaComponent(0.08)
-            : NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.075)
         for (idx, def) in actionButtons.enumerated() {
             let r = rects[idx], hov = (hoveredActionIdx == idx)
-            let p = CGPath(roundedRect: r, cornerWidth: 7, cornerHeight: 7, transform: nil)
+            let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
             ctx.saveGState()
-            let bg: NSColor = hov ? accent : normalBg
+            let bg: NSColor = hov ? GeekTheme.primary : GeekTheme.controlBg
             ctx.setFillColor(bg.cgColor); ctx.addPath(p); ctx.fillPath()
             if !hov {
-                ctx.setStrokeColor(normalBorder.cgColor); ctx.setLineWidth(0.6)
-                ctx.addPath(CGPath(roundedRect: r.insetBy(dx: 0.3, dy: 0.3), cornerWidth: 7, cornerHeight: 7, transform: nil))
+                ctx.setStrokeColor(GeekTheme.border.cgColor); ctx.setLineWidth(0.6)
+                ctx.addPath(CGPath(roundedRect: r.insetBy(dx: 0.3, dy: 0.3), cornerWidth: 8, cornerHeight: 8, transform: nil))
                 ctx.strokePath()
             }
-            let fg: NSColor = hov ? .white : normalFg
+            let fg: NSColor = hov ? GeekTheme.primaryInk : GeekTheme.inkPrimary
             let font = NSFont.systemFont(ofSize: 10.6, weight: .medium)
             let tw = GeekTheme.measureTextWidth(def.title, font: font), symW: CGFloat = 12, gap: CGFloat = 3
             let startX = r.midX - (symW + gap + tw) * 0.5

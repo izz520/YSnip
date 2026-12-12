@@ -235,8 +235,8 @@ private final class ShelfCardOverlayView: NSView {
         if let order = selectionOrder {
             let badge = CGRect(x: 5, y: 5, width: 17, height: 17)
             ctx.saveGState()
-            ctx.setFillColor(GeekTheme.accent.cgColor); ctx.fillEllipse(in: badge)
-            GeekTheme.drawText("\(order)", in: badge, font: .monospacedDigitSystemFont(ofSize: 9.5, weight: .bold), color: .white, align: .center)
+            ctx.setFillColor(GeekTheme.primary.cgColor); ctx.fillEllipse(in: badge)
+            GeekTheme.drawText("\(order)", in: badge, font: .monospacedDigitSystemFont(ofSize: 9.5, weight: .bold), color: GeekTheme.primaryInk, align: .center)
             ctx.restoreGState()
         }
 
@@ -244,14 +244,14 @@ private final class ShelfCardOverlayView: NSView {
             let (pill, slots) = actionSlots()
             let pillPath = CGPath(roundedRect: pill, cornerWidth: 6, cornerHeight: 6, transform: nil)
             ctx.saveGState()
-            ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.09, blue: 0.12, alpha: 0.82).cgColor)
+            ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
             ctx.addPath(pillPath); ctx.fillPath()
             ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.20).cgColor)
             ctx.setLineWidth(0.6); ctx.addPath(pillPath); ctx.strokePath()
             for btn in slots {
                 if hoveredBtn == btn.tag {
                     let hi = CGPath(roundedRect: btn.rect.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 4.5, cornerHeight: 4.5, transform: nil)
-                    ctx.setFillColor((btn.danger ? NSColor.systemRed : GeekTheme.accent).withAlphaComponent(0.94).cgColor)
+                    ctx.setFillColor((btn.danger ? GeekTheme.danger : GeekTheme.accent).withAlphaComponent(0.94).cgColor)
                     ctx.addPath(hi); ctx.fillPath()
                 }
                 ToolbarView.drawSymbol(btn.sym, in: btn.rect.insetBy(dx: 1.5, dy: 1.5), alpha: 0.98, tint: .white)
@@ -504,9 +504,9 @@ final class ShelfActionRailView: NSView {
         if active || hovered || pressed {
             let fill: NSColor
             if active {
-                fill = GeekTheme.accent.withAlphaComponent(pressed ? 0.95 : 0.88)
+                fill = MSnipUITheme.toolbarHover
             } else if danger && hovered {
-                fill = NSColor.systemRed.withAlphaComponent(pressed ? 0.24 : 0.14)
+                fill = GeekTheme.danger.withAlphaComponent(pressed ? 0.24 : 0.14)
             } else {
                 fill = isDark
                     ? NSColor.white.withAlphaComponent(pressed ? 0.18 : 0.11)
@@ -516,8 +516,8 @@ final class ShelfActionRailView: NSView {
             ctx.addPath(path); ctx.fillPath()
         }
         let tint: NSColor = active
-            ? .white
-            : (danger && hovered ? .systemRed : (isDark ? NSColor.white.withAlphaComponent(0.80) : NSColor(white: 0.22, alpha: 0.86)))
+            ? GeekTheme.accent
+            : (danger && hovered ? GeekTheme.danger : (isDark ? NSColor.white.withAlphaComponent(0.80) : NSColor(white: 0.22, alpha: 0.86)))
         GeekTheme.drawSymbol(symbol, pointSize: 10.5, weight: .semibold, in: r, alpha: 0.96, tint: tint)
     }
 
@@ -530,9 +530,9 @@ final class ShelfActionRailView: NSView {
         let stroke: NSColor
         let fg: NSColor
         if accented {
-            fill = GeekTheme.accent.withAlphaComponent(pressed ? 0.96 : (hovered ? 0.92 : 0.86))
-            stroke = GeekTheme.accent.withAlphaComponent(0.95)
-            fg = .white
+            fill = pressed || hovered ? GeekTheme.primaryHover : GeekTheme.primary
+            stroke = fill
+            fg = GeekTheme.primaryInk
         } else {
             fill = isDark
                 ? NSColor.white.withAlphaComponent(pressed ? 0.16 : (hovered ? 0.12 : 0.07))

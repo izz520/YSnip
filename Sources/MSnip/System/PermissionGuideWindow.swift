@@ -6,7 +6,7 @@ import MSnipCore
 
 /// ChatGPT 风格权限引导主控制器：
 /// 1. 独立权限总览面板：双圆角卡片（屏幕录制 / 辅助功能），主次按钮随授权进度自动切换；
-/// 2. 点击「允许」跳转「系统设置」后，无缝切换为吸附在列表下方的 ChatGPT 拖拽条与蓝白弹跳箭头。
+/// 2. 点击「允许」跳转「系统设置」后，无缝切换为吸附在列表下方的 ChatGPT 拖拽条与弹跳箭头。
 @MainActor
 final class PermissionGuideController: NSObject, NSWindowDelegate, ReleasableWindowOwner {
     var onWindowClosed: (() -> Void)?
@@ -450,26 +450,24 @@ private final class PillControl: NSView {
         case .subtleButton:
             labelField.textColor = .labelColor
         case .primaryButton:
-            labelField.textColor = .white
+            labelField.textColor = GeekTheme.primaryInk
         case .grantedBadge:
-            labelField.textColor = .systemGreen
+            labelField.textColor = GeekTheme.emeraldInk
         }
         needsDisplay = true
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        let path = NSBezierPath(roundedRect: bounds, xRadius: 7, yRadius: 7)
+        let path = NSBezierPath(roundedRect: bounds, xRadius: 8, yRadius: 8)
         let bgColor: NSColor
         switch style {
         case .subtleButton:
             let alpha: CGFloat = isPressed ? 0.20 : (isHovered ? 0.14 : 0.09)
             bgColor = NSColor.labelColor.withAlphaComponent(alpha)
         case .primaryButton:
-            let base = NSColor.controlAccentColor
-            bgColor = isPressed ? (base.blended(withFraction: 0.18, of: .black) ?? base)
-                : (isHovered ? (base.blended(withFraction: 0.10, of: .white) ?? base) : base)
+            bgColor = isPressed || isHovered ? GeekTheme.primaryHover : GeekTheme.primary
         case .grantedBadge:
-            bgColor = NSColor.systemGreen.withAlphaComponent(0.15)
+            bgColor = GeekTheme.emeraldSoft
         }
         bgColor.setFill()
         path.fill()
@@ -543,7 +541,7 @@ final class CircleIconButton: NSView {
     }
 }
 
-/// 权限类型图标徽章（复刻 ChatGPT SkyPermissions 的屏幕录制取景框与辅助功能蓝圆徽章）
+/// 权限类型图标徽章（复刻 ChatGPT SkyPermissions 的屏幕录制取景框与辅助功能圆形徽章）
 private final class PermissionBadgeView: NSView {
     enum Kind {
         case screenRecording
@@ -567,7 +565,7 @@ private final class PermissionBadgeView: NSView {
         case .accessibility:
             symbolView.image = MSnipUITheme.systemSymbol("figure.arms.open")
             symbolView.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 13, weight: .bold)
-            symbolView.contentTintColor = .white
+            symbolView.contentTintColor = GeekTheme.primaryInk
         }
         addSubview(symbolView)
 
@@ -588,12 +586,9 @@ private final class PermissionBadgeView: NSView {
             bg.fill()
         case .accessibility:
             let circleRect = bounds.insetBy(dx: 1.5, dy: 1.5)
-            let grad = NSGradient(
-                starting: NSColor(srgbRed: 0.14, green: 0.62, blue: 1.0, alpha: 1.0),
-                ending: NSColor(srgbRed: 0.0, green: 0.45, blue: 0.96, alpha: 1.0)
-            )
-            grad?.draw(in: NSBezierPath(ovalIn: circleRect), angle: -90)
-            NSColor.white.withAlphaComponent(0.88).setStroke()
+            GeekTheme.primary.setFill()
+            NSBezierPath(ovalIn: circleRect).fill()
+            GeekTheme.primaryInk.withAlphaComponent(0.88).setStroke()
             let ring = NSBezierPath(ovalIn: circleRect.insetBy(dx: 2.0, dy: 2.0))
             ring.lineWidth = 1.1
             ring.stroke()
@@ -652,12 +647,11 @@ private final class PermissionRowView: NSView {
     required convenience init?(coder: NSCoder) { fatalError() }
 
     override func draw(_ dirtyRect: NSRect) {
-        let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
-        let path = NSBezierPath(roundedRect: r, xRadius: 10, yRadius: 10)
-        (isDark ? NSColor.white.withAlphaComponent(0.05) : NSColor.black.withAlphaComponent(0.025)).setFill()
+        let path = NSBezierPath(roundedRect: r, xRadius: 14, yRadius: 14)
+        GeekTheme.cardBg.setFill()
         path.fill()
-        (isDark ? NSColor.white.withAlphaComponent(0.11) : NSColor.black.withAlphaComponent(0.09)).setStroke()
+        GeekTheme.border.setStroke()
         path.lineWidth = 1.0
         path.stroke()
     }

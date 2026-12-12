@@ -195,21 +195,18 @@ final class TextTranslateModeBar: NSView {
             let active = (mode == selectedMode)
             if active {
                 let pill = CGPath(roundedRect: rect, cornerWidth: 4.0, cornerHeight: 4.0, transform: nil)
-                ctx.setFillColor(ResultTheme.cardSolid.cgColor)
+                ctx.setFillColor(ResultTheme.primary.cgColor)
                 ctx.addPath(pill); ctx.fillPath()
-                ctx.setStrokeColor(ResultTheme.borderStrong.cgColor)
-                ctx.setLineWidth(0.75)
-                ctx.addPath(pill); ctx.strokePath()
             } else if hoveredIndex == i {
                 let pill = CGPath(roundedRect: rect, cornerWidth: 4.0, cornerHeight: 4.0, transform: nil)
-                ctx.setFillColor(ResultTheme.activeSoftFill.withAlphaComponent(0.35).cgColor)
+                ctx.setFillColor(ResultTheme.hoverFill.cgColor)
                 ctx.addPath(pill); ctx.fillPath()
             }
             GeekTheme.drawText(
                 mode.title,
                 in: rect.insetBy(dx: 2, dy: 0),
                 font: .systemFont(ofSize: 10.5, weight: active ? .semibold : .medium),
-                color: active ? ResultTheme.accent : ResultTheme.inkSecondary,
+                color: active ? ResultTheme.primaryInk : ResultTheme.inkSecondary,
                 align: .center
             )
         }
@@ -238,7 +235,7 @@ final class DictionaryCardView: NSView {
     override init(frame frameRect: NSRect) {
         headwordLabel = ResultWindowChrome.makeLabel("", size: 11, weight: .semibold, color: ResultTheme.inkPrimary)
         headwordLabel.lineBreakMode = .byTruncatingTail
-        phoneticLabel = ResultWindowChrome.makeLabel("", size: 10.5, weight: .regular, color: ResultTheme.accent)
+        phoneticLabel = ResultWindowChrome.makeLabel("", size: 10.5, weight: .regular, color: ResultTheme.inkSecondary)
         phoneticLabel.lineBreakMode = .byTruncatingTail
         speakBtn = OCRPillButton(title: "", symbol: "speaker.wave.2", height: 18)
         dismissBtn = OCRPillButton(title: "", symbol: "xmark", height: 18)
@@ -378,7 +375,7 @@ final class TranslationResultCardView: NSView, NSViewToolTipOwner {
         self.profileID = profileID
         self.isParallelCard = isParallel
 
-        titleLabel = Self.makeHeaderLabel(title, size: 10.5, weight: .semibold, color: ResultTheme.accent)
+        titleLabel = Self.makeHeaderLabel(title, size: 10.5, weight: .semibold, color: ResultTheme.inkSecondary)
         badgeLabel = Self.makeHeaderLabel("", size: 10, weight: .medium, color: ResultTheme.inkMuted)
 
         speakBtn = OCRPillButton(title: "", symbol: "speaker.wave.2", height: 18)

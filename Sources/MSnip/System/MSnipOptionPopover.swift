@@ -247,7 +247,7 @@ final class MSnipOptionPopover: NSObject, NSPopoverDelegate, NSTableViewDataSour
         let root = OptionPopoverRootView(frame: NSRect(x: 0, y: 0, width: popoverWidth, height: totalH))
         root.autoresizesSubviews = false
         root.wantsLayer = true
-        root.layer?.backgroundColor = ResultTheme.cgColor(isDark ? GeekTheme.cardBg : MSnipUITheme.cardSolid, dark: isDark)
+        root.layer?.backgroundColor = ResultTheme.cgColor(MSnipUITheme.menuBg, dark: isDark)
         vc.view = root
 
         buildContent(in: root)
@@ -467,9 +467,7 @@ final class MSnipOptionPopover: NSObject, NSPopoverDelegate, NSTableViewDataSour
         guard let badge = headerBadgeLabel, let cap = maxSelectionCount else { return }
         let count = allItems.filter(\.isSelected).count
         badge.stringValue = "\(count)/\(cap)"
-        badge.textColor = count >= 2
-            ? (isDark ? GeekTheme.accent : MSnipUITheme.accent)
-            : (isDark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted)
+        badge.textColor = count >= 2 ? MSnipUITheme.inkPrimary : MSnipUITheme.inkMuted
     }
 
     /// 选中条目或触发底部动作时立即收起，避免 150ms 淡出期间父窗口重排带动子弹窗跳位

@@ -228,11 +228,11 @@ final class HotKeyConflictPopover: NSObject, NSPopoverDelegate, NSTextFieldDeleg
         if !cfg.hotKeysEnabled {
             summaryLabel.setTextWithTooltip(L("全局热键总开关已关闭 · 扫描于 %@", timeStr), color: GeekTheme.inkSecondary)
         } else if priorityActive && conflictCount > 0 {
-            summaryLabel.setTextWithTooltip(L("⚡ 已强制优先接管 %@ 项外部冲突 · 扫描于 %@", conflictCount, timeStr), color: GeekTheme.accent)
+            summaryLabel.setTextWithTooltip(L("⚡ 已强制优先接管 %@ 项外部冲突 · 扫描于 %@", conflictCount, timeStr), color: GeekTheme.inkSecondary)
         } else if conflictCount > 0 {
             summaryLabel.setTextWithTooltip(L("发现 %@ 项冲突/预警 · 扫描于 %@（共 %@ 系统 / %@ 应用）", conflictCount, timeStr, snap.systemEntries.count, snap.runningAppEntries.count), color: GeekTheme.amber)
         } else {
-            summaryLabel.setTextWithTooltip(L("✓ 全部已设热键零冲突 · 扫描于 %@（已核验 %@ 项）", timeStr, snap.systemEntries.count + snap.runningAppEntries.count), color: GeekTheme.emerald)
+            summaryLabel.setTextWithTooltip(L("✓ 全部已设热键零冲突 · 扫描于 %@（已核验 %@ 项）", timeStr, snap.systemEntries.count + snap.runningAppEntries.count), color: GeekTheme.emeraldInk)
         }
 
         let showSearch = (activeTab == 2 || activeTab == 3)
@@ -326,7 +326,7 @@ extension HotKeyConflictPopover {
             let isOverridden = priorityActive && top != nil && top?.owner != "MSnip"
             let dotCol: NSColor = (!cfg.hotKeysEnabled || combo == nil)
                 ? GeekTheme.inkMuted
-                : (isOverridden ? GeekTheme.accent : (top == nil ? GeekTheme.emerald : (top!.severity == .blocking ? GeekTheme.danger : GeekTheme.amber)))
+                : (isOverridden ? GeekTheme.inkSecondary : (top == nil ? GeekTheme.emeraldInk : (top!.severity == .blocking ? GeekTheme.danger : GeekTheme.amber)))
             let subText: String = (!cfg.hotKeysEnabled || combo == nil)
                 ? (combo == nil ? L("未启用全局绑定") : L("全局热键总开关已关闭"))
                 : (isOverridden ? L("⚡ 已由 MSnip 优先接管（压过：%@）", top!.detailMessage) : (top?.detailMessage ?? L("无冲突 · 可放心使用")))
@@ -406,7 +406,7 @@ extension HotKeyConflictPopover {
 
                 let tag = NSTextField(labelWithString: hitOwn ? L("冲突中") : entry.sourceKind.badgeTitle)
                 tag.font = .systemFont(ofSize: 11.0, weight: (hitOwn || entry.sourceKind == .appConfigLive) ? .semibold : .regular)
-                tag.textColor = hitOwn ? (hiCol ?? GeekTheme.amber) : (entry.sourceKind == .appConfigLive ? GeekTheme.accent : GeekTheme.inkMuted)
+                tag.textColor = hitOwn ? (hiCol ?? GeekTheme.amber) : (entry.sourceKind == .appConfigLive ? GeekTheme.inkSecondary : GeekTheme.inkMuted)
                 tag.alignment = .right
                 GeekTheme.placeCentered(tag, x: W - 84, width: 70, centerY: rowH * 0.5)
                 row.addSubview(tag)
@@ -479,7 +479,7 @@ enum HotKeyConflictProbeStage {
         )
         container.addSubview(hero)
 
-        let badgeColor: NSColor = isListening ? GeekTheme.accent : GeekTheme.inkSecondary
+        let badgeColor: NSColor = isListening ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
         let iconBox = ProbeStageIconView(
             symbol: isListening ? "waveform" : "scope",
             tint: badgeColor,
@@ -492,7 +492,7 @@ enum HotKeyConflictProbeStage {
             : L("按下任意快捷键，现场检测占用它的具体应用")
         let titleLbl = NSTextField(labelWithString: titleStr)
         titleLbl.font = .systemFont(ofSize: 13.5, weight: .semibold)
-        titleLbl.textColor = isListening ? GeekTheme.accent : GeekTheme.inkPrimary
+        titleLbl.textColor = GeekTheme.inkPrimary
         titleLbl.alignment = .center
         GeekTheme.placeCentered(titleLbl, x: 14, width: hero.bounds.width - 28, centerY: 63)
         hero.addSubview(titleLbl)

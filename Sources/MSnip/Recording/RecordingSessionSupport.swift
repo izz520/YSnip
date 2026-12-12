@@ -14,7 +14,7 @@ extension RegionRecordingSession {
         borderView.countdownProgress = 1.0
         controlBar.countdownNumber = nil
         isAdjustingFrame = true
-        borderView.statusStyle = .ready
+        borderView.statusStyle = .recording
         borderView.statusText = L("拖动选区或 8 向手柄微调范围 · 按 ↩ 开始录制")
         installFrameAdjustOverlay()
         let screenRect = Self.toAppKitScreenRect(localTopLeft: localCaptureRect, on: screen)
@@ -326,21 +326,21 @@ final class RecordingFrameAdjustView: NSView {
         let r = captureRectInSelf
         guard r.width > 12, r.height > 12 else { return }
 
-        // 1) 轻柔内部蓝色高亮（alpha=0.08 高于 WindowServer 0.051 点击穿透阈值，确保框内任意处可直接拖拽平移）
+        // 1) 轻柔内部红色高亮（alpha=0.08 高于 WindowServer 0.051 点击穿透阈值，确保框内任意处可直接拖拽平移）
         ctx.saveGState()
-        ctx.setFillColor(MSnipUITheme.accent.withAlphaComponent(0.08).cgColor)
+        ctx.setFillColor(MSnipUITheme.danger.withAlphaComponent(0.08).cgColor)
         ctx.fill(r)
 
-        // 2) 8 向白芯蓝边控制柄（外圈垫 0.08 透明命中区，边缘偏 2–3pt 也能稳稳抓起）
+        // 2) 8 向白芯红边控制柄（外圈垫 0.08 透明命中区，边缘偏 2–3pt 也能稳稳抓起）
         for h in ResizeHandle.allCases {
             let c = h.point(in: r)
-            ctx.setFillColor(MSnipUITheme.accent.withAlphaComponent(0.08).cgColor)
+            ctx.setFillColor(MSnipUITheme.danger.withAlphaComponent(0.08).cgColor)
             ctx.fill(CGRect(x: round(c.x - 6), y: round(c.y - 6), width: 12, height: 12))
             let hr = CGRect(x: round(c.x - 4.5), y: round(c.y - 4.5), width: 9, height: 9)
             let p = CGPath(roundedRect: hr, cornerWidth: 2.5, cornerHeight: 2.5, transform: nil)
             ctx.setFillColor(NSColor.white.cgColor)
             ctx.addPath(p); ctx.fillPath()
-            ctx.setStrokeColor(MSnipUITheme.accent.cgColor)
+            ctx.setStrokeColor(MSnipUITheme.danger.cgColor)
             ctx.setLineWidth(1.6)
             ctx.addPath(p); ctx.strokePath()
         }
@@ -354,9 +354,9 @@ final class RecordingFrameAdjustView: NSView {
         if r.width > tw + 20 && r.height > 40 {
             let badge = CGRect(x: r.minX + 8, y: r.maxY - 26, width: tw, height: 18)
             let bp = CGPath(roundedRect: badge, cornerWidth: 5, cornerHeight: 5, transform: nil)
-            ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.10, blue: 0.15, alpha: 0.80).cgColor)
+            ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
             ctx.addPath(bp); ctx.fillPath()
-            GeekTheme.drawText(text, in: badge, font: font, color: .white, align: .center)
+            GeekTheme.drawText(text, in: badge, font: font, color: MSnipUITheme.hudInk, align: .center)
         }
         ctx.restoreGState()
     }

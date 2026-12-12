@@ -116,20 +116,12 @@ final class OptionRowView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 6, dy: 1.5)
-        let accent = dark ? GeekTheme.accent : MSnipUITheme.accent
+        let accent = MSnipUITheme.accent
         let showHover = hovered || keyboardFocused
 
         if item.isEnabled && (item.isSelected || showHover) {
-            let p = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
-            let fill: NSColor
-            if item.isSelected && !multiSelect {
-                fill = dark ? GeekTheme.accentSoft : MSnipUITheme.activeSoftFill
-            } else if showHover {
-                fill = dark ? GeekTheme.controlHover : MSnipUITheme.hoverFill
-            } else {
-                fill = (dark ? GeekTheme.accentSoft : MSnipUITheme.activeSoftFill).withAlphaComponent(dark ? 0.11 : 0.08)
-            }
-            ctx.setFillColor(fill.cgColor)
+            let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
+            ctx.setFillColor(MSnipUITheme.menuSelection.cgColor)
             ctx.addPath(p)
             ctx.fillPath()
         }
@@ -161,15 +153,7 @@ final class OptionRowView: NSView {
             GeekTheme.drawSymbol(sym, pointSize: 11.5, weight: .medium, in: CGRect(x: 13, y: 0, width: 15, height: bounds.height), alpha: 0.9, tint: tint)
         }
 
-        let titleColor: NSColor
-        if !item.isEnabled {
-            titleColor = dark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted
-        } else if item.isSelected {
-            titleColor = accent
-        } else {
-            titleColor = dark ? GeekTheme.inkPrimary : MSnipUITheme.inkPrimary
-        }
-
+        let titleColor = item.isEnabled ? MSnipUITheme.inkPrimary : MSnipUITheme.inkMuted
         let titleFont = NSFont.systemFont(ofSize: 12.5, weight: item.isSelected ? .semibold : .medium)
         var maxTitleRight = bounds.width - 14
         if let sub = item.subtitle, !sub.isEmpty {
@@ -238,7 +222,7 @@ final class OptionFooterRowView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         if isEnabled && hovered {
             let r = bounds.insetBy(dx: 6, dy: 1.5)
-            let p = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
+            let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
             let fill = isDestructive
                 ? (dark ? GeekTheme.danger : MSnipUITheme.danger).withAlphaComponent(0.12)
                 : (dark ? GeekTheme.controlHover : MSnipUITheme.hoverFill)

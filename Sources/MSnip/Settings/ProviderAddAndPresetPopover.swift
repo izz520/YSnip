@@ -217,8 +217,8 @@ final class ProviderAddAndPresetPopover: NSObject, NSTableViewDataSource, NSTabl
 
         if case .addService = mode {
             let nativeAndCloud: [(String, String, TranslationProviderKind, String, String, NSColor)] = [
-                (L("Apple 离线翻译（免费）"), L("macOS 系统内置神经网络 · 无需 Key · 断网可用"), .appleNative, "apple.logo", L("免费离线"), GeekTheme.emerald),
-                (L("Google 翻译（免 Key）"), L("覆盖 112 种语种 · 无需 API 密钥直连，支持自定义镜像"), .googleFree, "globe", L("免 Key"), GeekTheme.emerald),
+                (L("Apple 离线翻译（免费）"), L("macOS 系统内置神经网络 · 无需 Key · 断网可用"), .appleNative, "apple.logo", L("免费离线"), GeekTheme.emeraldInk),
+                (L("Google 翻译（免 Key）"), L("覆盖 112 种语种 · 无需 API 密钥直连，支持自定义镜像"), .googleFree, "globe", L("免 Key"), GeekTheme.emeraldInk),
                 (L("微软 Azure 翻译"), L("每月 200 万字符免费额度 · 填入 Azure 密钥与可选区域"), .microsoft, "cloud", L("云翻译"), GeekTheme.inkSecondary),
                 (L("腾讯云翻译"), L("每月 500 万字符免费额度 · 填入 SecretId / SecretKey"), .tencent, "cloud", L("云翻译"), GeekTheme.inkSecondary),
                 (L("百度翻译开放平台"), L("每月百万字符免费额度 · 填入 AppID / 密钥"), .baidu, "cloud", L("云翻译"), GeekTheme.inkSecondary),
@@ -245,12 +245,12 @@ final class ProviderAddAndPresetPopover: NSObject, NSTableViewDataSource, NSTabl
 
     private static func protocolBadge(for preset: LLMQuickPreset) -> (text: String, color: NSColor) {
         if preset == .customOpenAI { return (L("自定义"), GeekTheme.inkSecondary) }
-        if preset.group == .local { return (L("本机免 Key"), GeekTheme.emerald) }
+        if preset.group == .local { return (L("本机免 Key"), GeekTheme.emeraldInk) }
         switch preset.providerKind {
-        case .openAIResponses:     return ("Responses", GeekTheme.accent)
+        case .openAIResponses:     return ("Responses", GeekTheme.inkSecondary)
         case .anthropicCompatible: return ("Anthropic", GeekTheme.amber)
-        case .geminiNative:        return ("Gemini", GeekTheme.accent)
-        default:                   return ("OpenAI", GeekTheme.accent)
+        case .geminiNative:        return ("Gemini", GeekTheme.inkSecondary)
+        default:                   return ("OpenAI", GeekTheme.inkSecondary)
         }
     }
 
@@ -288,7 +288,7 @@ final class ProviderAddAndPresetPopover: NSObject, NSTableViewDataSource, NSTabl
             return ProviderPickerRowView(
                 title: opt.title, subtitle: opt.subtitle, symbol: opt.symbol,
                 badge: opt.isCurrent ? L("✓ 当前") : opt.badge,
-                badgeColor: opt.isCurrent ? GeekTheme.emerald : opt.badgeColor,
+                badgeColor: opt.isCurrent ? GeekTheme.emeraldInk : opt.badgeColor,
                 selected: opt.isCurrent
             )
         }

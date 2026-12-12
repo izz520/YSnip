@@ -152,13 +152,12 @@ final class CollageInlinePresetBar: NSView {
             let active = (i == selectedIndex)
             ctx.saveGState()
             if active {
-                ctx.setFillColor(GeekTheme.accentSoft.cgColor); ctx.addPath(p); ctx.fillPath()
-                ctx.setStrokeColor(GeekTheme.accent.withAlphaComponent(0.55).cgColor); ctx.setLineWidth(0.9); ctx.addPath(p); ctx.strokePath()
+                ctx.setFillColor(GeekTheme.primary.cgColor); ctx.addPath(p); ctx.fillPath()
             } else if hoveredIdx == i {
                 ctx.setFillColor(GeekTheme.hoverSoft.cgColor); ctx.addPath(p); ctx.fillPath()
             }
             GeekTheme.drawText(title, in: r, font: .systemFont(ofSize: 10.2, weight: active ? .semibold : .medium),
-                               color: active ? GeekTheme.accent : GeekTheme.inkMuted, align: .center)
+                               color: active ? GeekTheme.primaryInk : GeekTheme.inkSecondary, align: .center)
             ctx.restoreGState()
         }
     }
@@ -203,7 +202,7 @@ final class CollageMiniTogglePill: NSView {
         ctx.setFillColor((isOn ? GeekTheme.accent : GeekTheme.inactiveDot).cgColor); ctx.fillEllipse(in: dotR)
         GeekTheme.drawText(title, in: CGRect(x: dotR.maxX + 4, y: 0, width: r.maxX - dotR.maxX - 7, height: bounds.height),
                            font: .systemFont(ofSize: 10.6, weight: isOn ? .semibold : .medium),
-                           color: isOn ? GeekTheme.accent : GeekTheme.inkSecondary)
+                           color: isOn ? GeekTheme.inkPrimary : GeekTheme.inkSecondary)
         ctx.restoreGState()
     }
 }
@@ -232,7 +231,7 @@ final class CollageAddTileView: NSView {
         ctx.setFillColor((hovered ? GeekTheme.hoverSoft : GeekTheme.segTrackBg).cgColor); ctx.addPath(p); ctx.fillPath()
         ctx.setStrokeColor((hovered ? GeekTheme.accent : GeekTheme.borderStrong).cgColor)
         ctx.setLineWidth(1.0); ctx.setLineDash(phase: 0, lengths: [3.5, 2.5]); ctx.addPath(p); ctx.strokePath()
-        let tint = hovered ? GeekTheme.accent : GeekTheme.inkSecondary
+        let tint = hovered ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
         GeekTheme.drawSymbol("plus", pointSize: 13.5, weight: .semibold, in: CGRect(x: 0, y: 9, width: bounds.width, height: 18), alpha: 0.92, tint: tint)
         GeekTheme.drawText(L("加图"), in: CGRect(x: 0, y: 29, width: bounds.width, height: 15), font: .systemFont(ofSize: 10.0, weight: .medium), color: tint, align: .center)
         ctx.restoreGState()

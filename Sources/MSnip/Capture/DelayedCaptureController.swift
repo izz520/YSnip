@@ -309,7 +309,7 @@ private final class DelayedCountdownCapsuleView: NSView {
             layout.nowText as String,
             in: layout.nowRect,
             font: .systemFont(ofSize: 11.5, weight: .semibold),
-            color: .white,
+            color: MSnipUITheme.primaryInk,
             align: .center
         )
 

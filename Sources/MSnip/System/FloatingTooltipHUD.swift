@@ -172,8 +172,8 @@ private final class TooltipBubbleView: NSView {
     private static let font = NSFont.systemFont(ofSize: 11.5, weight: .medium)
     private static let titleFont = NSFont.systemFont(ofSize: 12.0, weight: .semibold)
     private static let bodyFont = NSFont.systemFont(ofSize: 11.5, weight: .regular)
-    private static let textColor = NSColor(srgbRed: 0.96, green: 0.97, blue: 0.99, alpha: 1.0)
-    private static let bodyColor = NSColor(srgbRed: 0.85, green: 0.88, blue: 0.94, alpha: 1.0)
+    private static let textColor = MSnipUITheme.rgb(0xFAFAFA)
+    private static let bodyColor = MSnipUITheme.rgb(0xE5E5E5)
 
     var text: String = ""
     var maxCardWidth: CGFloat = 560
@@ -260,7 +260,7 @@ private final class TooltipBubbleView: NSView {
         let path = CGPath(roundedRect: r, cornerWidth: corner, cornerHeight: corner, transform: nil)
         ctx.saveGState()
         ctx.setShadow(offset: CGSize(width: 0, height: -3), blur: 8, color: NSColor.black.withAlphaComponent(0.28).cgColor)
-        ctx.setFillColor(NSColor(srgbRed: 0.10, green: 0.12, blue: 0.16, alpha: 0.95).cgColor)
+        ctx.setFillColor(MSnipUITheme.rgb(0x1E1E1E, alpha: 0.95).cgColor)
         ctx.addPath(path); ctx.fillPath()
         ctx.restoreGState()
 

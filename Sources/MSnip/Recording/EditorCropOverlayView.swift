@@ -266,7 +266,7 @@ final class EditorCropOverlayView: NSView {
             if cr.width > bw + 14 && cr.height > 28 {
                 let badge = CGRect(x: cr.minX + 8, y: cr.maxY - 26, width: bw, height: 18)
                 let bp = CGPath(roundedRect: badge, cornerWidth: 5, cornerHeight: 5, transform: nil)
-                ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.10, blue: 0.15, alpha: 0.84).cgColor)
+                ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
                 ctx.addPath(bp); ctx.fillPath()
                 GeekTheme.drawText(txt, in: badge, font: font, color: .white, align: .center)
             }

@@ -84,7 +84,7 @@ extension TranslationSettingsWindow {
 
         // 2) 文字识别 (OCR) —— 按所选引擎动态联动展开对应接口/厂商凭据/通用 HTTP 适配项
         let ocrHdr = NSTextField(labelWithString: L("文字识别 (OCR)"))
-        ocrHdr.font = .systemFont(ofSize: 12.0, weight: .semibold); ocrHdr.textColor = GeekTheme.inkSecondary
+        ocrHdr.font = .systemFont(ofSize: 12.0, weight: .medium); ocrHdr.textColor = GeekTheme.inkSecondary
         GeekTheme.placeCentered(ocrHdr, x: headerX, width: 180, centerY: 0)
         content.addSubview(ocrHdr); ocrLatex.ocrHeaderLabel = ocrHdr
         let ocrCard = GeekCardView(frame: NSRect(x: cardX, y: 0, width: cardW, height: rowH * 3))
@@ -421,7 +421,7 @@ extension TranslationSettingsWindow {
 
         // 2) LaTeX 公式识别（按所选引擎动态展开对应接口/凭据行）
         let lxHdr = NSTextField(labelWithString: L("LaTeX 公式识别"))
-        lxHdr.font = .systemFont(ofSize: 12.0, weight: .semibold); lxHdr.textColor = GeekTheme.inkSecondary
+        lxHdr.font = .systemFont(ofSize: 12.0, weight: .medium); lxHdr.textColor = GeekTheme.inkSecondary
         GeekTheme.placeCentered(lxHdr, x: headerX, width: 180, centerY: 0)
         content.addSubview(lxHdr); ocrLatex.latexHeaderLabel = lxHdr
 
@@ -723,7 +723,7 @@ extension TranslationSettingsWindow {
             let res = await OCRLatexTestService.testOCR(config: cfg, activeProfileID: activeID, profiles: profiles)
             guard !Task.isCancelled else { return }
             self.ocrLatex.ocrTestBtn?.isEnabled = true
-            self.ocrLatex.ocrTestStatusLabel?.setTextWithTooltip(res.message, color: res.ok ? GeekTheme.emerald : GeekTheme.amber)
+            self.ocrLatex.ocrTestStatusLabel?.setTextWithTooltip(res.message, color: res.ok ? GeekTheme.emeraldInk : GeekTheme.amber)
         }
     }
 
@@ -740,7 +740,7 @@ extension TranslationSettingsWindow {
             let res = await OCRLatexTestService.testLatex(config: cfg, activeProfileID: activeID, profiles: profiles)
             guard !Task.isCancelled else { return }
             self.ocrLatex.latexTestBtn?.isEnabled = true
-            self.ocrLatex.latexTestStatusLabel?.setTextWithTooltip(res.message, color: res.ok ? GeekTheme.emerald : GeekTheme.amber)
+            self.ocrLatex.latexTestStatusLabel?.setTextWithTooltip(res.message, color: res.ok ? GeekTheme.emeraldInk : GeekTheme.amber)
         }
     }
 }

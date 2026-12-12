@@ -105,11 +105,11 @@ final class GeekSegmentControl: NSView {
 
     fileprivate static let pad: CGFloat = 2.5
 
-    /// 单段完整显示文字（按选中态粗体）与图标所需的宽度
+    /// 单段完整显示文字（按选中态字重）与图标所需的宽度
     private func contentWidths() -> [CGFloat] {
         let font: NSFont = monoFont
-            ? .monospacedSystemFont(ofSize: 12.0, weight: .semibold)
-            : .systemFont(ofSize: 12.5, weight: .semibold)
+            ? .monospacedSystemFont(ofSize: 12.0, weight: .medium)
+            : .systemFont(ofSize: 12.5, weight: .medium)
         return items.enumerated().map { i, label in
             let iconW: CGFloat = (symbols?.indices.contains(i) == true) ? 14 + 5 : 0
             return GeekTheme.measureTextWidth(label, font: font) + 2 + iconW + 12
@@ -156,7 +156,7 @@ final class GeekSegmentControl: NSView {
             pillView.isHidden = true
             return
         }
-        let targetFrame = rects[selectedIndex].insetBy(dx: -GeekSegmentPillView.shadowPad, dy: -GeekSegmentPillView.shadowPad)
+        let targetFrame = rects[selectedIndex]
         let wasHidden = pillView.isHidden
         pillView.isHidden = false
 
@@ -219,36 +219,14 @@ final class GeekSegmentControl: NSView {
     }
 }
 
-/// 选中态烤瓷胶囊滑块视图（外扩阴影留白避免图层裁边）
+/// 选中态胶囊，文字与图标由上层绘制。
 private final class GeekSegmentPillView: NSView {
-    static let shadowPad: CGFloat = 3.0
     override var isFlipped: Bool { true }
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
     override func draw(_ dirtyRect: NSRect) {
-        guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        let sr = bounds.insetBy(dx: Self.shadowPad, dy: Self.shadowPad)
-        guard sr.width > 2, sr.height > 2 else { return }
-        let p = CGPath(roundedRect: sr, cornerWidth: 6.0, cornerHeight: 6.0, transform: nil)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: 0.8), blur: 2.2, color: GeekTheme.softShadow.cgColor)
-        ctx.setFillColor(GeekTheme.segActiveBg.cgColor)
-        ctx.addPath(p); ctx.fillPath()
-        ctx.restoreGState()
-
-        let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        ctx.saveGState()
-        ctx.clip(to: CGRect(x: sr.minX, y: sr.minY, width: sr.width, height: 4.0))
-        ctx.setStrokeColor(NSColor.white.withAlphaComponent(isDark ? 0.14 : 0.72).cgColor)
-        ctx.setLineWidth(1.0)
-        ctx.addPath(CGPath(roundedRect: sr.insetBy(dx: 0.75, dy: 0.75), cornerWidth: 5.25, cornerHeight: 5.25, transform: nil))
-        ctx.strokePath()
-        ctx.restoreGState()
-
-        ctx.saveGState()
-        ctx.setStrokeColor(GeekTheme.border.cgColor)
-        ctx.setLineWidth(0.75); ctx.addPath(p); ctx.strokePath()
-        ctx.restoreGState()
+        GeekTheme.segActiveBg.setFill()
+        NSBezierPath(roundedRect: bounds, xRadius: 6, yRadius: 6).fill()
     }
 }
 
@@ -277,19 +255,18 @@ private final class GeekSegmentLabelsView: NSView {
                 ctx.addPath(p); ctx.fillPath()
             }
             let font: NSFont = owner.monoFont
-                ? .monospacedSystemFont(ofSize: 12.0, weight: active ? .semibold : .regular)
-                : .systemFont(ofSize: 12.5, weight: active ? .semibold : .regular)
-            let fg = active ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
+                ? .monospacedSystemFont(ofSize: 12.0, weight: active ? .medium : .regular)
+                : .systemFont(ofSize: 12.5, weight: active ? .medium : .regular)
+            let fg = active ? GeekTheme.primaryInk : GeekTheme.inkSecondary
             if let syms = owner.symbols, syms.indices.contains(i),
-               let entry = GeekTheme.symbolEntry(syms[i], pointSize: 11.5, weight: active ? .semibold : .regular) {
+               let entry = GeekTheme.symbolEntry(syms[i], pointSize: 11.5, weight: active ? .medium : .regular) {
                 let textW = GeekTheme.measureTextWidth(label, font: font)
                 let gap: CGFloat = 5.0
                 let innerMax = max(16, sr.width - 8)
                 let clampedTextW = min(textW + 2, max(10, innerMax - entry.pointSize.width - gap))
                 let totalW = entry.pointSize.width + gap + clampedTextW
                 let sx = GeekTheme.snap(sr.midX - totalW * 0.5)
-                let symTint = active ? GeekTheme.accent : GeekTheme.inkMuted
-                GeekTheme.drawSymbol(syms[i], pointSize: 11.5, weight: active ? .semibold : .regular, in: CGRect(x: sx, y: sr.minY, width: entry.pointSize.width, height: sr.height), alpha: 0.96, tint: symTint)
+                GeekTheme.drawSymbol(syms[i], pointSize: 11.5, weight: active ? .medium : .regular, in: CGRect(x: sx, y: sr.minY, width: entry.pointSize.width, height: sr.height), alpha: 0.96, tint: fg)
                 GeekTheme.drawText(label, in: CGRect(x: sx + entry.pointSize.width + gap, y: sr.minY, width: clampedTextW, height: sr.height), font: font, color: fg)
             } else {
                 GeekTheme.drawText(label, in: sr.insetBy(dx: 4, dy: 0), font: font, color: fg, align: .center)
@@ -302,7 +279,7 @@ private final class GeekSegmentLabelsView: NSView {
 // MARK: - 一体化数值步进输入框（− | 数值 单位 | +）
 
 /// 极客设置页一体化步进输入框：左右 `−` / `+` 按钮区、中间可编辑等宽数值与内置单位融为单个圆角胶囊，
-/// 支持鼠标悬停分区高亮、键盘 `↑/↓` 步进、聚焦蓝边反馈与边界禁用态。
+/// 支持鼠标悬停分区高亮、键盘 `↑/↓` 步进、聚焦描边反馈与边界禁用态。
 final class GeekNumericStepper: NSView {
     static let wingWidth: CGFloat = 28
 
@@ -445,14 +422,11 @@ final class GeekNumericStepper: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
         let wing = Self.wingWidth
-        let outerPath = CGPath(roundedRect: r, cornerWidth: 7.5, cornerHeight: 7.5, transform: nil)
+        let outerPath = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
 
-        // 1) 统一外阴影 + 中央输入框底色
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: 0.6), blur: 1.6, color: GeekTheme.softShadow.cgColor)
+        // 1) 中央输入框底色
         ctx.setFillColor(GeekTheme.inputBg.cgColor)
         ctx.addPath(outerPath); ctx.fillPath()
-        ctx.restoreGState()
 
         // 2) 裁切在统一圆角胶囊内绘制左右 − / + 按钮区、悬停/按下态与细竖分隔线
         ctx.saveGState()
@@ -484,7 +458,7 @@ final class GeekNumericStepper: NSView {
         let unitRect = CGRect(x: unitX, y: 0, width: max(12, bounds.width - wing - unitX - 2), height: bounds.height)
         GeekTheme.drawText(unit, in: unitRect, font: .systemFont(ofSize: 11.5, weight: .regular), color: GeekTheme.inkMuted, align: .left)
 
-        // 4) 统一外描边（编辑聚焦时整体亮蓝色边框）
+        // 4) 统一外描边（编辑聚焦时整体高亮边框）
         ctx.saveGState()
         let borderCol = focused ? GeekTheme.accent.withAlphaComponent(0.82) : (hoveredAny ? GeekTheme.borderStrong : GeekTheme.border)
         ctx.setStrokeColor(borderCol.cgColor)

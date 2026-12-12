@@ -214,7 +214,7 @@ extension TranslationSettingsWindow {
 
     func addSectionHeader(_ text: String, x: CGFloat, y: CGFloat, in parent: NSView) {
         let lbl = NSTextField(labelWithString: text)
-        lbl.font = .systemFont(ofSize: 12.0, weight: .semibold); lbl.textColor = GeekTheme.inkSecondary
+        lbl.font = .systemFont(ofSize: 12.0, weight: .medium); lbl.textColor = GeekTheme.inkSecondary
         lbl.sizeToFit()
         GeekTheme.placeCentered(lbl, x: x, width: max(180, ceil(lbl.frame.width) + 4), centerY: y + 8.0)
         parent.addSubview(lbl)

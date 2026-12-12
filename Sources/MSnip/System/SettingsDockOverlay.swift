@@ -110,7 +110,7 @@ private final class CardHairlineView: NSView {
         let path = NSBezierPath(roundedRect: r, xRadius: 13, yRadius: 13)
         let stroke = isDark
             ? NSColor.white.withAlphaComponent(0.16)
-            : NSColor(srgbRed: 0.84, green: 0.84, blue: 0.87, alpha: 0.95)
+            : MSnipUITheme.rgb(0xD4D4D4, alpha: 0.95)
         stroke.setStroke()
         path.lineWidth = 1.0
         path.stroke()
@@ -118,7 +118,7 @@ private final class CardHairlineView: NSView {
 }
 
 /// 复刻 ChatGPT `SystemSettingsAccessoryWindow` + `ArrowWindow`：
-/// 自动吸附在「系统设置」右侧详情面板底部（录屏页精准停靠在「录屏与系统录音」列表正下方），配蓝白弹跳上指箭头。
+/// 自动吸附在「系统设置」右侧详情面板底部（录屏页精准停靠在「录屏与系统录音」列表正下方），配弹跳上指箭头。
 @MainActor
 final class SettingsDockOverlay {
     var onBackRequested: (() -> Void)?

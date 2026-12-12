@@ -49,7 +49,7 @@ final class OverlayQRBannerView: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 148, height: Self.barHeight))
         wantsLayer = true
         layer?.masksToBounds = false
-        layer?.shadowColor = NSColor(srgbRed: 0.04, green: 0.08, blue: 0.16, alpha: 1.0).cgColor
+        layer?.shadowColor = NSColor.black.cgColor
         layer?.shadowOpacity = 0.16
         layer?.shadowRadius = 7
         layer?.shadowOffset = CGSize(width: 0, height: 2)
@@ -355,7 +355,7 @@ final class OverlayWatermarkPanelView: NSView, NSTextFieldDelegate {
         super.init(frame: NSRect(origin: .zero, size: Self.panelSize))
         wantsLayer = true
         layer?.masksToBounds = false
-        layer?.shadowColor = NSColor(srgbRed: 0.04, green: 0.08, blue: 0.16, alpha: 1.0).cgColor
+        layer?.shadowColor = NSColor.black.cgColor
         layer?.shadowOpacity = 0.18
         layer?.shadowRadius = 8
         layer?.shadowOffset = CGSize(width: 0, height: 3)
@@ -599,23 +599,22 @@ final class OverlayWatermarkPanelView: NSView, NSTextFieldDelegate {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 9.0)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
 
         let segFont = NSFont.systemFont(ofSize: 10.5, weight: .semibold)
-        // 1) 模式三段胶囊（关 / 角标 / 平铺；「关」选中时用中性深灰而非高亮蓝，与开启态一目了然区分）
-        let offSelectedFill = NSColor(srgbRed: 0.36, green: 0.41, blue: 0.49, alpha: 1.0)
+        // 1) 模式三段胶囊（关 / 角标 / 平铺）
         for (style, rect, label) in modeRects {
             let active = (activeStyle == style)
             let hov = (hoveredMode == style)
             ctx.saveGState()
             let fill: NSColor = active
-                ? (style == .none ? offSelectedFill : MSnipUITheme.accent)
+                ? MSnipUITheme.primary
                 : (hov ? MSnipUITheme.subtleFill : MSnipUITheme.sidebarBg)
             ctx.setFillColor(fill.cgColor)
             ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 5.5, cornerHeight: 5.5, transform: nil))
             ctx.fillPath()
             ctx.restoreGState()
-            GeekTheme.drawText(label, in: rect, font: segFont, color: active ? .white : MSnipUITheme.inkPrimary, align: .center)
+            GeekTheme.drawText(label, in: rect, font: segFont, color: active ? MSnipUITheme.primaryInk : MSnipUITheme.inkPrimary, align: .center)
         }
 
         // 2) 「加日期」切换胶囊
@@ -637,11 +636,11 @@ final class OverlayWatermarkPanelView: NSView, NSTextFieldDelegate {
             L("加日期"),
             in: dateRect,
             font: .systemFont(ofSize: 10.5, weight: includeDate ? .semibold : .medium),
-            color: includeDate ? MSnipUITheme.accent : MSnipUITheme.inkSecondary,
+            color: includeDate ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary,
             align: .center
         )
 
-        // 2.5) 深浅统一的圆角输入凹槽（聚焦时带柔和蓝色焦点环）
+        // 2.5) 深浅统一的圆角输入凹槽（聚焦时带焦点环）
         let focused = isEditingInput
         let wellPath = CGPath(roundedRect: inputWellRect.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 6.0, cornerHeight: 6.0, transform: nil)
         ctx.saveGState()
@@ -724,7 +723,7 @@ final class OverlayWatermarkPanelView: NSView, NSTextFieldDelegate {
             label,
             in: CGRect(x: labelX, y: cy - 8, width: Self.panelSize.width - labelX - 7, height: 16),
             font: .monospacedDigitSystemFont(ofSize: 10.5, weight: .semibold),
-            color: activeStyle != .none ? MSnipUITheme.accent : MSnipUITheme.inkSecondary,
+            color: activeStyle != .none ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary,
             align: .right
         )
         ctx.restoreGState()

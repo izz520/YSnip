@@ -178,7 +178,7 @@ private final class PinResizeChromeView: NSView {
             let pillW = ceil(sz.width + 16), pillH: CGFloat = 22
             let pill = CGRect(x: round(img.midX - pillW * 0.5), y: img.minY + 10, width: pillW, height: pillH)
             let path = CGPath(roundedRect: pill, cornerWidth: 11, cornerHeight: 11, transform: nil)
-            ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.09, blue: 0.12, alpha: 0.80).cgColor)
+            ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
             ctx.addPath(path); ctx.fillPath()
             ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.18).cgColor)
             ctx.setLineWidth(0.8); ctx.addPath(path); ctx.strokePath()

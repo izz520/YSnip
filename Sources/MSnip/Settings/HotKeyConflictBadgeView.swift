@@ -161,7 +161,7 @@ extension TranslationSettingsWindow {
             shortcutAudit.priorityStatusLabel?.setStatus(L("开启全局热键后生效"), tip: L("全局热键总开关关闭中 · 开启总开关后生效"), color: GeekTheme.inkSecondary)
             shortcutAudit.priorityPermBtn?.isHidden = true
         } else if active {
-            shortcutAudit.priorityStatusLabel?.setStatus(L("● 已生效"), tip: L("● 已生效 · 优先压过冲突应用与系统热键（关闭即彻底卸载）"), color: GeekTheme.emerald)
+            shortcutAudit.priorityStatusLabel?.setStatus(L("● 已生效"), tip: L("● 已生效 · 优先压过冲突应用与系统热键（关闭即彻底卸载）"), color: GeekTheme.emeraldInk)
             shortcutAudit.priorityPermBtn?.isHidden = true
         } else {
             shortcutAudit.priorityStatusLabel?.setStatus(L("⚠ 需要辅助功能权限"), tip: L("⚠ 需先授予「辅助功能」权限，当前自动回退常规热键"), color: GeekTheme.amber)
@@ -200,7 +200,7 @@ final class ShortcutConflictUIState {
     let liveDetective = HotKeyLiveDetective()
 }
 
-/// 快捷键列表行内冲突/接管微胶囊（冲突时红/橙预警，开启强制接管后转为清爽蓝色「已优先接管」）
+/// 快捷键列表行内冲突/接管微胶囊（冲突时红/橙预警，开启强制接管后显示「已优先接管」）
 final class HotKeyConflictBadgeView: NSView {
     var onClick: (() -> Void)?
     private var text: String = ""
@@ -236,7 +236,7 @@ final class HotKeyConflictBadgeView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard !isHidden, !text.isEmpty, let ctx = NSGraphicsContext.current?.cgContext else { return }
-        let fg: NSColor = isOverridden ? GeekTheme.accent : ((severity == .blocking) ? GeekTheme.danger : GeekTheme.amber)
+        let fg: NSColor = isOverridden ? GeekTheme.inkSecondary : ((severity == .blocking) ? GeekTheme.danger : GeekTheme.amber)
         let symName = isOverridden ? "bolt.fill" : "exclamationmark.triangle.fill"
         let bgAlpha: CGFloat = hovered ? 0.24 : 0.14
         let font = NSFont.systemFont(ofSize: 11.0, weight: .semibold)
