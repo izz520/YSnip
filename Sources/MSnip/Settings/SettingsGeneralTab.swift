@@ -199,8 +199,17 @@ extension TranslationSettingsWindow {
         axPermBtn.isHidden = accessibilityGranted
     }
 
+    private func runSettingsDialog<T>(_ body: () -> T) -> T {
+        let result = body()
+        if let win = window, win.isVisible, !win.isMiniaturized {
+            NSApp.activate(ignoringOtherApps: true)
+            win.makeKeyAndOrderFront(nil)
+        }
+        return result
+    }
+
     func chooseQuickSaveDirectory() {
-        let pickedURL: URL? = withAutoCloseSuppressed {
+        let pickedURL: URL? = runSettingsDialog {
             let panel = NSOpenPanel()
             panel.canChooseFiles = false; panel.canChooseDirectories = true; panel.canCreateDirectories = true
             panel.allowsMultipleSelection = false; panel.prompt = L("设为保存目录")
@@ -474,6 +483,7 @@ extension TranslationSettingsWindow {
                 let val = trimmed.isEmpty ? SaveFilenameTemplate.defaultTemplate : trimmed
                 self?.modeControls.extra.filenameField?.stringValue = val
                 self?.updateFilenamePreview()
+                guard val != self?.appConfigProvider?().filenameTemplate else { return }
                 self?.onAppConfigMutated? { $0.filenameTemplate = val }
             }
         )
@@ -568,7 +578,7 @@ extension TranslationSettingsWindow {
         importBtn.autoresizingMask = [.minXMargin]
         importBtn.onClick = { [weak self] in
             guard let self else { return }
-            let imported = self.withAutoCloseSuppressed { AppConfigPortability.importConfigInteractive() }
+            let imported = self.runSettingsDialog { AppConfigPortability.importConfigInteractive() }
             guard let imported else { return }
             self.onAppConfigMutated? { $0 = imported }
             self.applyAppearanceMode(imported.appearanceMode, persist: false)
@@ -583,7 +593,7 @@ extension TranslationSettingsWindow {
         exportBtn.onClick = { [weak self] in
             guard let self else { return }
             let cfg = self.appConfigProvider?() ?? AppConfig()
-            self.withAutoCloseSuppressed { AppConfigPortability.exportConfigInteractive(cfg) }
+            self.runSettingsDialog { AppConfigPortability.exportConfigInteractive(cfg) }
         }
         bakCard.addSubview(exportBtn)
 

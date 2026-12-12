@@ -220,7 +220,7 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
 
 <details>
 <summary><b>Preview Settings window (General · Shortcuts · OCR &amp; Translate · Services)</b></summary>
-<br/>
+<p>Settings stays open when you switch apps or click outside the window. Click the pin to keep it on top. To close it, click the close button or press ⌘W.</p>
 <table>
   <tr>
     <td width="50%" valign="top">

@@ -42,6 +42,15 @@ enum DebugSettingsPersistenceAudit {
         }
 
         settings.prepareToShow(tab: .general)
+        // 让窗口参与真实的可见性判断，又不抢占桌面焦点。
+        settings.isPinned = false
+        settings.syncPinButtonAndWindowLevel()
+        settings.window?.alphaValue = 0
+        settings.window?.orderFrontRegardless()
+        settings.windowDidResignKey(event)
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        expect(settings.isWindowVisible, "Unpinned Settings must stay open after losing focus")
+        settings.window?.orderOut(nil)
         for tab in TranslationSettingsWindow.SettingsTab.allCases {
             settings.switchTab(tab)
             settings.windowDidResignKey(event)
@@ -157,6 +166,12 @@ enum DebugSettingsPersistenceAudit {
                     expect(pill.visibleRect.contains(pill.bounds), "Reveal the text translation hotkey in the scroll viewport")
                 } else { failures.append("Missing text translation hotkey") }
                 expect(scans == previousScans + 1, "The shortcut link must scan only once")
+                var restored = 0
+                fresh.onEndHotKeyRecording = { restored += 1 }
+                fresh.hotKeyPills[.textTranslate]?.onClick?()
+                expect(fresh.isRecordingHotKey, "Clicking the shortcut must start recording")
+                fresh.windowDidResignKey(event)
+                expect(!fresh.isRecordingHotKey && restored == 1, "Losing focus must restore global hotkeys")
             }
             expectEvents([], 0, "Direct entry and navigation must not write settings")
 

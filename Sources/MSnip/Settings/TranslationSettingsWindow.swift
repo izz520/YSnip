@@ -35,18 +35,11 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
     var onWindowClosed: (() -> Void)?
     var isWindowVisible: Bool { window?.isVisible ?? false }
     nonisolated(unsafe) var appearanceObserver: NSObjectProtocol?
-    nonisolated(unsafe) var activationObserver: NSObjectProtocol?
-    nonisolated(unsafe) var outsideClickMonitor: Any?
-    nonisolated(unsafe) var localOutsideClickMonitor: Any?
-    var pendingAutoCloseWork: DispatchWorkItem?
-    var isSuppressingAutoClose = false
-    var autoCloseGraceToken: UInt64 = 0
+
     deinit {
         if let obs = appearanceObserver { NotificationCenter.default.removeObserver(obs) }
-        if let obs = activationObserver { NotificationCenter.default.removeObserver(obs) }
-        if let mon = outsideClickMonitor { NSEvent.removeMonitor(mon) }
-        if let mon = localOutsideClickMonitor { NSEvent.removeMonitor(mon) }
     }
+
     var activeTab: SettingsTab = .general
     var topBarView: GeekSurfaceView!
     var footerBarView: GeekSurfaceView!
@@ -158,14 +151,11 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
                let moved = WindowPlacementGeometry.repositionVisibleFrame(win.frame, onto: vf) {
                 win.setFrame(moved, display: true)
             }
-            beginShowingAutoCloseGrace()
             NSApp.activate(ignoringOtherApps: true)
             win.makeKeyAndOrderFront(nil)
-            installOutsideClickDismissMonitors()
             return
         }
         prepareToShow(tab: tab ?? .general)
-        beginShowingAutoCloseGrace()
         NSApp.activate(ignoringOtherApps: true)
         if let win = window {
             let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) }) ?? NSScreen.main ?? NSScreen.screens.first
@@ -178,7 +168,6 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
             MSnipUITheme.centerOnActiveScreen(win)
         }
         window?.makeKeyAndOrderFront(nil)
-        installOutsideClickDismissMonitors()
         onSettingsOpened?()
     }
 
@@ -430,7 +419,6 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
-        pendingAutoCloseWork?.cancel(); pendingAutoCloseWork = nil
         refreshPermissionsRows()
         if !(ScreenCapturer.runtimeVerifiedAccess || CGPreflightScreenCaptureAccess()) {
             Task { @MainActor [weak self] in
@@ -451,7 +439,6 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
     }
 
     func windowWillClose(_ notification: Notification) {
-        removeOutsideClickDismissMonitors()
         saveCurrentWindowSize()
         activeTestTask?.cancel(); activeFetchModelsTask?.cancel(); ocrLatex.ocrTestTask?.cancel(); ocrLatex.latexTestTask?.cancel()
         testBtn?.isEnabled = true; fetchModelsBtn?.isEnabled = true; ocrLatex.ocrTestBtn?.isEnabled = true; ocrLatex.latexTestBtn?.isEnabled = true

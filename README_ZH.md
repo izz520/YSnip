@@ -222,7 +222,7 @@ MSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
 
 <details>
 <summary><b>展开设置窗口预览（通用 · 快捷键 · 识字与翻译 · 模型与服务）</b></summary>
-<br/>
+<p>切换应用或点击窗口外部时，设置窗口会保持打开。点击图钉可让它始终置顶，点击关闭按钮或按 ⌘W 可关闭窗口。</p>
 <table>
   <tr>
     <td width="50%" valign="top">
