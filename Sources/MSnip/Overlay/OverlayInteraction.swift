@@ -22,6 +22,13 @@ extension OverlayView {
         func clearQRBanners(except active: OverlayQRBannerView? = nil) {
             for b in qrBanners where b !== active { b.clearHover() }
         }
+        if !colorPickCard.isHidden, colorPickCard.frame.contains(p) {
+            colorPickCard.updateHover(atLocalPoint: convert(p, to: colorPickCard))
+            saveMenu.clearHover(); cornerSlider.clearHover(); watermarkPanel.clearHover(); clearQRBanners()
+            subbar.clearHover(); toolbar.clearHover(); sidePills.clearHover()
+            return true
+        }
+        colorPickCard.clearHover()
         if !saveMenu.isHidden, saveMenu.frame.contains(p) {
             saveMenu.updateHover(atLocalPoint: convert(p, to: saveMenu))
             cornerSlider.clearHover(); watermarkPanel.clearHover(); clearQRBanners(); subbar.clearHover(); toolbar.clearHover(); sidePills.clearHover()
@@ -63,6 +70,7 @@ extension OverlayView {
     }
 
     func clearAllChromeHover() {
+        colorPickCard.clearHover()
         saveMenu.clearHover()
         cornerSlider.clearHover()
         watermarkPanel.clearHover()
@@ -80,6 +88,11 @@ extension OverlayView {
             appliedCursorKind = nil
             hoveredObjectIndex = nil
             hoveredAnnotationHandle = nil
+            invalidateMagnifierMove(from: prevPt, to: p)
+            return
+        }
+        if colorPickerActive {
+            applyCursor(selection?.contains(p) == true ? .crosshair : .arrow)
             invalidateMagnifierMove(from: prevPt, to: p)
             return
         }
@@ -132,6 +145,14 @@ extension OverlayView {
         updateAutoSnap(at: p, previousPoint: prevPt)
     }
 
+    func pickColorAtCursor() {
+        guard let point = lastMousePoint, let selection, selection.contains(point),
+              let sample = samplePixelAtCursor() else { return }
+        let swatch = snapshot.sampler.sampleColor(px: sample.px, py: sample.py)
+        colorPickCard.pick = (point, sample.color, swatch)
+        updateToolbarLayout()
+    }
+
     override func mouseDown(with event: NSEvent) {
         autoSnap.clickSequence &+= 1
         if let win = window, !win.isKeyWindow { NSApp.activate(ignoringOtherApps: true); win.makeKeyAndOrderFront(nil) }
@@ -153,6 +174,19 @@ extension OverlayView {
         }
         watermarkPanel.endTextEditingIfNeeded()
         cornerSlider.endTextEditingIfNeeded()
+
+        if colorPickerActive, let sel = selection {
+            doubleClickCopyGuard.reset()
+            guard sel.contains(p) else { return }
+            pickColorAtCursor()
+            // 单击取色后若继续拖动，沿用选区的平移和缩放逻辑。
+            if let handle = Geometry.hitHandle(at: p, in: sel, cornerRadius: cornerRadiusPt) {
+                dragOp = .resizingSelection(handle: handle, initialRect: sel, mouseStart: p)
+            } else {
+                dragOp = .movingSelection(initialRect: sel, mouseStart: p)
+            }
+            return
+        }
 
         // 吸管模式或已锁定选区按住 ⌥ 单击：吸取屏幕任意像素作为标注颜色
         if eyedropperActive || (selection != nil && event.modifierFlags.contains(.option)) {
@@ -317,6 +351,7 @@ extension OverlayView {
 
         case .resizingSelection(let handle, let initial, let start):
             let delta = CGPoint(x: p.x - start.x, y: p.y - start.y)
+            if colorPickerActive, hypot(delta.x, delta.y) < 1.5 { return }
             selection = handle.resizedRect(from: initial, delta: delta, minSize: 8, preserveAspect: shift).intersection(bounds)
 
         case .drawingAnnotation(let tool, let start):
@@ -390,6 +425,7 @@ extension OverlayView {
     override func mouseUp(with event: NSEvent) {
         guard let op = dragOp else { return }
         dragOp = nil
+        if colorPickerActive { return }
 
         switch op {
         case .pendingSnapOrCreate(let anchor, let snapRect):

@@ -1393,6 +1393,12 @@
 "选区录制 GIF / MP4 视频 (%@)" = "Record the selection as GIF / MP4 (%@)";
 "识别 LaTeX 数学公式与实时预览 (⇧%@)" = "Recognize a LaTeX formula with live preview (⇧%@)";
 "正在页内原位翻译：按住画面对比原图，按 ↩ 复制翻译图（再次点击还原 · ⌥+点击打开双栏面板）" = "Translated in place: hold to compare with the original, ↩ copies the translated image (click again to restore · ⌥-click for side by side)";
+"取色器" = "Color Picker";
+"取色器：点击选区内任意位置查看 HEX / HSL 色值" = "Color Picker: click inside the selection to see HEX and HSL values";
+"复制 HEX" = "Copy HEX";
+"复制 HSL" = "Copy HSL";
+"关闭取色器" = "Close Color Picker";
+"复制色值失败，请重试" = "Couldn’t copy the color value. Try again.";
 "截图翻译：直接打开双栏流式翻译面板 (%@ · ⌥+点击原位译文)" = "Translate: open the side-by-side window (%@ · ⌥-click to translate in place)";
 "截图翻译：原位替换译文 (%@ · ⌥+点击打开双栏流式面板)" = "Translate: replace the text in place (%@ · ⌥-click for side by side)";
 "贴到桌面 (%@)" = "Pin to desktop (%@)";

@@ -7,6 +7,7 @@ import MSnipCore
 extension ToolbarView {
     func rebuildItems() {
         // 录屏与截图共用主栏，保留背景视图在原来的层级供录屏使用。
+        colorPickerButton.isHidden = !isCaptureMode
         backdrop.alphaValue = isCaptureMode ? 0 : 1
         var list: [HitItem] = []
         var x: CGFloat = showsDragHandle ? (Self.gripWidth + 1) : 4
@@ -158,6 +159,15 @@ extension ToolbarView {
                 tint: inPlaceTranslateActive ? MSnipUITheme.accent : nil,
                 action: .toggleInPlaceTranslate
             ))
+            let picker = iconAction(
+                x: &x, y: y, h: h, symbol: colorPickerActive ? "eyedropper.full" : "eyedropper.halffull",
+                tip: L("取色器：点击选区内任意位置查看 HEX / HSL 色值"),
+                enabled: true, active: colorPickerActive,
+                tint: colorPickerActive ? MSnipUITheme.accent : nil, action: .toggleColorPicker
+            )
+            list.append(picker)
+            colorPickerButton.frame = picker.rect
+            colorPickerButton.setAccessibilityValue(colorPickerActive)
 
             x = appendDivider(at: x, into: &list)
 

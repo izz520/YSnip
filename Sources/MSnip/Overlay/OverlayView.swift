@@ -14,6 +14,7 @@ final class OverlayView: NSView, NSTextFieldDelegate {
     let cornerSlider = OverlayCornerSliderView()
     let watermarkPanel = OverlayWatermarkPanelView()
     var qrBanners: [OverlayQRBannerView] = []
+    let colorPickCard = OverlayColorPickCardView()
     let saveMenu = OverlaySaveMenuView()
     let caliperView = OverlayCaliperLayerView()
     let magnifierView = OverlayMagnifierLayerView()
@@ -132,8 +133,20 @@ final class OverlayView: NSView, NSTextFieldDelegate {
             if let c = customPickedColor { style.color = c }
         }
     }
+    var colorPickerActive: Bool {
+        get { toolbar.colorPickerActive }
+        set {
+            guard newValue != toolbar.colorPickerActive else { return }
+            if window?.firstResponder is ColorPickButton { window?.makeFirstResponder(self) }
+            toolbar.colorPickerActive = newValue
+            if !newValue { colorPickCard.pick = nil }
+            syncMagnifierView()
+        }
+    }
+
     var eyedropperActive = false {
         didSet {
+            if eyedropperActive { colorPickerActive = false }
             toolbar.eyedropperActive = eyedropperActive
             subbar.eyedropperActive = eyedropperActive
             syncMagnifierView()
@@ -155,6 +168,7 @@ final class OverlayView: NSView, NSTextFieldDelegate {
     var selection: CGRect? {
         didSet {
             if selection != oldValue {
+                colorPickerActive = false
                 doubleClickCopyGuard.noteSelectionChanged()
                 cachedInPlaceTranslate = nil
                 cachedSelectionIsDark = nil
@@ -171,7 +185,13 @@ final class OverlayView: NSView, NSTextFieldDelegate {
     }
     var doc = AnnotationDocument()
     var activeTool: ToolKind? {
-        didSet { doubleClickCopyGuard.reset(); toolbar.activeTool = activeTool; subbar.activeTool = activeTool; syncMagnifierView() }
+        didSet {
+            if activeTool != nil { colorPickerActive = false }
+            doubleClickCopyGuard.reset()
+            toolbar.activeTool = activeTool
+            subbar.activeTool = activeTool
+            syncMagnifierView()
+        }
     }
     var colorIndex: Int = 0 {
         didSet {
@@ -186,7 +206,10 @@ final class OverlayView: NSView, NSTextFieldDelegate {
     var selectedObjectIndex: Int? {
         didSet {
             hoveredAnnotationHandle = nil
-            if selectedObjectIndex != nil { syncStyleFromSelectedObject() }
+            if selectedObjectIndex != nil {
+                colorPickerActive = false
+                syncStyleFromSelectedObject()
+            }
             updateToolbarLayout()
             needsDisplay = true
         }
@@ -393,13 +416,15 @@ extension OverlayView {
         }
     }
 
-    private func hudAvoidRects() -> [CGRect] {
+    private func hudAvoidRects(includingPicker: Bool = true) -> [CGRect] {
         var rects: [CGRect] = []
         if !toolbar.isHidden { rects.append(toolbar.frame) }
         if !subbar.isHidden { rects.append(subbar.frame) }
         if !sidePills.isHidden { rects.append(sidePills.frame) }
         if !cornerSlider.isHidden { rects.append(cornerSlider.frame) }
         if !watermarkPanel.isHidden { rects.append(watermarkPanel.frame) }
+        if includingPicker && !colorPickCard.isHidden { rects.append(colorPickCard.frame) }
+        if !saveMenu.isHidden { rects.append(saveMenu.frame) }
         for b in qrBanners where !b.isHidden { rects.append(b.frame) }
         return rects
     }
@@ -442,6 +467,7 @@ extension OverlayView {
 
         // PixPin 丝滑交互：拖拽拉框、平移或缩放选区期间暂时隐藏悬浮栏，松手瞬间一步到位呈现，零遮挡零阴影重算卡顿
         if isDraggingSelectionBox {
+            colorPickerActive = false
             toolbar.isHidden = true
             subbar.isHidden = true
             sidePills.isHidden = true
@@ -577,6 +603,13 @@ extension OverlayView {
             saveMenu.isHidden = true
         }
 
+        if let pick = colorPickCard.pick {
+            colorPickCard.setFrameOrigin(ColorPickCardLayout.place(
+                point: pick.point, cardSize: colorPickCard.frame.size, canvas: bounds,
+                safeTop: safeTop, safeBottom: safeBottom, obstacles: hudAvoidRects(includingPicker: false)
+            ))
+            syncMagnifierView()
+        }
         if let trV = inPlaceTranslateView { trV.frame = sel }
         syncSnapOverlayLayersOnly()
         syncShortcutTipsView()

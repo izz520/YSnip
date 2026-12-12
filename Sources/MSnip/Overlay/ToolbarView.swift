@@ -10,6 +10,7 @@ final class ToolbarView: GlassBarView {
         case toggleTextCapsule
         case selectColor(Int)
         case toggleEyedropper
+        case toggleColorPicker
         case selectStroke(CGFloat)
         case undo
         case redo
@@ -62,6 +63,16 @@ final class ToolbarView: GlassBarView {
     var nextStepNumber: Int = 1 { didSet { if oldValue != nextStepNumber { markItemsDirty() } } }
     var colorIndex: Int = 0 { didSet { if oldValue != colorIndex { markItemsDirty() } } }
     var customColor: RGBAColor? { didSet { if oldValue != customColor { markItemsDirty() } } }
+    var colorPickerActive = false { didSet { if oldValue != colorPickerActive { markItemsDirty() } } }
+    lazy var colorPickerButton = ColorPickButton(
+        frame: .zero, label: L("取色器"), target: self, action: #selector(toggleColorPicker)
+    )
+
+    @objc private func toggleColorPicker() {
+        FloatingTooltipHUD.hide(for: self)
+        onAction?(.toggleColorPicker)
+    }
+
     var eyedropperActive: Bool = false { didSet { if oldValue != eyedropperActive { markItemsDirty() } } }
     var lineWidth: CGFloat = 3.0 { didSet { if oldValue != lineWidth { markItemsDirty() } } }
     var cornerRadiusPt: CGFloat = 0 { didSet { if oldValue != cornerRadiusPt { markItemsDirty() } } }
@@ -102,6 +113,7 @@ final class ToolbarView: GlassBarView {
         super.init(frame: NSRect(x: 0, y: 0, width: 540, height: Self.barHeight))
         wantsLayer = true
         layer?.masksToBounds = false
+        addSubview(colorPickerButton)
         rebuildItems()
         itemsDirty = false
     }

@@ -17,10 +17,11 @@ struct QuickSaveFolder: Equatable {
 /// 剪贴板读写、临时拖拽文件生成与 PNG / 动图导出工具
 enum ClipboardAndSave {
     /// 将纯文本（如色值、坐标、OCR 识别结果）写入系统剪贴板
-    static func copyText(_ text: String) {
+    @discardableResult
+    static func copyText(_ text: String) -> Bool {
         let pb = NSPasteboard.general
         pb.clearContents()
-        pb.setString(text, forType: .string)
+        return pb.setString(text, forType: .string)
     }
 
     /// 从剪贴板文本尝试解析颜色值（支持 `#RRGGBB` / `#RGB` / `rgb(r, g, b)`）

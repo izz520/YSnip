@@ -194,3 +194,50 @@ public extension RGBAColor {
         return ctx.makeImage()
     }
 }
+
+/// 截图画布使用左上角原点，safeBottom 是可用区域的下边界坐标。
+public enum ColorPickCardLayout {
+    public static func place(
+        point: CGPoint, cardSize: CGSize, canvas: CGRect,
+        safeTop: CGFloat, safeBottom: CGFloat, obstacles: [CGRect]
+    ) -> CGPoint {
+        let w = cardSize.width, h = cardSize.height
+        let left = canvas.minX + 8, right = canvas.maxX - w - 8
+        let bottom = safeBottom - h
+        let xs = [round(point.x + 14), round(point.x - w - 14)]
+        let ys = [round(point.y + 14), round(point.y - h - 14)]
+        let panels = obstacles.map { $0.insetBy(dx: -4, dy: -4) }
+
+        func fits(_ origin: CGPoint) -> Bool {
+            let frame = CGRect(origin: origin, size: cardSize)
+            return !frame.contains(point) && !panels.contains(where: frame.intersects)
+        }
+
+        for y in ys where y >= safeTop && y <= bottom {
+            for x in xs where x >= left && x <= right {
+                let origin = CGPoint(x: x, y: y)
+                if fits(origin) { return origin }
+            }
+        }
+
+        // 靠屏幕边缘且旁边有工具栏时，沿面板边缘挪开。
+        let x = max(left, min(xs[0], right))
+        let y = max(safeTop, min(ys[0], bottom))
+        let candidatesX = [x, left, right] + panels.flatMap { [$0.minX - w, $0.maxX] }
+        let candidatesY = [y, safeTop, bottom] + panels.flatMap { [$0.minY - h, $0.maxY] }
+        var nearest = CGPoint(x: x, y: y)
+        var distance = CGFloat.infinity
+        for cy in candidatesY where cy >= safeTop && cy <= bottom {
+            for cx in candidatesX where cx >= left && cx <= right {
+                let origin = CGPoint(x: cx, y: cy)
+                guard fits(origin) else { continue }
+                let d = hypot(cx + w / 2 - point.x, cy + h / 2 - point.y)
+                if d < distance {
+                    nearest = origin
+                    distance = d
+                }
+            }
+        }
+        return nearest
+    }
+}

@@ -280,9 +280,10 @@ extension OverlayView {
 
     func isMagnifierVisible(at point: CGPoint?) -> Bool {
         guard let pt = point, snapshot.isSamplerReady, bounds.contains(pt), !isEditingText, !watermarkPanel.isEditingInput, !cornerSlider.isEditingInput else { return false }
-        let floatingPanels: [NSView] = [toolbar, subbar, sidePills, cornerSlider, watermarkPanel, saveMenu] + qrBanners
+        let floatingPanels: [NSView] = [toolbar, subbar, sidePills, cornerSlider, watermarkPanel, saveMenu, colorPickCard] + qrBanners
         if floatingPanels.contains(where: { !$0.isHidden && $0.frame.insetBy(dx: -4, dy: -4).contains(pt) }) { return false }
         if toolbar.inPlaceTranslateActive, let sel = selection, sel.contains(pt) { return false }
+        if colorPickerActive { return selection?.contains(pt) == true }
         if eyedropperActive { return true }
         if let forced = magnifierVisibilityOverride { return forced || optionPressed }
         if caliperActive || selection == nil { return true }
@@ -302,7 +303,14 @@ extension OverlayView {
         if y + cardH + 8 > bounds.height { y = round(pt.y - cardH - 16) }
         x = min(max(8, x), bounds.width - cardW - 8)
         y = min(max(8, y), bounds.height - cardH - 8)
-        return CGRect(x: x, y: y, width: cardW, height: cardH)
+        var frame = CGRect(x: x, y: y, width: cardW, height: cardH)
+        if !colorPickCard.isHidden, frame.intersects(colorPickCard.frame) {
+            frame.origin = ColorPickCardLayout.place(
+                point: pt, cardSize: frame.size, canvas: bounds, safeTop: 8, safeBottom: bounds.height - 8,
+                obstacles: [colorPickCard.frame, toolbar.frame, sidePills.frame]
+            )
+        }
+        return frame
     }
 
     /// 零 `NSView.draw` 同步纯 GPU 放大镜位置、15×9 硬件放大微切片与 CoreText 读数条
@@ -315,7 +323,8 @@ extension OverlayView {
         let refMinX = useRelativeCoordinates ? Int(((selection ?? hoveredAutoRect)?.minX ?? 0) * snapshot.scaleFactor) : 0
         let refMinY = useRelativeCoordinates ? Int(((selection ?? hoveredAutoRect)?.minY ?? 0) * snapshot.scaleFactor) : 0
         let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        let key = "\(sample.px),\(sample.py)|\(refMinX),\(refMinY)|\(colorCopyFormat.rawValue)|\(useRelativeCoordinates)|\(eyedropperActive)|\(caliperActive)|\(optionPressed)|\(selection != nil)|\(magnifierVisibilityOverride == true)|\(isDark)"
+        let formatKey = usesPickerKeyboardNavigation ? "⇧" : "Tab"
+        let key = "\(sample.px),\(sample.py)|\(refMinX),\(refMinY)|\(colorCopyFormat.rawValue)|\(formatKey)|\(useRelativeCoordinates)|\(eyedropperActive)|\(colorPickerActive)|\(caliperActive)|\(optionPressed)|\(selection != nil)|\(magnifierVisibilityOverride == true)|\(isDark)"
         if key == lastMagnifierKey {
             magnifierView.moveOnly(to: origin)
             return
@@ -326,11 +335,11 @@ extension OverlayView {
         let colorText = sample.color.formatted(as: colorCopyFormat)
         let patchCG = cropMagnifierPatch(px: sample.px, py: sample.py, cols: Self.loupeCols, rows: Self.loupeRows)
 
-        let pickMode = eyedropperActive || (selection != nil && optionPressed)
+        let pickMode = colorPickerActive || eyedropperActive || (selection != nil && optionPressed)
         let forceVisible = (selection != nil && magnifierVisibilityOverride == true)
         let kCopy = keyUpper(.copy), kCal = keyUpper(.caliper), kCoord = keyUpper(.copyCoord)
         let kRel = keyUpper(.backdropOrCoord), kMag = keyUpper(.toggleMagnifier)
-        let legendKey = "\(pickMode)|\(caliperActive)|\(useRelativeCoordinates)|\(forceVisible)|\(kCopy)\(kCal)\(kCoord)\(kRel)\(kMag)|\(isDark)"
+        let legendKey = "\(formatKey)|\(pickMode)|\(caliperActive)|\(useRelativeCoordinates)|\(forceVisible)|\(kCopy)\(kCal)\(kCoord)\(kRel)\(kMag)|\(isDark)"
 
         magnifierView.updateGPU(
             origin: origin,
@@ -349,7 +358,7 @@ extension OverlayView {
                 width: Self.loupeCardW, height: 46, scale: max(1.0, self.snapshot.scaleFactor),
                 pickMode: pickMode, caliperActive: self.caliperActive,
                 useRelativeCoordinates: self.useRelativeCoordinates, forceVisible: forceVisible,
-                keys: (kCopy, kCal, kCoord, kRel, kMag)
+                keys: (kCopy, kCal, kCoord, kRel, kMag, formatKey)
             )
             if let img { self.magnifierLegendCache = (legendKey, img) }
             return img
@@ -405,7 +414,7 @@ extension OverlayView {
     private static func renderLegendCache(
         width: CGFloat, height: CGFloat, scale: CGFloat,
         pickMode: Bool, caliperActive: Bool, useRelativeCoordinates: Bool, forceVisible: Bool,
-        keys: (copy: String, cal: String, coord: String, rel: String, mag: String)
+        keys: (copy: String, cal: String, coord: String, rel: String, mag: String, format: String)
     ) -> CGImage? {
         let pw = Int((width * scale).rounded()), ph = Int((height * scale).rounded())
         guard pw > 0, ph > 0, let ctx = CGContext(
@@ -418,7 +427,7 @@ extension OverlayView {
         defer { NSGraphicsContext.current = prev }
         let coral = NSColor(srgbRed: 0.965, green: 0.255, blue: 0.376, alpha: 1.0)
         drawMiniKeyHint(ctx: ctx, x: 14, y: 2, key: pickMode ? L("左键") : keys.copy, label: pickMode ? L("吸色") : L("色值"))
-        drawMiniKeyHint(ctx: ctx, x: 80, y: 2, key: "Tab", label: L("格式"))
+        drawMiniKeyHint(ctx: ctx, x: 80, y: 2, key: keys.format, label: L("格式"))
         drawMiniKeyHint(ctx: ctx, x: 14, y: 17, key: keys.cal, label: caliperActive ? L("关距") : L("测距"), activeTint: caliperActive ? coral : nil)
         drawMiniKeyHint(ctx: ctx, x: 80, y: 17, key: keys.coord, label: L("坐标"))
         drawMiniKeyHint(ctx: ctx, x: 14, y: 32, key: keys.rel, label: useRelativeCoordinates ? L("绝对") : L("相对"), activeTint: useRelativeCoordinates ? MSnipUITheme.accent : nil)
