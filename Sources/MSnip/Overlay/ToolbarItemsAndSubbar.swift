@@ -51,7 +51,7 @@ extension ToolbarView {
 
         let brushActive = (activeTool == .pen || activeTool == .highlighter || activeTool == .line)
         let curBrush = brushActive ? activeTool! : lastBrushTool
-        let brushSym = (curBrush == .pen) ? "pencil" : curBrush.sfSymbolName
+        let brushSym = curBrush == .pen && !isCaptureMode ? "pencil" : curBrush.sfSymbolName
         list.append(groupedToolItem(
             x: &x, y: y, h: h,
             symbol: brushSym,
@@ -109,7 +109,7 @@ extension ToolbarView {
         let eraserActive = (activeTool == .eraser)
         list.append(groupedToolItem(
             x: &x, y: y, h: h,
-            symbol: "eraser",
+            symbol: isCaptureMode ? "eraser.line.dashed" : "eraser",
             hasChevron: false,
             active: eraserActive,
             tip: L("橡皮擦：点击或涂抹擦除标注 (%@)", keyUpper(.eraser)),
@@ -124,7 +124,7 @@ extension ToolbarView {
         } else {
             // 3) 页面内交互与多模态功能键（长截图 / 录视频 / 页内实况识字 / 页内翻译）
             list.append(iconAction(x: &x, y: y, h: h, symbol: "msnip.longshot", tip: L("滚动长截图 (%@)", keyUpper(.longShot)), enabled: true, action: .startLongShot))
-            list.append(iconAction(x: &x, y: y, h: h, symbol: "video", tip: L("选区录制 GIF / MP4 视频 (%@)", keyUpper(.record)), enabled: true, action: .startRecording))
+            list.append(iconAction(x: &x, y: y, h: h, symbol: "record.circle", tip: L("选区录制 GIF / MP4 视频 (%@)", keyUpper(.record)), enabled: true, action: .startRecording))
             let ocrTip: String = switch ocrPresentation {
             case .auto:       L("提取文字：小块区域直接复制，大区域打开双栏对照 (%@ · ⌥+点击换另一种)", keyUpper(.ocr))
             case .dualPane:   L("提取文字：打开双栏对照面板 (%@ · ⌥+点击静默复制)", keyUpper(.ocr))
@@ -139,7 +139,7 @@ extension ToolbarView {
             ))
             list.append(iconAction(
                 x: &x, y: y, h: h,
-                symbol: "function",
+                symbol: "msnip.function",
                 tip: L("识别 LaTeX 数学公式与实时预览 (⇧%@)", keyUpper(.ocr)),
                 enabled: true,
                 action: .recognizeLatex
@@ -151,7 +151,7 @@ extension ToolbarView {
                     : L("截图翻译：原位替换译文 (%@ · ⌥+点击打开双栏流式面板)", keyUpper(.translate)))
             list.append(iconAction(
                 x: &x, y: y, h: h,
-                symbol: "character.bubble",
+                symbol: "msnip.translate",
                 tip: trTip,
                 enabled: true,
                 active: inPlaceTranslateActive,
@@ -163,7 +163,7 @@ extension ToolbarView {
 
             // 4) 终态输出组：贴图 / 保存 / 关闭 / 复制主按钮
             let pinTip = pinHint.isEmpty ? L("贴到桌面 (%@)", keyUpper(.pin)) : L("贴到桌面 (%@ / %@)", keyUpper(.pin), pinHint)
-            list.append(iconAction(x: &x, y: y, h: h, symbol: "pin", tip: pinTip, enabled: true, action: .pin))
+            list.append(iconAction(x: &x, y: y, h: h, symbol: "msnip.pin", tip: pinTip, enabled: true, action: .pin))
             let saveIconRect = CGRect(x: x, y: y, width: 24, height: h)
             x += 24
             list.append(HitItem(
@@ -172,7 +172,7 @@ extension ToolbarView {
                 enabled: true,
                 draw: { ctx, r, hov in
                     Self.drawButtonBg(ctx: ctx, rect: r, active: false, hovered: hov, capture: true)
-                    Self.drawToolbarIcon("square.and.arrow.down", in: r, alpha: 0.96, tint: MSnipUITheme.toolbarInk)
+                    Self.drawMainIcon("msnip.save", in: r.offsetBy(dx: 1, dy: 0), capture: true)
                 },
                 action: .quickSave
             ))
@@ -184,13 +184,13 @@ extension ToolbarView {
                 enabled: true,
                 draw: { ctx, r, hov in
                     Self.drawButtonBg(ctx: ctx, rect: r, active: false, hovered: hov, capture: true)
-                    Self.drawSmallChevron(ctx: ctx, x: r.midX - 1.0, centerY: r.midY + 0.5, active: false)
+                    Self.drawSmallChevron(ctx: ctx, x: r.midX - 2, centerY: r.midY, active: false)
                 },
                 action: .save
             ))
             list.append(iconAction(x: &x, y: y, h: h, symbol: "xmark", tip: L("直接退出截图 (%@)", keyUpper(.cancel)), enabled: true, tint: MSnipUITheme.danger, action: .cancel))
             list.append(iconAction(
-                x: &x, y: y, h: h, symbol: "doc.on.doc",
+                x: &x, y: y, h: h, symbol: "square.on.square",
                 tip: L("复制到剪贴板 (%@ / ↩ / 双击选区)", keyUpper(.copy)),
                 enabled: true, tint: MSnipUITheme.accent, action: .confirmCopy
             ))
@@ -224,9 +224,9 @@ extension ToolbarView {
                 Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov, capture: capture)
                 let iconRect = hasChevron ? CGRect(x: r.minX + 4, y: r.minY, width: 19, height: r.height) : r
                 let tint = active ? MSnipUITheme.accent : MSnipUITheme.toolbarInk
-                Self.drawToolbarIcon(symbol, in: iconRect, alpha: 0.96, tint: tint)
+                Self.drawMainIcon(symbol, in: iconRect, capture: capture, tint: tint)
                 if hasChevron {
-                    Self.drawSmallChevron(ctx: ctx, x: r.maxX - 8.0, centerY: r.midY + 0.5, active: active)
+                    Self.drawSmallChevron(ctx: ctx, x: r.maxX - 8.0, centerY: capture ? r.midY : r.midY + 0.5, active: active)
                 }
             },
             action: .selectTool(targetTool)
@@ -268,7 +268,7 @@ extension ToolbarView {
             enabled: enabled,
             draw: { [capture = isCaptureMode] ctx, r, hov in
                 Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov && enabled, tint: tint, capture: capture)
-                Self.drawToolbarIcon(symbol, in: r, alpha: enabled ? 0.96 : 0.30, tint: tint ?? MSnipUITheme.toolbarInk)
+                Self.drawMainIcon(symbol, in: r, capture: capture, alpha: enabled ? 0.96 : 0.30, tint: tint ?? MSnipUITheme.toolbarInk)
             },
             action: action
         )

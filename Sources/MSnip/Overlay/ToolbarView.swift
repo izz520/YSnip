@@ -328,7 +328,120 @@ extension ToolbarView {
         GeekTheme.drawSymbol(name, pointSize: pointSize, weight: .medium, in: rect, alpha: alpha, tint: tint)
     }
 
-    /// 截图主工具栏居中字号图标渲染（14pt 基准 + 按符号墨迹密度微调字号与字重，让整排图标视觉大小与清晰度齐平）
+    /// 按 1x / 2x 实图校准笔画重心，偏移只作用于绘制区域。
+    static func drawMainIcon(_ name: String, in rect: CGRect, capture: Bool, alpha: CGFloat = 0.96, tint: NSColor = MSnipUITheme.toolbarInk) {
+        guard capture else {
+            drawToolbarIcon(name, in: rect, alpha: alpha, tint: tint)
+            return
+        }
+
+        let path: ((CGContext) -> Void)? = switch name {
+        case "msnip.function": functionPath
+        case "msnip.pin": pinPath
+        case "msnip.save": savePath
+        case "msnip.translate": translationPath
+        default: nil
+        }
+        if let path {
+            drawLineIcon(in: rect, color: tint.withAlphaComponent(alpha), path: path)
+            return
+        }
+
+        let (size, weight, dx, dy): (CGFloat, NSFont.Weight, CGFloat, CGFloat) = switch name {
+        case "scribble": (14, .medium, -0.5, -0.5)
+        case "arrow.up.right": (18, .regular, -0.5, 0)
+        case "character": (18.5, .regular, 0, -0.5)
+        case "eraser.line.dashed": (13, .medium, 0, -0.5)
+        case "xmark": (16.5, .regular, 0, 0)
+        case "line.diagonal": (16, .medium, 0, 0)
+        case "arrow.uturn.backward", "arrow.uturn.forward": (15, .medium, 0, 0)
+        case "rectangle", "light.max", "msnip.longshot": (13, .medium, 0, 0)
+        case "square.on.square": (13, .semibold, 0, 0)
+        case "checkerboard.rectangle": (13, .regular, 0, 0)
+        default: (name.hasSuffix(".circle") ? 13.5 : 14, .medium, 0, 0)
+        }
+        GeekTheme.drawSymbol(name, pointSize: size, weight: weight, in: rect.offsetBy(dx: dx, dy: dy), alpha: alpha, tint: tint)
+    }
+
+    private static func drawLineIcon(in rect: CGRect, color: NSColor, path: (CGContext) -> Void) {
+        guard let ctx = NSGraphicsContext.current?.cgContext else { return }
+        ctx.saveGState()
+        ctx.translateBy(x: rect.midX - 8, y: rect.midY - 8)
+        ctx.setStrokeColor(color.cgColor)
+        ctx.setLineWidth(1.35)
+        ctx.setLineCap(.round)
+        ctx.setLineJoin(.round)
+        path(ctx)
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+
+    /// 收紧 ƒ(x) 的字距，让括号与相邻图标等高时仍能留出左右间距。
+    private static func functionPath(_ ctx: CGContext) {
+        ctx.setLineWidth(1.25)
+        ctx.move(to: CGPoint(x: 0, y: 13.5))
+        ctx.addCurve(to: CGPoint(x: 2.5, y: 10.5), control1: CGPoint(x: 1.75, y: 13.75), control2: CGPoint(x: 2, y: 13))
+        ctx.addLine(to: CGPoint(x: 3.5, y: 5.5))
+        ctx.addCurve(to: CGPoint(x: 6, y: 2.5), control1: CGPoint(x: 4, y: 3), control2: CGPoint(x: 4.25, y: 2.25))
+        ctx.move(to: CGPoint(x: 1, y: 6.5))
+        ctx.addLine(to: CGPoint(x: 5, y: 6.5))
+
+        ctx.move(to: CGPoint(x: 8, y: 2.5))
+        ctx.addQuadCurve(to: CGPoint(x: 8, y: 13.5), control: CGPoint(x: 4.5, y: 8))
+        ctx.move(to: CGPoint(x: 14, y: 2.5))
+        ctx.addQuadCurve(to: CGPoint(x: 14, y: 13.5), control: CGPoint(x: 17.5, y: 8))
+        ctx.move(to: CGPoint(x: 9.25, y: 5.5))
+        ctx.addLine(to: CGPoint(x: 12.75, y: 10.5))
+        ctx.move(to: CGPoint(x: 12.75, y: 5.5))
+        ctx.addLine(to: CGPoint(x: 9.25, y: 10.5))
+    }
+
+    private static func pinPath(_ ctx: CGContext) {
+        ctx.move(to: CGPoint(x: 8.5, y: 1.5))
+        ctx.addLine(to: CGPoint(x: 14.5, y: 7.5))
+        ctx.move(to: CGPoint(x: 9.5, y: 2.5))
+        ctx.addLine(to: CGPoint(x: 5.5, y: 6))
+        ctx.addQuadCurve(to: CGPoint(x: 2, y: 7), control: CGPoint(x: 3.5, y: 5.5))
+        ctx.addLine(to: CGPoint(x: 9, y: 14))
+        ctx.addQuadCurve(to: CGPoint(x: 10, y: 10.5), control: CGPoint(x: 10.5, y: 12.5))
+        ctx.addLine(to: CGPoint(x: 13.5, y: 6.5))
+        ctx.move(to: CGPoint(x: 5.5, y: 10.5))
+        ctx.addLine(to: CGPoint(x: 1.5, y: 14.5))
+    }
+
+    private static func savePath(_ ctx: CGContext) {
+        ctx.move(to: CGPoint(x: 8, y: 1))
+        ctx.addLine(to: CGPoint(x: 8, y: 10))
+        ctx.move(to: CGPoint(x: 4.5, y: 6.5))
+        ctx.addLine(to: CGPoint(x: 8, y: 10))
+        ctx.addLine(to: CGPoint(x: 11.5, y: 6.5))
+        ctx.move(to: CGPoint(x: 1.5, y: 10))
+        ctx.addArc(tangent1End: CGPoint(x: 1.5, y: 13.5), tangent2End: CGPoint(x: 8, y: 13.5), radius: 1.5)
+        ctx.addArc(tangent1End: CGPoint(x: 14.5, y: 13.5), tangent2End: CGPoint(x: 14.5, y: 10), radius: 1.5)
+        ctx.addLine(to: CGPoint(x: 14.5, y: 10))
+    }
+
+    /// 小尺寸下省去双气泡，给「文」和「A」留出可辨认的笔画间距。
+    private static func translationPath(_ ctx: CGContext) {
+        ctx.translateBy(x: 0.5, y: 0.5)
+        ctx.scaleBy(x: 15.0 / 16, y: 15.0 / 16)
+        ctx.move(to: CGPoint(x: 5.5, y: 1))
+        ctx.addLine(to: CGPoint(x: 5.5, y: 3))
+        ctx.move(to: CGPoint(x: 1, y: 3))
+        ctx.addLine(to: CGPoint(x: 10, y: 3))
+        ctx.move(to: CGPoint(x: 8.5, y: 3))
+        ctx.addQuadCurve(to: CGPoint(x: 1.5, y: 12), control: CGPoint(x: 7.5, y: 9))
+        ctx.move(to: CGPoint(x: 3, y: 5.5))
+        ctx.addQuadCurve(to: CGPoint(x: 7.5, y: 10.5), control: CGPoint(x: 4.5, y: 9))
+
+        ctx.move(to: CGPoint(x: 8, y: 15))
+        ctx.addLine(to: CGPoint(x: 11.5, y: 6.5))
+        ctx.addLine(to: CGPoint(x: 15, y: 15))
+        ctx.move(to: CGPoint(x: 9.25, y: 12))
+        ctx.addLine(to: CGPoint(x: 13.75, y: 12))
+    }
+
+    /// 贴图、录屏、二级工具栏和浮层图标按各自的基准字号绘制。
     static func drawToolbarIcon(_ name: String, in rect: CGRect, baseSize: CGFloat = 14.0, alpha: CGFloat = 0.96, tint: NSColor = MSnipUITheme.toolbarInk) {
         let (delta, weight): (CGFloat, NSFont.Weight) = {
             switch name {
