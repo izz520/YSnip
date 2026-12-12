@@ -464,7 +464,7 @@ private final class PillControl: NSView {
         let bgColor: NSColor
         switch style {
         case .subtleButton:
-            let alpha: CGFloat = isPressed ? 0.20 : (isHovered ? 0.14 : 0.09)
+            let alpha: CGFloat = isPressed ? 0.30 : (isHovered ? 0.22 : 0.09)
             bgColor = NSColor.labelColor.withAlphaComponent(alpha)
         case .primaryButton:
             bgColor = isPressed || isHovered ? GeekTheme.primaryHover : GeekTheme.primary
@@ -535,7 +535,7 @@ final class CircleIconButton: NSView {
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        let alpha: CGFloat = isPressed ? 0.18 : (isHovered ? 0.13 : (showRestingFill ? 0.08 : 0.0))
+        let alpha: CGFloat = isPressed ? 0.28 : (isHovered ? 0.20 : (showRestingFill ? 0.08 : 0.0))
         if alpha > 0 {
             NSColor.labelColor.withAlphaComponent(alpha).setFill()
             NSBezierPath(ovalIn: bounds).fill()

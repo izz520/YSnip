@@ -249,15 +249,17 @@ private final class GeekSegmentLabelsView: NSView {
         for (i, label) in owner.items.enumerated() {
             let sr = rects[i]
             let active = (i == owner.selectedIndex)
-            if !active && owner.hoveredIdx == i {
+            let hovered = !active && owner.hoveredIdx == i
+            if hovered {
                 let p = CGPath(roundedRect: sr, cornerWidth: 6.0, cornerHeight: 6.0, transform: nil)
-                ctx.setFillColor(GeekTheme.hoverSoft.cgColor)
+                ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
                 ctx.addPath(p); ctx.fillPath()
             }
             let font: NSFont = owner.monoFont
                 ? .monospacedSystemFont(ofSize: 12.0, weight: active ? .medium : .regular)
                 : .systemFont(ofSize: 12.5, weight: active ? .medium : .regular)
-            let fg = active ? GeekTheme.primaryInk : GeekTheme.inkSecondary
+            let inactiveInk = hovered ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
+            let fg = active ? GeekTheme.primaryInk : inactiveInk
             if let syms = owner.symbols, syms.indices.contains(i),
                let entry = GeekTheme.symbolEntry(syms[i], pointSize: 11.5, weight: active ? .medium : .regular) {
                 let textW = GeekTheme.measureTextWidth(label, font: font)

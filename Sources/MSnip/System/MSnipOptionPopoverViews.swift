@@ -119,11 +119,15 @@ final class OptionRowView: NSView {
         let accent = MSnipUITheme.accent
         let showHover = hovered || keyboardFocused
 
-        if item.isEnabled && (item.isSelected || showHover) {
+        if item.isEnabled && item.isSelected {
             let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
             ctx.setFillColor(MSnipUITheme.menuSelection.cgColor)
             ctx.addPath(p)
             ctx.fillPath()
+        }
+
+        if item.isEnabled && showHover {
+            MSnipUITheme.drawHover(ctx: ctx, rect: r, radius: 8)
         }
 
         var leftX: CGFloat = showLeadingGutter ? 32 : 14
@@ -225,7 +229,7 @@ final class OptionFooterRowView: NSView {
             let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
             let fill = isDestructive
                 ? (dark ? GeekTheme.danger : MSnipUITheme.danger).withAlphaComponent(0.12)
-                : (dark ? GeekTheme.controlHover : MSnipUITheme.hoverFill)
+                : MSnipUITheme.hoverFill
             ctx.setFillColor(fill.cgColor)
             ctx.addPath(p)
             ctx.fillPath()

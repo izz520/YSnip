@@ -65,45 +65,45 @@ final class GeekButton: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
         let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
+        let lit = hovered && isEnabled
         let alpha: CGFloat = isEnabled ? 1.0 : 0.45
         ctx.saveGState()
         let fg: NSColor
         switch style {
         case .emeraldSoft:
-            ctx.setFillColor((hovered ? GeekTheme.emerald.withAlphaComponent(0.24) : GeekTheme.emeraldSoft).cgColor)
+            ctx.setFillColor((lit ? GeekTheme.emerald.withAlphaComponent(0.30) : GeekTheme.emeraldSoft).cgColor)
             ctx.addPath(p); ctx.fillPath()
             ctx.setStrokeColor(GeekTheme.emerald.withAlphaComponent(0.38).cgColor)
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
             fg = GeekTheme.emeraldInk
         case .amberSoft:
-            ctx.setFillColor(GeekTheme.amber.withAlphaComponent(hovered ? 0.24 : 0.14).cgColor)
+            ctx.setFillColor(GeekTheme.amber.withAlphaComponent(lit ? 0.30 : 0.14).cgColor)
             ctx.addPath(p); ctx.fillPath()
             ctx.setStrokeColor(GeekTheme.amber.withAlphaComponent(0.45).cgColor)
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
             fg = GeekTheme.amber
         case .dangerSoft:
-            ctx.setFillColor(GeekTheme.danger.withAlphaComponent(hovered ? 0.24 : 0.14).cgColor)
+            ctx.setFillColor(GeekTheme.danger.withAlphaComponent(lit ? 0.30 : 0.14).cgColor)
             ctx.addPath(p); ctx.fillPath()
             ctx.setStrokeColor(GeekTheme.danger.withAlphaComponent(0.50).cgColor)
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
             fg = GeekTheme.danger
         case .accent:
-            ctx.setFillColor((hovered && isEnabled ? GeekTheme.primaryHover : GeekTheme.primary).cgColor)
+            ctx.setFillColor((lit ? GeekTheme.primaryHover : GeekTheme.primary).cgColor)
             ctx.addPath(p); ctx.fillPath()
             fg = GeekTheme.primaryInk
         case .subtle:
-            let lit = hovered && isEnabled
             ctx.setFillColor((lit ? GeekTheme.controlHover : GeekTheme.controlBg).cgColor)
             ctx.addPath(p); ctx.fillPath()
             ctx.setStrokeColor((lit ? GeekTheme.borderStrong : GeekTheme.border).cgColor)
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
             fg = GeekTheme.inkPrimary
         case .ghost:
-            if hovered && isEnabled {
-                ctx.setFillColor(GeekTheme.pillSubtle.cgColor)
+            if lit {
+                ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
                 ctx.addPath(p); ctx.fillPath()
             }
-            fg = (hovered && isEnabled) ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
+            fg = lit ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
         }
 
         if let drawer = customIconDrawer, title.isEmpty {
@@ -256,7 +256,7 @@ final class ProviderRowCellView: NSTableCellView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         if isRowSelected || hovered {
             let bg = CGPath(roundedRect: bounds.insetBy(dx: 4, dy: 2), cornerWidth: 7.5, cornerHeight: 7.5, transform: nil)
-            ctx.setFillColor((isRowSelected ? GeekTheme.controlHover : GeekTheme.hoverSoft).cgColor)
+            ctx.setFillColor((hovered ? MSnipUITheme.hoverFill : MSnipUITheme.menuSelection).cgColor)
             ctx.addPath(bg); ctx.fillPath()
             if isRowSelected {
                 ctx.setStrokeColor(GeekTheme.borderStrong.cgColor)

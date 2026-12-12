@@ -589,7 +589,7 @@ private final class ToastCardView: NSView {
                 align: .center
             )
             if hoveredClose {
-                ctx.setFillColor((isDark ? NSColor.white.withAlphaComponent(0.12) : MSnipUITheme.hoverFill).cgColor)
+                ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
                 ctx.fillEllipse(in: closeBtnRect)
             }
             let xInset: CGFloat = compact ? 4.3 : 6.5

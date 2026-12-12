@@ -157,7 +157,7 @@ final class RecordingControlBarView: NSView {
                 let r = CGRect(x: x, y: y, width: 46, height: h)
                 list.append(HitSlot(rect: r, tip: L("切换为 %@ 格式", fmt.badgeTitle), action: .selectFormat(fmt)) { ctx, rect, hov in
                     ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: active, hovered: hov)
-                    Self.drawOpticalLabel(fmt.badgeTitle, in: rect, font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold), color: active ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary)
+                    Self.drawOpticalLabel(fmt.badgeTitle, in: rect, font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .semibold), color: active || hov ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary)
                 })
                 x += 48
             }

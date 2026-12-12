@@ -38,7 +38,7 @@ enum GeekTheme {
     static let barBg        = windowBg
     static let cardBg       = MSnipUITheme.glassTint
     static let controlBg    = MSnipUITheme.dyn(light: .white, dark: MSnipUITheme.rgb(0x262626))
-    static let controlHover = MSnipUITheme.hoverFill
+    static let controlHover = MSnipUITheme.controlHover
     static let segTrackBg   = MSnipUITheme.dyn(light: MSnipUITheme.rgb(0xE5E5E5), dark: MSnipUITheme.rgb(0x232323))
     static let segActiveBg  = primary
     static let switchOffBg  = MSnipUITheme.dyn(light: MSnipUITheme.rgb(0xD4D4D8), dark: MSnipUITheme.rgb(0x404040))
@@ -133,7 +133,7 @@ final class GeekHoverRowView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard hovered, let ctx = NSGraphicsContext.current?.cgContext else { return }
-        ctx.setFillColor(GeekTheme.hoverSoft.cgColor)
+        ctx.setFillColor(MSnipUITheme.hoverFill.withAlphaComponent(0.10).cgColor)
         ctx.fill(bounds)
     }
 }
@@ -239,9 +239,13 @@ final class GeekToggleSwitch: NSView {
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
         let p = CGPath(roundedRect: r, cornerWidth: r.height * 0.5, cornerHeight: r.height * 0.5, transform: nil)
         ctx.saveGState()
-        let trackFill: NSColor = isOn ? GeekTheme.accent : (hovered ? GeekTheme.borderStrong : GeekTheme.switchOffBg)
+        let trackFill = isOn ? GeekTheme.accent : GeekTheme.switchOffBg
         ctx.setFillColor(trackFill.cgColor)
         ctx.addPath(p); ctx.fillPath()
+        if hovered {
+            ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
+            ctx.addPath(p); ctx.fillPath()
+        }
         ctx.setStrokeColor((isOn ? GeekTheme.accent : GeekTheme.border).cgColor)
         ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
 

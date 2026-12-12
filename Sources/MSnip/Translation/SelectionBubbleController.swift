@@ -425,7 +425,7 @@ final class SelectionBubbleView: NSView {
         let r = bounds.insetBy(dx: 0.75, dy: 0.75)
         let path = CGPath(ellipseIn: r, transform: nil)
         ctx.saveGState()
-        let border = (pressed || hovered) ? ResultTheme.accent.withAlphaComponent(0.65) : ResultTheme.borderStrong
+        let border = (pressed || hovered) ? ResultTheme.accent : ResultTheme.borderStrong
         ctx.setFillColor(ResultTheme.glassTint.cgColor)
         ctx.addPath(path); ctx.fillPath()
         if pressed || hovered {
@@ -433,7 +433,7 @@ final class SelectionBubbleView: NSView {
             ctx.addPath(path); ctx.fillPath()
         }
         ctx.setStrokeColor(border.cgColor)
-        ctx.setLineWidth(1.0)
+        ctx.setLineWidth(pressed || hovered ? 1.5 : 1.0)
         ctx.addPath(path); ctx.strokePath()
         GeekTheme.drawSymbol("character.bubble", pointSize: 11.5, weight: .semibold, in: bounds, alpha: 0.98, tint: ResultTheme.accent)
         ctx.restoreGState()

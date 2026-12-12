@@ -638,13 +638,13 @@ final class OCRPillButton: NSView {
             ctx.setFillColor(ResultTheme.activeSoftFill.cgColor)
             ctx.addPath(path)
             ctx.fillPath()
-            ctx.setStrokeColor(ResultTheme.accent.withAlphaComponent(0.55).cgColor)
+            ctx.setStrokeColor(ResultTheme.accent.withAlphaComponent(hovered ? 1 : 0.55).cgColor)
             ctx.setLineWidth(1.0)
             ctx.addPath(path)
             ctx.strokePath()
             fg = MSnipUITheme.accentHover
         } else {
-            ctx.setFillColor((hovered ? ResultTheme.subtleFill : ResultTheme.cardSolid).cgColor)
+            ctx.setFillColor((hovered ? ResultTheme.controlHover : ResultTheme.cardSolid).cgColor)
             ctx.addPath(path)
             ctx.fillPath()
             ctx.setStrokeColor(ResultTheme.borderStrong.cgColor)

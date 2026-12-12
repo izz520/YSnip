@@ -348,11 +348,12 @@ private final class ProviderPickerRowView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 6, dy: 1.5)
-        if selected || hovered {
+        if selected {
             let p = CGPath(roundedRect: r, cornerWidth: 8.0, cornerHeight: 8.0, transform: nil)
-            ctx.setFillColor((selected ? GeekTheme.accentSoft : GeekTheme.controlHover).cgColor)
+            ctx.setFillColor(GeekTheme.accentSoft.cgColor)
             ctx.addPath(p); ctx.fillPath()
         }
+        if hovered { MSnipUITheme.drawHover(ctx: ctx, rect: r, radius: 8) }
         let iconBox = CGRect(x: 14, y: GeekTheme.snap((bounds.height - 28) * 0.5), width: 28, height: 28)
         let ip = CGPath(roundedRect: iconBox, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
         ctx.setFillColor(GeekTheme.controlBg.cgColor); ctx.addPath(ip); ctx.fillPath()

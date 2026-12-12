@@ -133,7 +133,6 @@ extension ToolbarView {
                 symbol: "text.viewfinder",
                 tip: ocrTip,
                 enabled: true,
-                tint: MSnipUITheme.toolbarInk,
                 action: .ocr(optionHeld: false)
             ))
             list.append(iconAction(
@@ -141,7 +140,6 @@ extension ToolbarView {
                 symbol: "function",
                 tip: L("识别 LaTeX 数学公式与实时预览 (⇧%@)", keyUpper(.ocr)),
                 enabled: true,
-                tint: MSnipUITheme.toolbarInk,
                 action: .recognizeLatex
             ))
             let trTip: String = inPlaceTranslateActive
@@ -155,7 +153,7 @@ extension ToolbarView {
                 tip: trTip,
                 enabled: true,
                 active: inPlaceTranslateActive,
-                tint: inPlaceTranslateActive ? MSnipUITheme.accent : MSnipUITheme.toolbarInk,
+                tint: inPlaceTranslateActive ? MSnipUITheme.accent : nil,
                 action: .toggleInPlaceTranslate
             ))
 
@@ -256,7 +254,7 @@ extension ToolbarView {
         tip: String,
         enabled: Bool,
         active: Bool = false,
-        tint: NSColor = MSnipUITheme.toolbarInk,
+        tint: NSColor? = nil,
         action: Action
     ) -> HitItem {
         let w: CGFloat = 27
@@ -267,8 +265,8 @@ extension ToolbarView {
             tooltip: tip,
             enabled: enabled,
             draw: { ctx, r, hov in
-                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov && enabled)
-                Self.drawToolbarIcon(symbol, in: r, alpha: enabled ? 0.96 : 0.30, tint: tint)
+                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov && enabled, tint: tint)
+                Self.drawToolbarIcon(symbol, in: r, alpha: enabled ? 0.96 : 0.30, tint: tint ?? MSnipUITheme.toolbarInk)
             },
             action: action
         )

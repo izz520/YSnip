@@ -503,14 +503,12 @@ final class ShelfActionRailView: NSView {
         let path = CGPath(roundedRect: r, cornerWidth: 6, cornerHeight: 6, transform: nil)
         if active || hovered || pressed {
             let fill: NSColor
-            if active {
-                fill = MSnipUITheme.toolbarHover
-            } else if danger && hovered {
-                fill = GeekTheme.danger.withAlphaComponent(pressed ? 0.24 : 0.14)
+            if danger && hovered {
+                fill = GeekTheme.danger.withAlphaComponent(pressed ? 0.30 : 0.20)
+            } else if pressed {
+                fill = MSnipUITheme.hoverFill.withAlphaComponent(0.26)
             } else {
-                fill = isDark
-                    ? NSColor.white.withAlphaComponent(pressed ? 0.18 : 0.11)
-                    : NSColor.black.withAlphaComponent(pressed ? 0.12 : 0.065)
+                fill = hovered ? MSnipUITheme.hoverFill : MSnipUITheme.toolbarActive
             }
             ctx.setFillColor(fill.cgColor)
             ctx.addPath(path); ctx.fillPath()
@@ -535,8 +533,8 @@ final class ShelfActionRailView: NSView {
             fg = GeekTheme.primaryInk
         } else {
             fill = isDark
-                ? NSColor.white.withAlphaComponent(pressed ? 0.16 : (hovered ? 0.12 : 0.07))
-                : NSColor.black.withAlphaComponent(pressed ? 0.11 : (hovered ? 0.075 : 0.045))
+                ? NSColor.white.withAlphaComponent(pressed ? 0.28 : (hovered ? 0.21 : 0.07))
+                : NSColor.black.withAlphaComponent(pressed ? 0.23 : (hovered ? 0.16 : 0.045))
             stroke = isDark
                 ? NSColor.white.withAlphaComponent(hovered ? 0.18 : 0.10)
                 : NSColor.black.withAlphaComponent(hovered ? 0.14 : 0.08)

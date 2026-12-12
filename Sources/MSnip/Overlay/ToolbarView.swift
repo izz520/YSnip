@@ -276,13 +276,16 @@ final class ToolbarView: GlassBarView {
 
 /// 悬浮工具栏（Daylight Porcelain 清爽浅色白底风格）的按钮底色、SF Symbol 位图缓存、拖拽手柄与主操作胶囊绘制
 extension ToolbarView {
-    static func drawButtonBg(ctx: CGContext, rect: CGRect, active: Bool, hovered: Bool) {
-        guard active || hovered else { return }
-        ctx.saveGState()
-        ctx.setFillColor(MSnipUITheme.toolbarHover.cgColor)
-        ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 8, cornerHeight: 8, transform: nil))
-        ctx.fillPath()
-        ctx.restoreGState()
+    static func drawButtonBg(ctx: CGContext, rect: CGRect, active: Bool, hovered: Bool, tint: NSColor? = nil) {
+        if hovered {
+            MSnipUITheme.drawHover(ctx: ctx, rect: rect, radius: 8, tint: active ? MSnipUITheme.accent : tint)
+        } else if active {
+            ctx.saveGState()
+            ctx.setFillColor(MSnipUITheme.toolbarActive.cgColor)
+            ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 8, cornerHeight: 8, transform: nil))
+            ctx.fillPath()
+            ctx.restoreGState()
+        }
     }
 
     static func drawGripDots(ctx: CGContext, in rect: CGRect) {
@@ -427,7 +430,7 @@ extension ToolbarView {
                     fmt.badgeTitle,
                     in: r,
                     font: .monospacedDigitSystemFont(ofSize: 12, weight: .semibold),
-                    color: active ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary,
+                    color: active || hov ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary,
                     align: .center
                 )
             }, action: .selectRecordingFormat(fmt)))
@@ -437,7 +440,7 @@ extension ToolbarView {
             : L("已关闭：点击开启录屏点击波纹与按键提示")
         list.append(iconAction(
             x: &x, y: y, h: h, symbol: "cursorarrow.click.2", tip: hudTip, enabled: true,
-            active: recordingHUDEnabled, tint: recordingHUDEnabled ? MSnipUITheme.accent : MSnipUITheme.toolbarInk, action: .toggleRecordingHUD
+            active: recordingHUDEnabled, tint: recordingHUDEnabled ? MSnipUITheme.accent : nil, action: .toggleRecordingHUD
         ))
         x = appendDivider(at: x, into: &list)
         list.append(iconAction(x: &x, y: y, h: h, symbol: "camera.viewfinder", tip: L("切回截图工具栏 (%@)", keyUpper(.record)), enabled: true, tint: MSnipUITheme.toolbarInk, action: .exitRecordingMode))

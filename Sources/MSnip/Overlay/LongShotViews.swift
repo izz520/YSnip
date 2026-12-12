@@ -415,7 +415,8 @@ final class LongShotControlBarView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
         for (i, s) in slots.enumerated() {
-            s.render(ctx, s.rect, hoveredIdx == i)
+            let enabled = s.action != .undoLast || canUndoLast
+            s.render(ctx, s.rect, hoveredIdx == i && enabled)
         }
     }
 

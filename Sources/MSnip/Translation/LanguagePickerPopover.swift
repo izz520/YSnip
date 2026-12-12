@@ -322,11 +322,12 @@ private final class LangRowView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 6, dy: 1.5)
-        if selected || hovered || highlightAccent {
+        if selected || highlightAccent {
             let p = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
             ctx.setFillColor(MSnipUITheme.menuSelection.cgColor)
             ctx.addPath(p); ctx.fillPath()
         }
+        if hovered { MSnipUITheme.drawHover(ctx: ctx, rect: r, radius: 7) }
         let accent = MSnipUITheme.accent
         let fg = MSnipUITheme.inkPrimary
         if selected {

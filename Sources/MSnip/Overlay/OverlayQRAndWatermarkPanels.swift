@@ -238,7 +238,7 @@ final class OverlayQRBannerView: GlassBarView {
             let hov = (hoveredKind == slot.kind)
             switch slot.kind {
             case .primary:
-                let tintAlpha: CGFloat = hov ? (isDark ? 0.28 : 0.17) : (isDark ? 0.15 : 0.09)
+                let tintAlpha: CGFloat = hov ? (isDark ? 0.34 : 0.24) : (isDark ? 0.15 : 0.09)
                 ctx.saveGState()
                 ctx.setFillColor(MSnipUITheme.accent.withAlphaComponent(tintAlpha).cgColor)
                 ctx.addPath(CGPath(roundedRect: slot.rect, cornerWidth: slot.rect.height * 0.5, cornerHeight: slot.rect.height * 0.5, transform: nil))
@@ -264,7 +264,7 @@ final class OverlayQRBannerView: GlassBarView {
             case .copy:
                 if hov {
                     ctx.saveGState()
-                    ctx.setFillColor(MSnipUITheme.subtleFill.cgColor)
+                    ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
                     ctx.fillEllipse(in: slot.rect)
                     ctx.restoreGState()
                 }
@@ -272,7 +272,7 @@ final class OverlayQRBannerView: GlassBarView {
             case .dismiss:
                 if hov {
                     ctx.saveGState()
-                    ctx.setFillColor(MSnipUITheme.subtleFill.cgColor)
+                    ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
                     ctx.fillEllipse(in: CGRect(x: slot.rect.midX - 8, y: slot.rect.midY - 8, width: 16, height: 16))
                     ctx.restoreGState()
                 }
@@ -609,7 +609,7 @@ final class OverlayWatermarkPanelView: GlassBarView, NSTextFieldDelegate {
             ctx.saveGState()
             let fill: NSColor = active
                 ? MSnipUITheme.primary
-                : (hov ? MSnipUITheme.subtleFill : MSnipUITheme.sidebarBg)
+                : (hov ? MSnipUITheme.controlHover : MSnipUITheme.sidebarBg)
             ctx.setFillColor(fill.cgColor)
             ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 5.5, cornerHeight: 5.5, transform: nil))
             ctx.fillPath()
@@ -621,7 +621,7 @@ final class OverlayWatermarkPanelView: GlassBarView, NSTextFieldDelegate {
         ctx.saveGState()
         let dateFill: NSColor = includeDate
             ? MSnipUITheme.accent.withAlphaComponent(0.16)
-            : (hoveredDate ? MSnipUITheme.subtleFill : MSnipUITheme.sidebarBg)
+            : (hoveredDate ? MSnipUITheme.controlHover : MSnipUITheme.sidebarBg)
         ctx.setFillColor(dateFill.cgColor)
         let dp = CGPath(roundedRect: dateRect, cornerWidth: 5.5, cornerHeight: 5.5, transform: nil)
         ctx.addPath(dp); ctx.fillPath()

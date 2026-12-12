@@ -24,13 +24,16 @@ enum MSnipUITheme {
     static let subtleFill     = dyn(light: rgb(0xF5F4F4), dark: rgb(0x262626))
     static let inputWellBg    = dyn(light: rgb(0xFAFAFA), dark: rgb(0x232323))
     static let transWellFill  = inputWellBg
-    static let hoverFill      = dyn(light: rgb(0xF5F4F4), dark: rgb(0x333333))
+
+    // 在实际玻璃底色上叠加明暗差，避免固定灰色与透进来的背景重合。
+    static let hoverFill      = dyn(light: .black.withAlphaComponent(0.14), dark: .white.withAlphaComponent(0.18))
+    static let controlHover   = dyn(light: rgb(0xDEDEE1), dark: rgb(0x49494D))
     static let borderHairline = dyn(light: rgb(0xEEEEEE), dark: rgb(0x2E2E2E))
     static let borderStrong   = dyn(light: .black.withAlphaComponent(0.16), dark: .white.withAlphaComponent(0.16))
 
     static let glassTint      = dyn(light: .white.withAlphaComponent(0.78), dark: rgb(0x1E1E1F, alpha: 0.36))
     static let menuSelection  = dyn(light: rgb(0xF4F4F5), dark: rgb(0x363635))
-    static let toolbarHover   = dyn(light: rgb(0xE5E5E5), dark: rgb(0x333333))
+    static let toolbarActive  = dyn(light: rgb(0xE5E5E5), dark: rgb(0x333333))
     static let toolbarInk     = dyn(light: rgb(0x515151), dark: rgb(0xE0E0E5))
     static let hudBg          = rgb(0x1E1E1E, alpha: 0.75)
     static let hudInk         = NSColor.white.withAlphaComponent(0.90)
@@ -40,7 +43,7 @@ enum MSnipUITheme {
     static let inkMuted       = dyn(light: rgb(0xA1A1AA), dark: rgb(0x737373))
     static let inkTrans       = inkPrimary
     static let primary        = dyn(light: rgb(0x18181B), dark: rgb(0xFAFAFA))
-    static let primaryHover   = dyn(light: rgb(0x27272A), dark: rgb(0xE5E5E5))
+    static let primaryHover   = dyn(light: rgb(0x3F3F46), dark: rgb(0xD4D4D8))
     static let primaryInk     = dyn(light: rgb(0xFAFAFA), dark: rgb(0x171717))
 
     static let accent         = rgb(0x34C759)
@@ -52,6 +55,17 @@ enum MSnipUITheme {
     static let danger         = rgb(0xEF4444)
 
     // MARK: - CoreGraphics Primitives
+
+    static func drawHover(ctx: CGContext, rect: CGRect, radius: CGFloat, tint: NSColor? = nil) {
+        ctx.saveGState()
+        // 彩色图标保留高对比度底色，用同色描边提示悬停。
+        ctx.setFillColor((tint == nil ? hoverFill : cardSolid).cgColor)
+        ctx.setStrokeColor((tint?.withAlphaComponent(0.72) ?? borderStrong).cgColor)
+        ctx.setLineWidth(1)
+        ctx.addPath(CGPath(roundedRect: rect.insetBy(dx: 0.5, dy: 0.5), cornerWidth: radius, cornerHeight: radius, transform: nil))
+        ctx.drawPath(using: .fillStroke)
+        ctx.restoreGState()
+    }
 
     static func drawPorcelainBar(ctx: CGContext, bounds: CGRect, radius: CGFloat = 10) {
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
@@ -396,7 +410,7 @@ final class LightDropdownPill: NSView {
         let cornerR: CGFloat = compact ? 5.5 : 6.5
         let path = CGPath(roundedRect: r, cornerWidth: cornerR, cornerHeight: cornerR, transform: nil)
         ctx.saveGState()
-        ctx.setFillColor((hovered ? ResultTheme.subtleFill : ResultTheme.cardSolid).cgColor)
+        ctx.setFillColor((hovered ? ResultTheme.controlHover : ResultTheme.cardSolid).cgColor)
         ctx.addPath(path)
         ctx.fillPath()
         ctx.setStrokeColor((hovered ? ResultTheme.accent.withAlphaComponent(0.45) : ResultTheme.borderStrong).cgColor)

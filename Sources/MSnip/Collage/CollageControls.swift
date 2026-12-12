@@ -154,7 +154,7 @@ final class CollageInlinePresetBar: NSView {
             if active {
                 ctx.setFillColor(GeekTheme.primary.cgColor); ctx.addPath(p); ctx.fillPath()
             } else if hoveredIdx == i {
-                ctx.setFillColor(GeekTheme.hoverSoft.cgColor); ctx.addPath(p); ctx.fillPath()
+                ctx.setFillColor(MSnipUITheme.hoverFill.cgColor); ctx.addPath(p); ctx.fillPath()
             }
             GeekTheme.drawText(title, in: r, font: .systemFont(ofSize: 10.2, weight: active ? .semibold : .medium),
                                color: active ? GeekTheme.primaryInk : GeekTheme.inkSecondary, align: .center)
@@ -194,8 +194,9 @@ final class CollageMiniTogglePill: NSView {
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
         let p = CGPath(roundedRect: r, cornerWidth: r.height * 0.48, cornerHeight: r.height * 0.48, transform: nil)
         ctx.saveGState()
-        ctx.setFillColor((isOn ? GeekTheme.accentSoft : (hovered ? GeekTheme.hoverSoft : GeekTheme.segTrackBg)).cgColor)
+        ctx.setFillColor((isOn ? GeekTheme.accentSoft : GeekTheme.segTrackBg).cgColor)
         ctx.addPath(p); ctx.fillPath()
+        if hovered { MSnipUITheme.drawHover(ctx: ctx, rect: bounds, radius: r.height * 0.48) }
         ctx.setStrokeColor((isOn ? GeekTheme.accent.withAlphaComponent(0.55) : GeekTheme.border).cgColor)
         ctx.setLineWidth(0.9); ctx.addPath(p); ctx.strokePath()
         let dotR = CGRect(x: r.minX + 7, y: GeekTheme.snap(r.midY - 2.5), width: 5.0, height: 5.0)
@@ -228,7 +229,7 @@ final class CollageAddTileView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 1, dy: 1), p = CGPath(roundedRect: r, cornerWidth: 7.5, cornerHeight: 7.5, transform: nil)
         ctx.saveGState()
-        ctx.setFillColor((hovered ? GeekTheme.hoverSoft : GeekTheme.segTrackBg).cgColor); ctx.addPath(p); ctx.fillPath()
+        ctx.setFillColor((hovered ? MSnipUITheme.hoverFill : GeekTheme.segTrackBg).cgColor); ctx.addPath(p); ctx.fillPath()
         ctx.setStrokeColor((hovered ? GeekTheme.accent : GeekTheme.borderStrong).cgColor)
         ctx.setLineWidth(1.0); ctx.setLineDash(phase: 0, lengths: [3.5, 2.5]); ctx.addPath(p); ctx.strokePath()
         let tint = hovered ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
