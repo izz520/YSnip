@@ -5,14 +5,14 @@
 # 哈希必须取自用户实际会下载的那个文件：本机重新打包得到的 Zip 字节不同，用本机哈希会让所有 brew 用户安装失败。
 #
 # 用法：bash scripts/update-cask.sh [版本号] [--dir <目录>] [--notarized]
-#   版本号        省略时读取 scripts/bundle.sh 中的 VERSION
+#   版本号        省略时读取仓库根目录的 VERSION
 #   --dir <目录>  不下载，直接用该目录下的两个 Zip；只能是与上传到 Release 的完全相同的文件（发版 workflow 用）
 #   --notarized   发布包已经过 Apple 公证：不再生成清除隔离属性的 postflight
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CASK="$ROOT_DIR/Casks/msnip.rb"
-REPO_URL="https://github.com/xy-tuoren/MSnip"
+REPO_URL="https://github.com/izz520/YSnip"
 
 VERSION=""
 LOCAL_DIR=""
@@ -29,7 +29,7 @@ while [ $# -gt 0 ]; do
         *) VERSION="$1"; shift ;;
     esac
 done
-VERSION="${VERSION:-$(sed -n 's/^VERSION="\(.*\)"$/\1/p' "$ROOT_DIR/scripts/bundle.sh" | head -n 1)}"
+VERSION="${VERSION:-$(cat "$ROOT_DIR/VERSION")}"
 if [[ ! "$VERSION" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
     echo "❌ 无效版本号: '$VERSION'" >&2
     exit 1
@@ -123,6 +123,7 @@ if command -v ruby > /dev/null && ! ruby -c "$TMP_DIR/msnip.rb" > /dev/null 2>&1
     echo "❌ 生成的 Cask 语法有误，未修改" >&2
     exit 1
 fi
+mkdir -p "$ROOT_DIR/Casks"
 cat "$TMP_DIR/msnip.rb" > "$CASK"
 
 echo "✅ 已更新 Casks/msnip.rb"

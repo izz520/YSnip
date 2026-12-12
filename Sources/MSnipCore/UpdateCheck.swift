@@ -68,9 +68,10 @@ public final class ReleaseInfo: Equatable, Sendable {
 
 /// 检查更新与应用内自更新的纯校验逻辑（零网络与全局状态，100% 可单测）
 public enum UpdateCheck {
-    public static let latestReleaseAPI = URL(string: "https://api.github.com/repos/xy-tuoren/MSnip/releases/latest")!
-    public static let repositoryPage = URL(string: "https://github.com/xy-tuoren/MSnip")!
-    public static let releasesPage = URL(string: "https://github.com/xy-tuoren/MSnip/releases/latest")!
+    public static let repository = "izz520/YSnip"
+    public static let latestReleaseAPI = URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!
+    public static let repositoryPage = URL(string: "https://github.com/\(repository)")!
+    public static let releasesPage = URL(string: "https://github.com/\(repository)/releases/latest")!
     public static let checkInterval: TimeInterval = 24 * 3600
     /// 展开状态栏菜单时静默复核最新版本的冷却间隔（复用 ETag，无更新返回 304 不占限额）
     public static let menuRefreshInterval: TimeInterval = 10 * 60
@@ -227,12 +228,12 @@ public enum UpdateCheck {
     }
 
     public static func isTrustedReleasePage(_ url: URL) -> Bool {
-        url.scheme == "https" && url.host == "github.com" && url.path.hasPrefix("/xy-tuoren/MSnip/releases/")
+        url.scheme == "https" && url.host == "github.com" && url.path.hasPrefix("/\(repository)/releases/")
     }
 
     public static func isTrustedAssetURL(_ url: URL) -> Bool {
         url.scheme == "https" && url.host == "github.com"
-            && url.path.hasPrefix("/xy-tuoren/MSnip/releases/download/")
+            && url.path.hasPrefix("/\(repository)/releases/download/")
             && url.path.hasSuffix(".zip")
     }
 

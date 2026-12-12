@@ -12,9 +12,9 @@ Capture & annotate · Pin to desktop · Scrolling capture · Shelf & collage · 
 All in one menu bar app with zero third-party dependencies. Captures stay on your Mac by default; source-available and free for personal use.
 
 <p>
-  <a href="https://github.com/xy-tuoren/MSnip/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/xy-tuoren/MSnip?style=flat-square&label=release&color=0C6EF3"></a>
-  <a href="https://github.com/xy-tuoren/MSnip/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/xy-tuoren/MSnip/ci.yml?style=flat-square&label=CI"></a>
-  <a href="https://github.com/xy-tuoren/MSnip/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/xy-tuoren/MSnip?style=flat-square&color=E3B341"></a>
+  <a href="https://github.com/izz520/YSnip/releases"><img alt="Release" src="https://img.shields.io/github/v/release/izz520/YSnip?style=flat-square&label=release&color=0C6EF3"></a>
+  <a href="https://github.com/izz520/YSnip/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/izz520/YSnip/ci.yml?style=flat-square&label=CI"></a>
+  <a href="https://github.com/izz520/YSnip/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/izz520/YSnip?style=flat-square&color=E3B341"></a>
   <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-111827?style=flat-square&logo=apple&logoColor=white">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-native-F05138?style=flat-square&logo=swift&logoColor=white">
   <img alt="App size ~3 MB" src="https://img.shields.io/badge/app_size-~3_MB-6366F1?style=flat-square">
@@ -24,7 +24,7 @@ All in one menu bar app with zero third-party dependencies. Captures stay on you
   <a href="https://linux.do/"><img alt="LINUX DO" src="https://img.shields.io/badge/LINUX_DO-Community-1677FF?style=flat-square"></a>
 </p>
 
-[**🌐 Website**](https://msnip.online/?lang=en) · [**⬇️ Download**](https://github.com/xy-tuoren/MSnip/releases/latest) · [How it compares](#how-it-compares) · [In action](#see-it-in-action) · [Install](#install) · [Features](#features) · [FAQ](#faq) · [简体中文](README_ZH.md)
+[**🌐 Upstream website**](https://msnip.online/?lang=en) · [**⬇️ Fork releases**](https://github.com/izz520/YSnip/releases) · [How it compares](#how-it-compares) · [In action](#see-it-in-action) · [Install](#install) · [Features](#features) · [FAQ](#faq) · [简体中文](README_ZH.md)
 
 </div>
 
@@ -251,18 +251,22 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
 
 ## Install
 
-### Homebrew (recommended — picks the right chip &amp; skips quarantine prompts)
+This fork of [xy-tuoren/MSnip](https://github.com/xy-tuoren/MSnip) tracks its own versions starting at 1.2.7. It checks only [stable releases from izz520/YSnip](https://github.com/izz520/YSnip/releases). Install a build of this fork manually once to switch update sources.
+
+### Homebrew
+
+Use these commands once both builds have been published and `Casks/msnip.rb` has been merged. Until then, follow the source build instructions below.
 
 ```bash
-brew tap xy-tuoren/msnip https://github.com/xy-tuoren/MSnip
-brew install --cask xy-tuoren/msnip/msnip
+brew tap izz520/ysnip https://github.com/izz520/YSnip
+brew install --cask izz520/ysnip/msnip
 ```
 
-Upgrade later with `brew upgrade --cask msnip` (on Homebrew 7+, if an upgrade complains about an untrusted tap, run `brew trust xy-tuoren/msnip` once).
+Upgrade later with `brew upgrade --cask izz520/ysnip/msnip` (on Homebrew 7+, if an upgrade complains about an untrusted tap, run `brew trust izz520/ysnip` once).
 
 ### Direct download
 
-Download from [Releases](https://github.com/xy-tuoren/MSnip/releases/latest) (check Apple menu › About This Mac: "Apple M…" means Apple silicon, "Intel" means Intel):
+Download from [Releases](https://github.com/izz520/YSnip/releases) (check Apple menu › About This Mac: "Apple M…" means Apple silicon, "Intel" means Intel):
 
 - `MSnip-v*-macOS-arm64.zip`: Apple silicon (M1 and later, ~3 MB unpacked)
 - `MSnip-v*-macOS-x86_64.zip`: Intel Macs (~4–5 MB unpacked)
@@ -270,7 +274,7 @@ Download from [Releases](https://github.com/xy-tuoren/MSnip/releases/latest) (ch
 Unzip and drag into Applications. Because the app is not notarized by Apple yet, if macOS says it is damaged or from an unidentified developer on first launch, run `xattr -cr /Applications/MSnip.app` once. Future updates can be installed directly in-app with one click from the menu bar or Settings (with SHA-256 and signature verification), without re-downloading in a browser or running `xattr` again.
 
 > [!IMPORTANT]
-> The only official sources are GitHub Releases and Homebrew. MSnip is free for personal use; if you paid for it anywhere, ask the seller for a refund.
+> Check that the release belongs to `izz520/YSnip`. This fork shares the upstream app name and install location, so installing it replaces any existing `MSnip.app`.
 
 **Requirements &amp; permissions**: macOS 14 Sonoma or later on Apple silicon or Intel (Apple offline translation requires macOS 15+). **Screen Recording** is required; **Accessibility** is optional. It enables control-level snapping, auto-scroll in scrolling capture, priority over conflicting shortcuts, detecting IDE terminals, and grabbing selected text and pasting translations back for text translation. It also lets `Esc` and other keys work in scrolling capture, delayed capture, recording and the shelf while another app is in front, and closes an open menu after you capture it. Without it, these features are unavailable; capturing, pinning, recording and OCR still work. UI supports English and 简体中文.
 
@@ -280,8 +284,8 @@ Unzip and drag into Applications. Because the app is not notarized by Apple yet,
 Requires the Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
-git clone https://github.com/xy-tuoren/MSnip.git
-cd MSnip
+git clone https://github.com/izz520/YSnip.git
+cd YSnip
 bash scripts/install.sh --rebuild
 ```
 
@@ -348,7 +352,7 @@ It never uploads screenshots or collects data. MSnip has no account and no analy
 
 - when you configure or explicitly switch to an online/cloud translation service (including the built-in key-free Google Translate), OCR, or math service in Settings › Services and use it, requests go straight to that endpoint;
 - when you open the math result window, it downloads a pinned, integrity-checked KaTeX script from jsDelivr to typeset formulas, without uploading anything; offline, it falls back to built-in MathML;
-- to check for and install updates: only when you open Settings, click the version badge at the top left of Settings, or open the menu bar menu more than 10 minutes after the last check does it read the latest public version number from GitHub (reusing ETag for 304 when unchanged), sending nothing but the MSnip version — no background polling while idle in the menu bar. When a new version is out, the top-left version badge lights up and "Update to …" appears at the top of the menu; only when you explicitly click Update does it re-check the latest version if cached over 30 seconds, then download the matching architecture zip from GitHub Releases, verify its SHA-256 digest and code signature locally, replace the app, and relaunch (Homebrew installs continue to use `brew upgrade --cask msnip`).
+- to check for and install updates: only when you open Settings, click the version badge at the top left of Settings, or open the menu bar menu more than 10 minutes after the last check does it read the latest stable version of `izz520/YSnip` number from GitHub (reusing ETag for 304 when unchanged), sending nothing but the MSnip version — no background polling while idle in the menu bar. When a new version is out, the top-left version badge lights up and "Update to …" appears at the top of the menu; only when you explicitly click Update does it re-check the latest version if cached over 30 seconds, then download the matching architecture zip from GitHub Releases, verify its SHA-256 digest and code signature locally, replace the app, and relaunch (Homebrew installs continue to use `brew upgrade --cask izz520/ysnip/msnip`).
 
 To help with troubleshooting, MSnip keeps a local event and error-code log in `~/Library/Logs/MSnip` (no screenshots, recognized or translated text, keys or endpoints; about 1 MB at most). It only leaves your Mac if you click Copy Diagnostics in Settings › General.
 
@@ -435,10 +439,10 @@ scripts/            # bundle.sh / generate-icon.swift / install.sh / notarize.sh
 
 ## Star History
 
-<a href="https://www.star-history.com/#xy-tuoren/MSnip&Date">
+<a href="https://www.star-history.com/#izz520/YSnip&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=xy-tuoren/MSnip&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=xy-tuoren/MSnip&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=xy-tuoren/MSnip&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=izz520/YSnip&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=izz520/YSnip&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=izz520/YSnip&type=Date" />
  </picture>
 </a>

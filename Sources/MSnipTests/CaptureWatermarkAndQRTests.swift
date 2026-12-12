@@ -184,7 +184,7 @@ func testCaptureWatermarkAndQR() {
     check(DetectedBarcode(payload: "x", box: .zero).overlayRect(in: sel) == .zero, "空框不应映射出有效矩形")
 
     // 4) 二维码载荷语义解析：URL / Wi-Fi（含转义）/ 邮箱 / 电话 / 危险协议拦截 / 纯文本
-    let urlParsed = ParsedBarcodePayload.parse("https://github.com/xy-tuoren/MSnip/releases/latest")
+    let urlParsed = ParsedBarcodePayload.parse("https://github.com/izz520/YSnip/releases/latest")
     if case .url(let u, let hostDisplay, _) = urlParsed {
         check(u.host == "github.com" && hostDisplay.hasPrefix("github.com/"), "HTTPS 链接应解析出域名与精简路径")
         check(urlParsed.openableURL == u && urlParsed.primaryCopyValue == u.absoluteString, "链接主复制值与打开 URL 应一致")

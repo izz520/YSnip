@@ -288,7 +288,7 @@ enum DebugSettingsSnapshot {
             qrBar.item = DetectedBarcode(payload: "https://github.com/op7418/humanizer-zh", box: CGRect(x: 0.1, y: 0.2, width: 0.3, height: 0.3), isQRCode: true)
             writePNG(qrBar, named: "\(suffix)-bar-qr-url\(modeSuffix)", to: dir, background: bg)
             qrBar.disambiguateHost = true
-            qrBar.item = DetectedBarcode(payload: "https://github.com/xy-tuoren/MSnip/releases/latest", box: CGRect(x: 0.1, y: 0.2, width: 0.3, height: 0.3), isQRCode: true)
+            qrBar.item = DetectedBarcode(payload: UpdateCheck.releasesPage.absoluteString, box: CGRect(x: 0.1, y: 0.2, width: 0.3, height: 0.3), isQRCode: true)
             writePNG(qrBar, named: "\(suffix)-bar-qr-url-disambig\(modeSuffix)", to: dir, background: bg)
             qrBar.disambiguateHost = false
             qrBar.item = DetectedBarcode(payload: "WIFI:T:WPA;S:Studio5G;P:pass1234;;", box: CGRect(x: 0.6, y: 0.2, width: 0.3, height: 0.3), isQRCode: true)

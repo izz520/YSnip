@@ -14,9 +14,9 @@
 都在一个菜单栏应用里，没有第三方依赖。截图默认不出本机，源码公开，个人免费。
 
 <p>
-  <a href="https://github.com/xy-tuoren/MSnip/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/xy-tuoren/MSnip?style=flat-square&label=release&color=0C6EF3"></a>
-  <a href="https://github.com/xy-tuoren/MSnip/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/xy-tuoren/MSnip/ci.yml?style=flat-square&label=CI"></a>
-  <a href="https://github.com/xy-tuoren/MSnip/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/xy-tuoren/MSnip?style=flat-square&color=E3B341"></a>
+  <a href="https://github.com/izz520/YSnip/releases"><img alt="Release" src="https://img.shields.io/github/v/release/izz520/YSnip?style=flat-square&label=release&color=0C6EF3"></a>
+  <a href="https://github.com/izz520/YSnip/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/izz520/YSnip/ci.yml?style=flat-square&label=CI"></a>
+  <a href="https://github.com/izz520/YSnip/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/izz520/YSnip?style=flat-square&color=E3B341"></a>
   <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-111827?style=flat-square&logo=apple&logoColor=white">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-native-F05138?style=flat-square&logo=swift&logoColor=white">
   <img alt="App size ~3 MB" src="https://img.shields.io/badge/app_size-~3_MB-6366F1?style=flat-square">
@@ -26,7 +26,7 @@
   <a href="https://linux.do/"><img alt="LINUX DO" src="https://img.shields.io/badge/LINUX_DO-Community-1677FF?style=flat-square"></a>
 </p>
 
-[**🌐 官网**](https://msnip.online/) · [**⬇️ 下载最新版**](https://github.com/xy-tuoren/MSnip/releases/latest) · [功能与性能对比](#和常见截图工具比较) · [操作实录](#操作实录) · [安装](#安装) · [核心功能](#核心功能) · [常见问题](#常见问题) · [English](README.md)
+[**🌐 原项目官网**](https://msnip.online/) · [**⬇️ 本项目发布页**](https://github.com/izz520/YSnip/releases) · [功能与性能对比](#和常见截图工具比较) · [操作实录](#操作实录) · [安装](#安装) · [核心功能](#核心功能) · [常见问题](#常见问题) · [English](README.md)
 
 </div>
 
@@ -253,18 +253,22 @@ MSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
 
 ## 安装
 
-### Homebrew（推荐，自动识别芯片且免除首次隔离提示）
+本分支基于 [xy-tuoren/MSnip](https://github.com/xy-tuoren/MSnip)，从 1.2.7 起独立发版。应用只检查 [izz520/YSnip 的正式版本](https://github.com/izz520/YSnip/releases)。旧版用户需先手动安装本分支构建一次。
+
+### Homebrew
+
+首次发布两个架构的安装包并合入 `Casks/msnip.rb` 后，才可使用以下命令。目前也可按下方说明从源码编译。
 
 ```bash
-brew tap xy-tuoren/msnip https://github.com/xy-tuoren/MSnip
-brew install --cask xy-tuoren/msnip/msnip
+brew tap izz520/ysnip https://github.com/izz520/YSnip
+brew install --cask izz520/ysnip/msnip
 ```
 
-后续升级执行 `brew upgrade --cask msnip`（若 Homebrew 7+ 提示 untrusted tap，运行一次 `brew trust xy-tuoren/msnip`）。
+后续升级执行 `brew upgrade --cask izz520/ysnip/msnip`（若 Homebrew 7+ 提示 untrusted tap，运行一次 `brew trust izz520/ysnip`）。
 
 ### 直接下载
 
-前往 [Releases](https://github.com/xy-tuoren/MSnip/releases/latest) 下载对应芯片压缩包（左上角苹果菜单 ›「关于本机」中写有 Apple M 为 Apple 芯片，Intel 为 Intel 芯片）：
+前往 [Releases](https://github.com/izz520/YSnip/releases) 下载对应芯片压缩包（左上角苹果菜单 ›「关于本机」中写有 Apple M 为 Apple 芯片，Intel 为 Intel 芯片）：
 
 - `MSnip-v*-macOS-arm64.zip`：Apple 芯片（M1 及以上，解压约 3 MB）
 - `MSnip-v*-macOS-x86_64.zip`：Intel 芯片（解压约 4–5 MB）
@@ -272,7 +276,7 @@ brew install --cask xy-tuoren/msnip/msnip
 解压拖入「应用程序」即可。安装包暂未经过 Apple 公证，浏览器下载后首次打开若提示「已损坏」或「无法验证开发者」，在终端执行一次 `xattr -cr /Applications/MSnip.app` 即可；后续发现新版本时，在菜单栏或设置窗左上角点击更新即可在应用内自动下载校验、覆盖并重启，无需再手动下载或再次执行命令行。
 
 > [!IMPORTANT]
-> 官方下载渠道只有 GitHub Releases 和 Homebrew。MSnip 对个人免费，如果你在别处为它付过钱，请向卖家申请退款。
+> 请确认下载页面属于 `izz520/YSnip`。本分支与上游共用应用名称和安装位置，安装时会替换已有的 `MSnip.app`。
 
 **系统与权限**：支持 macOS 14 Sonoma 及以上（Apple 离线翻译需 macOS 15+）。需授予**屏幕录制**权限；**辅助功能**权限可选，用于：控件级吸附；长截图自动滚动；优先接管冲突热键；识别编辑器内置终端；文本翻译的划词取词与译文贴回；在长截图、延时截图、录屏和暂存架打开时，前台是其他应用也能响应 `Esc` 等按键；截取展开的菜单后自动收起菜单。未授权时这些功能不可用，截图、贴图、录屏与识字照常可用。支持简体中文 / English 界面切换。
 
@@ -282,8 +286,8 @@ brew install --cask xy-tuoren/msnip/msnip
 需要 Xcode Command Line Tools（`xcode-select --install`）：
 
 ```bash
-git clone https://github.com/xy-tuoren/MSnip.git
-cd MSnip
+git clone https://github.com/izz520/YSnip.git
+cd YSnip
 bash scripts/install.sh --rebuild
 ```
 
@@ -350,7 +354,7 @@ MSnip 常驻菜单栏、不占程序坞，零第三方依赖，待机 CPU 为 0%
 
 - 你在「设置 › 模型与服务」里配置或主动切换使用在线/云端翻译（含预置免 Key 的 Google 翻译）、OCR 或公式服务时，请求直接发往对应接口；
 - 打开公式识别结果窗口时，会从 jsDelivr 下载固定版本、带完整性校验的 KaTeX 排版脚本，不上传任何公式内容；没有网络时自动改用离线 MathML 显示；
-- 检查与安装更新：仅在打开设置窗口、点击设置窗左上角版本号，或展开菜单栏菜单且距上次检查超过 10 分钟时向 GitHub 读取最新公开版本号（复用 ETag，无更新返回 304），请求里只有 MSnip 的版本号，常驻待机时不会后台轮询联网；有新版本时设置窗左上角版本号会高亮提示，菜单顶部也会出现「更新到 …」。仅在你主动点击更新时，若缓存超过 30 秒会先核对一次最新版本，再从 GitHub Releases 下载对应架构的安装包并在本机校验 SHA-256 摘要与代码签名后替换重启（Homebrew 安装仍提示 `brew upgrade --cask msnip`）。
+- 检查与安装更新：仅在打开设置窗口、点击设置窗左上角版本号，或展开菜单栏菜单且距上次检查超过 10 分钟时向 GitHub 读取 `izz520/YSnip` 的最新正式版本号（复用 ETag，无更新返回 304），请求里只有 MSnip 的版本号，常驻待机时不会后台轮询联网；有新版本时设置窗左上角版本号会高亮提示，菜单顶部也会出现「更新到 …」。仅在你主动点击更新时，若缓存超过 30 秒会先核对一次最新版本，再从 GitHub Releases 下载对应架构的安装包并在本机校验 SHA-256 摘要与代码签名后替换重启（Homebrew 安装仍提示 `brew upgrade --cask izz520/ysnip/msnip`）。
 
 为了方便排查问题，MSnip 会在本机 `~/Library/Logs/MSnip` 记录运行事件和错误码（不含截图、识别或翻译内容、密钥与接口地址，总量约 1 MB 以内），只有你在「设置 › 通用」里点「复制诊断信息」时才会被复制出来。
 
@@ -437,10 +441,10 @@ scripts/            # bundle.sh / generate-icon.swift / install.sh / notarize.sh
 
 ## Star History
 
-<a href="https://www.star-history.com/#xy-tuoren/MSnip&Date">
+<a href="https://www.star-history.com/#izz520/YSnip&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=xy-tuoren/MSnip&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=xy-tuoren/MSnip&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=xy-tuoren/MSnip&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=izz520/YSnip&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=izz520/YSnip&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=izz520/YSnip&type=Date" />
  </picture>
 </a>

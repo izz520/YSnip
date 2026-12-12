@@ -1,4 +1,14 @@
-# 发版：Developer ID 签名与 Apple 公证
+# YSnip 发版
+
+`izz520/YSnip` 从 `1.2.7` 开始独立发版。根目录的 [VERSION](../VERSION) 是打包和标签校验的版本来源。应用名仍为 `MSnip`，沿用原有应用标识和配置。检查更新只读取本仓库的最新正式 Release，草稿、预发布版以及同版本不会触发升级。切换前的客户端仍查询上游，需要先手动安装一次本分支构建。
+
+## 手动发版
+
+1. 在 `VERSION` 填入三段数字，例如下一次修复版 `1.2.8`。将改动提交到本仓库，用同一提交构建两个架构的 ZIP。可以使用 CI 生成的 `MSnip-macOS` 产物，也可以依次运行 `bash scripts/bundle.sh --arch arm64` 和 `bash scripts/bundle.sh --arch x86_64`。脚本每次都会清空 `dist`，请先将上一个 ZIP 移到其他目录。
+2. 在 [本仓库发布页](https://github.com/izz520/YSnip/releases) 为同一提交创建对应标签及正式 Release，例如 `v1.2.8`。上传原始的 `MSnip-v1.2.8-macOS-arm64.zip` 和 `MSnip-v1.2.8-macOS-x86_64.zip`，保留文件名。
+3. 发布后运行 `bash scripts/update-cask.sh`，用实际发布的两个安装包生成 `Casks/msnip.rb` 并提交。首次发布前仓库不提供 Cask，避免安装到上游版本。
+
+## 自动发版（Developer ID 签名与 Apple 公证）
 
 配置完成后，推送 `v*` 标签就会由 `.github/workflows/release.yml` 自动完成以下步骤：
 
@@ -60,11 +70,11 @@
 
 ## 每次发版
 
-1. **改版本号：** 修改 `scripts/bundle.sh` 里的 `VERSION`，提交并推送到 `main`。
-2. **打标签并推送：** `git tag v1.0.0 && git push origin v1.0.0`。不要先用 `gh release create` 建 Release，workflow 会自己建草稿。
+1. **改版本号：** 修改根目录的 `VERSION`，提交并推送到 `main`。
+2. **打标签并推送：** `git tag v1.2.8 && git push origin v1.2.8`。不要先用 `gh release create` 建 Release，workflow 会自己建草稿。
 3. **批准运行：** 在 Actions › Release 里批准 `release` 环境，然后等它跑完。编译加两次公证大约需要 15–30 分钟。
 4. **发布 Release：** 在 Releases 页面打开草稿，补上更新说明后发布。
-5. **合并 Cask PR：** 合并自动创建的「build: update Homebrew Cask to v1.0.0」PR。**一定要在第 4 步之后合并**：草稿里的安装包外部下载不到，提前合并会让 brew 安装失败。
+5. **合并 Cask PR：** 合并自动创建的「build(cask): update Homebrew Cask to v1.2.8」PR。**一定要在第 4 步之后合并**：草稿里的安装包外部下载不到，提前合并会让 brew 安装失败。
 
 **公证失败时：**
 - Job 日志里会打印 Apple 返回的公证日志。

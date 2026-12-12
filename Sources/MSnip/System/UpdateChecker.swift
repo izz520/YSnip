@@ -30,17 +30,19 @@ final class UpdateChecker {
     private var lastProgressFraction: Double = 0.02
     private var pendingCompletions: [(Outcome) -> Void] = []
 
+    // 不同发布仓库共用应用标识，更新结果和检查时间按仓库隔离。
     private enum Key {
-        static let latestVersion = "MSnipUpdateLatestVersion"
-        static let latestPage = "MSnipUpdateLatestPage"
-        static let latestAssetName = "MSnipUpdateLatestAssetName"
-        static let latestAssetURL = "MSnipUpdateLatestAssetURL"
-        static let latestAssetSHA256 = "MSnipUpdateLatestAssetSHA256"
-        static let latestAssetSize = "MSnipUpdateLatestAssetSize"
-        static let latestNotes = "MSnipUpdateLatestNotes"
-        static let latestNotesChecked = "MSnipUpdateLatestNotesChecked"
-        static let lastCheckedAt = "MSnipUpdateLastCheckedAt"
-        static let etag = "MSnipUpdateETag"
+        static let prefix = "MSnipUpdate.\(UpdateCheck.repository)."
+        static let latestVersion = "\(prefix)LatestVersion"
+        static let latestPage = "\(prefix)LatestPage"
+        static let latestAssetName = "\(prefix)LatestAssetName"
+        static let latestAssetURL = "\(prefix)LatestAssetURL"
+        static let latestAssetSHA256 = "\(prefix)LatestAssetSHA256"
+        static let latestAssetSize = "\(prefix)LatestAssetSize"
+        static let latestNotes = "\(prefix)LatestNotes"
+        static let latestNotesChecked = "\(prefix)LatestNotesChecked"
+        static let lastCheckedAt = "\(prefix)LastCheckedAt"
+        static let etag = "\(prefix)ETag"
     }
 
     private var lastCheckedDate: Date? {
@@ -52,7 +54,7 @@ final class UpdateChecker {
     static var installedViaHomebrew: Bool {
         ["/opt/homebrew/Caskroom/msnip", "/usr/local/Caskroom/msnip"].contains { FileManager.default.fileExists(atPath: $0) }
     }
-    static let homebrewUpgradeCommand = "brew upgrade --cask msnip"
+    static let homebrewUpgradeCommand = "brew upgrade --cask \(UpdateCheck.repository.lowercased())/msnip"
 
     func start() {
         guard currentVersion != nil else { return }

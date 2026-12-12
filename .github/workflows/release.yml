@@ -41,9 +41,9 @@ jobs:
 
       - name: Check version and release state
         run: |
-          VERSION="$(sed -n 's/^VERSION="\(.*\)"$/\1/p' scripts/bundle.sh | head -n 1)"
+          VERSION="$(cat VERSION)"
           if [ "v$VERSION" != "$TAG" ]; then
-            echo "::error::scripts/bundle.sh 中 VERSION=$VERSION 与标签 $TAG 不一致"
+            echo "::error::根目录 VERSION 中的 $VERSION 与标签 $TAG 不一致"
             exit 1
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
@@ -135,18 +135,19 @@ jobs:
           git fetch --depth=1 origin main
           git checkout -B "$BRANCH" FETCH_HEAD
           bash scripts/update-cask.sh "$VERSION" --dir "$RUNNER_TEMP/release" --notarized
-          if git diff --quiet -- Casks/msnip.rb; then
+          git add -- Casks/msnip.rb
+          if git diff --cached --quiet -- Casks/msnip.rb; then
             echo "Cask 已是最新，无需 PR"
             exit 0
           fi
-          git commit -m "build: update Homebrew Cask to $TAG" -- Casks/msnip.rb
+          git commit -m "build(cask): update Homebrew Cask to $TAG" -- Casks/msnip.rb
           git push --force origin "$BRANCH"
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             echo "已更新现有 PR"
             exit 0
           fi
           gh pr create --base main --head "$BRANCH" \
-            --title "build: update Homebrew Cask to $TAG" \
+            --title "build(cask): update Homebrew Cask to $TAG" \
             --body "把 Casks/msnip.rb 更新到 $TAG 的公证安装包（arm64 与 x86_64 两个 SHA256 都取自上传到 Release 的同一批文件）。**请先发布草稿 Release $TAG 再合并**：草稿里的安装包外部下载不到，提前合并会让 brew 安装失败。" \
             || echo "::warning::未能自动创建 PR（仓库需开启 Settings › Actions › General › Allow GitHub Actions to create and approve pull requests），分支 $BRANCH 已推送，可手动开 PR"
 
