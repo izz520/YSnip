@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/msnip-icon.png" width="112" alt="YSnip icon">
+<img src="docs/ysnip-icon.png" width="112" alt="YSnip icon">
 
 # YSnip
 
@@ -24,7 +24,7 @@ All in one menu bar app with zero third-party dependencies. Captures stay on you
   <a href="https://linux.do/"><img alt="LINUX DO" src="https://img.shields.io/badge/LINUX_DO-Community-1677FF?style=flat-square"></a>
 </p>
 
-[**🌐 Upstream website**](https://msnip.online/?lang=en) · [**⬇️ Fork releases**](https://github.com/izz520/YSnip/releases) · [How it compares](#how-it-compares) · [In action](#see-it-in-action) · [Install](#install) · [Features](#features) · [FAQ](#faq) · [简体中文](README_ZH.md)
+[**⬇️ Download YSnip**](https://github.com/izz520/YSnip/releases) · [How it compares](#how-it-compares) · [In action](#see-it-in-action) · [Install](#install) · [Features](#features) · [FAQ](#faq) · [简体中文](README_ZH.md)
 
 </div>
 
@@ -40,14 +40,14 @@ All in one menu bar app with zero third-party dependencies. Captures stay on you
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/footprint-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/showcase/footprint-en-light.svg" />
-  <img src="docs/showcase/footprint-en-light.svg" width="100%" alt="MSnip ~3 MB macOS app size comparison, bundle breakdown, and measured idle memory" />
+  <img src="docs/showcase/footprint-en-light.svg" width="100%" alt="YSnip ~3 MB macOS app size comparison, bundle breakdown, and measured idle memory" />
 </picture>
 
 YSnip has no third-party dependencies. It relies only on built-in macOS frameworks (AppKit, ScreenCaptureKit, Vision, VideoToolbox, Accelerate, Translation), without bundling Electron, Qt, ONNX, or `ffmpeg`. On Apple silicon (arm64), the unpacked app is around 3 MB (~2 MB zipped): almost all of it is the stripped executable (~97%), plus ~40 KB for the generated icon, ~36 KB for the LZMA-compressed localization file, and ~16 KB for metadata and signature.
 
 Release builds use `-Osize`, LLVM Outliner, and symbol stripping, with a size check on every local build and CI run. It starts at about 15 MB of physical memory and stays around 23 MB after everyday captures, at 0% CPU with no background polling. macOS builds font, icon, and color caches the first time each feature is used; after using each feature it measured 51–62 MB, with no growth on repeated use and zero leaks ([memory report](docs/MEMORY.md)). Full-screen bitmaps and temporary buffers are freed as soon as a capture, scroll stitch, or recording ends, and windows such as Settings, Collage, OCR, Math, and the Permission Guide are released when closed. Offline Vision OCR, QR detection, and redaction run in an on-demand helper process. The helper uses 50–140 MB while recognizing, depending on the region size, and exits after 25 seconds of idle time, returning all of it to macOS. MP4 recordings use hardware H.264, and long GIFs stream to disk with LZ4 instead of growing in memory.
 
-> Basic capture, markup, and desktop pins are common across most tools, so the table below compares size, memory, and key capabilities (compiled from official sites and public macOS installers in December 2026 at list prices; "—" means not mentioned or unsupported; please [open an issue](https://github.com/xy-tuoren/MSnip/issues) if anything is out of date).
+> Basic capture, markup, and desktop pins are common across most tools, so the table below compares size, memory, and key capabilities (compiled from official sites and public macOS installers in December 2026 at list prices; "—" means not mentioned or unsupported).
 
 | | macOS built-in | Shottr | Snipaste | CleanShot X | PixPin | **YSnip** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -68,7 +68,7 @@ Release builds use `-Osize`, LLVM Outliner, and symbol stripping, with a size ch
 <a id="see-it-in-action"></a>
 ## See it in action
 
-Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sample code and config files. [Full bilingual gallery](docs/showcase/README.md) · [Download the 7 translation clips (MP4s in a ZIP)](docs/showcase/outputs/translation-clips.zip?raw=true)
+These macOS recordings from the [upstream project](https://github.com/xy-tuoren/MSnip) show sample web pages, code and configuration files. [Full bilingual gallery](docs/showcase/README.md) · [Download the 7 translation clips (MP4s in a ZIP)](docs/showcase/outputs/translation-clips.zip?raw=true)
 
 ### Everyday tools
 
@@ -81,10 +81,10 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a href="docs/showcase/stills/redaction-en.png"><img src="docs/showcase/stills/redaction-en.png" width="100%" alt="The API key, email address and phone number in a terminal's .env output are pixelated"/></a>
     </td>
     <td width="50%" valign="top">
-      <a id="multi-qr-watermark"></a>
-      <b>Multi-QR pills &amp; quick watermark</b><br/>
-      <sub>Frame multiple QR codes to get a compact pill above each code to open links or copy Wi-Fi credentials; the three side buttons handle corners, watermarks, and window snapping.</sub><br/><br/>
-      <a href="docs/showcase/stills/multi-qr-watermark-en.png"><img src="docs/showcase/stills/multi-qr-watermark-en.png" width="100%" alt="Two QR codes detected simultaneously with centered pills above each code and a live tiled watermark"/></a>
+      <a id="math-to-latex"></a>
+      <b>Math to LaTeX</b><br/>
+      <sub>Select an equation and press <code>⇧T</code>. Compare the original on the left against the live preview and LaTeX source on the right, then copy.</sub><br/><br/>
+      <a href="docs/showcase/latex-en.gif"><img src="docs/showcase/latex-en.gif" width="100%" alt="Select the softmax equation and press ⇧T: the result window shows the original, a rendered preview and the LaTeX source"/></a>
     </td>
   </tr>
   <tr>
@@ -92,13 +92,13 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a id="table-ocr"></a>
       <b>Table OCR to Markdown</b><br/>
       <sub>Select a table, press <code>T</code> for offline Apple Vision OCR, then click <b>Copy Table</b> to paste clean Markdown or TSV rows and columns.</sub><br/><br/>
-      <a href="docs/showcase/table-ocr-en.gif"><img src="docs/showcase/table-ocr-en.gif" width="100%" alt="Selecting a shortcuts table and pressing T extracts all rows offline with a one-click Copy Table button"/></a>
+      <a href="docs/showcase/table-ocr-en.gif">Watch upstream demo</a>
     </td>
     <td width="50%" valign="top">
-      <a id="math-to-latex"></a>
-      <b>Math to LaTeX</b><br/>
-      <sub>Select an equation and press <code>⇧T</code>. Compare the original on the left against the live preview and LaTeX source on the right, then copy.</sub><br/><br/>
-      <a href="docs/showcase/latex-en.gif"><img src="docs/showcase/latex-en.gif" width="100%" alt="Select the softmax equation and press ⇧T: the result window shows the original, a rendered preview and the LaTeX source"/></a>
+      <a id="multi-qr-watermark"></a>
+      <b>Multi-QR pills &amp; quick watermark</b><br/>
+      <sub>Frame multiple QR codes to get a compact pill above each code to open links or copy Wi-Fi credentials; the three side buttons handle corners, watermarks, and window snapping.</sub><br/><br/>
+      <a href="docs/showcase/stills/multi-qr-watermark-en.png">View upstream screenshot</a>
     </td>
   </tr>
 </table>
@@ -111,13 +111,13 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a id="translate-in-place"></a>
       <b>Translate screenshots in place</b><br/>
       <sub>Select foreign text and press <code>Y</code> to paint Apple offline translation over the original background; hold to compare, or press <code>⌥Y</code> for <a href="docs/showcase/translate-side-by-side-en.gif">side-by-side view</a>.</sub><br/><br/>
-      <a href="docs/showcase/translate-in-place-en.gif"><img src="docs/showcase/translate-in-place-en.gif" width="100%" alt="Selecting the Chinese FAQ on msnip.online and pressing Y translates it cleanly into English right in place"/></a>
+      <a href="docs/showcase/translate-in-place-en.gif">Watch upstream demo</a>
     </td>
     <td width="50%" valign="top">
       <a id="input-translate-replace"></a>
       <b>Translate &amp; replace inside inputs</b><br/>
       <sub>Type in GitHub, Slack, Mail or any focused text field and press <code>⌥⇧X</code> to translate and replace right in place — zero popups, full <code>⌘Z</code> undo, clipboard untouched.</sub><br/><br/>
-      <a href="docs/showcase/input-translate-replace-en.gif"><img src="docs/showcase/input-translate-replace-en.gif" width="100%" alt="Pressing ⌥⇧X inside a GitHub PR comment box translates and replaces the draft in place with Apple offline translation"/></a>
+      <a href="docs/showcase/input-translate-replace-en.gif">Watch upstream demo</a>
     </td>
   </tr>
   <tr>
@@ -136,7 +136,7 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
   </tr>
 </table>
 
-### Pins, scrolling capture, recording &amp; Shelf
+### Pins, scrolling capture, recording &amp; editor translation
 
 <table>
   <tr>
@@ -161,16 +161,16 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a href="docs/showcase/recording-ink-en.webp"><img src="docs/showcase/recording-ink-en.webp" width="100%" alt="The recording pen circles the Indigo hex code, then the exported MP4 plays back the same stroke"/></a>
     </td>
     <td width="50%" valign="top">
-      <a id="top-shelf"></a><a id="open-the-shelf-from-the-menu-bar"></a>
-      <b>Top Shelf &amp; image collage</b><br/>
-      <sub>Move the pointer to the top screen edge to slide down the Shelf, <code>⌘-click</code> cards in order, and open Collage Studio in one click. <a href="docs/showcase/outputs/coast-atlas-en.png">Finished atlas</a></sub><br/><br/>
-      <a href="docs/showcase/top-shelf-en.gif"><img src="docs/showcase/top-shelf-en.gif" width="100%" alt="The Shelf slides down from the top edge, four map cards receive numbered badges via ⌘-click, and clicking Collage (4) opens Collage Studio"/></a>
+      <a id="editor-selection"></a>
+      <b>Editor selection translation</b><br/>
+      <sub>Highlight text in TextEdit or your editor and click the floating button beside the cursor to translate offline without touching your clipboard.</sub><br/><br/>
+      <a href="docs/showcase/selection-translate-en.webp"><img src="docs/showcase/selection-translate-en.webp" width="100%" alt="Selecting a sentence in TextEdit and clicking the floating button opens the offline translation popup"/></a>
     </td>
   </tr>
 </table>
 
 <details>
-<summary><b>More workflows (Multi-paragraph in-place · Side-by-side translation · Record &amp; trim · Collage studio · Menu bar history)</b></summary>
+<summary><b>More workflows (Multi-paragraph in-place · Side-by-side translation · Record &amp; trim · Collage studio · Menu bar history · Shelf)</b></summary>
 <br/>
 <table>
   <tr>
@@ -184,7 +184,7 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a id="side-by-side-translation"></a>
       <b>Translate a screenshot side by side</b><br/>
       <sub>Press <code>⌥Y</code> after selecting to open the dual-pane window: original image with Live Text on the left, source and translation on the right.</sub><br/><br/>
-      <a href="docs/showcase/translate-side-by-side-en.gif"><img src="docs/showcase/translate-side-by-side-en.gif" width="100%" alt="MSnip dual-pane Text and Translation window showing the original image on the left and Apple offline English translation on the right"/></a>
+      <a href="docs/showcase/translate-side-by-side-en.gif"><img src="docs/showcase/stills/ysnip-ocr-translate-light-en.png" width="100%" alt="The dual-pane Text and Translation window showing the original image on the left and Apple offline translation on the right"/></a>
     </td>
   </tr>
   <tr>
@@ -192,13 +192,13 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a id="record-and-trim"></a>
       <b>Record and trim</b><br/>
       <sub>Press <code>⌥R</code> to record swatch changes, click the scissors to drag timeline handles and export MP4. <a href="docs/showcase/recording-test.zip?raw=true">Test page ZIP</a> · <a href="docs/showcase/outputs/swatch-recording-en.mp4?raw=true">Trimmed MP4</a></sub><br/><br/>
-      <a href="docs/showcase/record-and-trim-en.webp"><img src="docs/showcase/record-and-trim-en.webp" width="100%" alt="MSnip records the card changing from Moss to Copper to Indigo, then trims both ends on the timeline"/></a>
+      <a href="docs/showcase/record-and-trim-en.webp"><img src="docs/showcase/record-and-trim-en.webp" width="100%" alt="The recording shows the card changing from Moss to Copper to Indigo, then shows both ends being trimmed on the timeline"/></a>
     </td>
     <td width="50%" valign="top">
       <a id="image-collage"></a>
       <b>Image collage studio</b><br/>
       <sub>Row, column or 2–4 column grid with aspect presets, spacing, gradient backdrops, shadows, badges, watermarks and 0.25–2× scaling. <a href="docs/showcase/outputs/coast-atlas-en.png">Finished PNG</a></sub><br/><br/>
-      <a href="docs/showcase/collage-en.gif"><img src="docs/showcase/collage-en.gif" width="100%" alt="MSnip Collage Studio switching four coastal maps from row to 2-column grid with Aurora gradient backdrop, step badges, corner watermark, and one-click copy"/></a>
+      <a href="docs/showcase/collage-en.gif"><img src="docs/showcase/collage-en.gif" width="100%" alt="Collage Studio switching four coastal maps from row to 2-column grid with Aurora gradient backdrop, step badges, corner watermark, and one-click copy"/></a>
     </td>
   </tr>
   <tr>
@@ -206,13 +206,13 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
       <a id="find-recent-screenshots-in-the-menu-bar"></a><a id="menu-bar"></a>
       <b>Find recent screenshots in the menu bar</b><br/>
       <sub>Hover over <b>Recent Screenshots</b> to preview thumbnails, timestamps and pixel dimensions; click one to copy it.</sub><br/><br/>
-      <a href="docs/showcase/menu-bar-en.webp"><img src="docs/showcase/menu-bar-en.webp" width="100%" alt="The pointer moves from Translate Text / Selection to Recent Screenshots, revealing three map thumbnails, timestamps and dimensions"/></a>
+      <a href="docs/showcase/menu-bar-en.webp">Watch upstream demo</a>
     </td>
     <td width="50%" valign="top">
-      <a id="editor-selection"></a>
-      <b>Editor selection translation</b><br/>
-      <sub>Highlight text in TextEdit or your editor and click the floating button beside the cursor to translate offline without touching your clipboard.</sub><br/><br/>
-      <a href="docs/showcase/selection-translate-en.webp"><img src="docs/showcase/selection-translate-en.webp" width="100%" alt="Selecting a sentence in TextEdit and clicking the floating button opens the offline translation popup"/></a>
+      <a id="top-shelf"></a><a id="open-the-shelf-from-the-menu-bar"></a>
+      <b>Top Shelf &amp; image collage</b><br/>
+      <sub>Move the pointer to the top screen edge to slide down the Shelf, <code>⌘-click</code> cards in order, and open Collage Studio in one click. <a href="docs/showcase/outputs/coast-atlas-en.png">Finished atlas</a></sub><br/><br/>
+      <a href="docs/showcase/top-shelf-en.gif">Watch upstream demo</a>
     </td>
   </tr>
 </table>
@@ -226,24 +226,24 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
     <td width="50%" valign="top">
       <a id="msnip-settings-general"></a>
       <b>General</b> · Permissions, appearance and save location<br/><br/>
-      <img src="docs/msnip-settings-en.png" width="100%" alt="General settings in light mode, showing Screen Recording and Accessibility permissions above appearance and save location"/>
+      <img src="docs/ysnip-settings-en.png" width="100%" alt="General settings in dark mode, showing Screen Recording and Accessibility permissions above appearance and save location"/>
     </td>
     <td width="50%" valign="top">
       <a id="msnip-settings-shortcuts"></a>
       <b>Shortcuts</b> · Global keys, in-capture keys and presets<br/><br/>
-      <img src="docs/msnip-settings-shortcuts-en.png" width="100%" alt="Shortcuts settings in light mode, showing the shortcut preset, Global and In Capture tabs and shortcuts grouped by task"/>
+      <img src="docs/ysnip-settings-shortcuts-en.png" width="100%" alt="Shortcuts settings in dark mode, showing the shortcut preset, Global and In Capture tabs and shortcuts grouped by task"/>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a id="msnip-settings-ocr"></a>
       <b>OCR &amp; Translate</b> · Screenshot display and the floating button<br/><br/>
-      <img src="docs/msnip-settings-ocr-en.png" width="100%" alt="OCR &amp; Translate settings in light mode, showing In Place and Side by Side modes and the enabled floating button setting"/>
+      <img src="docs/ysnip-settings-ocr-en.png" width="100%" alt="OCR &amp; Translate settings in dark mode, showing In Place and Side by Side modes and the enabled floating button setting"/>
     </td>
     <td width="50%" valign="top">
       <a id="msnip-settings-services"></a>
-      <b>Services</b> · Apple Translation and offline languages<br/><br/>
-      <img src="docs/msnip-settings-services-en.png" width="100%" alt="Services settings in light mode, showing Apple Translation in use and the Chinese–English offline model ready"/>
+      <b>Services</b> · Translation providers and model settings<br/><br/>
+      <img src="docs/ysnip-settings-services-en.png" width="100%" alt="Services settings in dark mode, showing Apple Translation in use and the Zhipu GLM configuration form"/>
     </td>
   </tr>
 </table>
@@ -251,7 +251,7 @@ Recorded on macOS using [msnip.online](https://msnip.online/?lang=en) plus sampl
 
 ## Install
 
-This fork of [xy-tuoren/MSnip](https://github.com/xy-tuoren/MSnip) tracks its own versions starting at 1.2.7. It checks only [stable releases from izz520/YSnip](https://github.com/izz520/YSnip/releases). Install a build of this fork manually once to switch update sources.
+YSnip has had its own releases since version 1.2.7. The app checks only [stable YSnip releases](https://github.com/izz520/YSnip/releases). To switch from the original app, install YSnip manually once.
 
 ### Homebrew
 
@@ -340,7 +340,7 @@ An ad hoc signature changes when the app changes. After an update or rebuild, ma
 <details>
 <summary><strong>Why doesn’t the floating translate button appear in some apps or webpages?</strong></summary>
 
-1. Allow YSnip in macOS **System Settings › Privacy & Security › Accessibility**, then turn on **Show floating button on text selection** in **YSnip Settings › OCR & Translate**. [Settings screenshot](docs/msnip-settings-ocr-en.png)
+1. Allow YSnip in macOS **System Settings › Privacy & Security › Accessibility**, then turn on **Show floating button on text selection** in **YSnip Settings › OCR & Translate**. [Settings screenshot](docs/ysnip-settings-ocr-en.png)
 2. Drag across some text or double-click a word, then release the mouse. Try the gesture in TextEdit first, then on a webpage. [TextEdit recording](docs/showcase/selection-translate-en.webp) · [Chrome recording (Chinese UI)](docs/showcase/selection-translate-browser.webp)
 3. The button reads the selection through Accessibility and leaves the clipboard alone. Some apps allow copying but don’t expose their selection to Accessibility. With the text still selected, press `⌥X` to let YSnip briefly copy it and restore the clipboard if needed. In a remote desktop or virtual machine, YSnip doesn’t simulate keystrokes; copy the text there first, then paste it into the translation window. YSnip skips password fields and password managers. For an image or scanned page, press `⌥D` and select the area to translate.
 
@@ -376,14 +376,14 @@ Many screenshot tools ship an Electron or Qt runtime, a browser engine, ONNX or 
 <details>
 <summary><strong>Why does Activity Monitor show more than 15 MB?</strong></summary>
 
-YSnip starts at about 15 MB. The first time each kind of window appears, macOS builds font, icon, and color caches, so memory sits around 23 MB after a few captures and 51–62 MB after using each feature in our measurements. These caches are built only once: using the same features again adds nothing, and macOS reclaims some of them while idle (62 MB dropped to 57 MB after 10 idle minutes). If memory keeps climbing while you repeat the same feature, that is not expected, so please [open an issue](https://github.com/xy-tuoren/MSnip/issues). Full measurements are in the [memory report](docs/MEMORY.md).
+YSnip starts at about 15 MB. The first time each kind of window appears, macOS builds font, icon, and color caches, so memory sits around 23 MB after a few captures and 51–62 MB after using each feature in our measurements. These caches are built only once: using the same features again adds nothing, and macOS reclaims some of them while idle (62 MB dropped to 57 MB after 10 idle minutes). If memory keeps climbing while you repeat the same feature, that is not expected. Full measurements are in the [memory report](docs/MEMORY.md).
 
 </details>
 
 <details>
 <summary><strong>Can I use it commercially? Why not MIT?</strong></summary>
 
-MSnip uses the PolyForm Noncommercial 1.0.0 license: the source is available, and personal, research and noncommercial use is free, but selling it, redistributing it under another name or bundling it into paid products is not allowed. For a commercial license, please [open an issue](https://github.com/xy-tuoren/MSnip/issues).
+YSnip uses the PolyForm Noncommercial 1.0.0 license: the source is available, and personal, research and noncommercial use is free, but selling it, redistributing it under another name or bundling it into paid products is not allowed. For a commercial license, please [contact the original author](https://github.com/xy-tuoren/MSnip/issues).
 
 </details>
 
@@ -434,9 +434,9 @@ scripts/            # bundle.sh / generate-icon.swift / install.sh / update-cask
 
 ## Feedback, Acknowledgments &amp; License
 
-- Found a bug or have an idea? Please [open an issue](https://github.com/xy-tuoren/MSnip/issues) (attaching Settings › General › Copy Diagnostics helps a lot). If YSnip helps you, a ⭐ star helps others find it.
+- Contribute fixes and improvements through [YSnip pull requests](https://github.com/izz520/YSnip/pulls). If YSnip helps you, a ⭐ star helps others find it.
 - Thanks to the [LINUX DO](https://linux.do/) community for feedback, suggestions and support, and to the many great native macOS utilities that inspired this project.
-- **License**: released under the [PolyForm Noncommercial License 1.0.0](LICENSE) (SPDX: `PolyForm-Noncommercial-1.0.0`, source-available, not an OSI open-source license) — **Allowed**: free personal, research and noncommercial use, building from source, and noncommercial sharing with original notices retained; **Not allowed**: commercial use, selling, rebranded redistribution or integration into paid products/services without written permission; **Commercial licensing**: contact via [GitHub Issues](https://github.com/xy-tuoren/MSnip/issues).
+- **License**: released under the [PolyForm Noncommercial License 1.0.0](LICENSE) (SPDX: `PolyForm-Noncommercial-1.0.0`, source-available, not an OSI open-source license) — **Allowed**: free personal, research and noncommercial use, building from source, and noncommercial sharing with original notices retained; **Not allowed**: commercial use, selling, rebranded redistribution or integration into paid products/services without written permission; **Commercial licensing**: contact the original author via [GitHub Issues](https://github.com/xy-tuoren/MSnip/issues).
 
 ## Star History
 

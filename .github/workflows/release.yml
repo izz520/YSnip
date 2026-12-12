@@ -69,7 +69,7 @@ jobs:
 
           安装包采用临时签名，未经 Apple 公证。请先核对下载来源和 SHA-256，再解压并将 YSnip 拖入「应用程序」。首次打开时请按 macOS 提示确认。
 
-          从 MSnip 或旧应用标识升级时，请先退出旧版并手动安装一次。原配置目录保留，系统可能要求重新授予屏幕录制和辅助功能权限。
+          首次迁移到 YSnip 时，请先退出旧应用并手动安装一次 YSnip。原配置目录保留，系统可能要求重新授予屏幕录制和辅助功能权限。
           NOTES
           gh release create "$TAG" --verify-tag --title "YSnip $VERSION" --notes-file "$OUT/notes.md" \
             "$OUT/YSnip-v$VERSION-macOS-arm64.zip" "$OUT/YSnip-v$VERSION-macOS-x86_64.zip"

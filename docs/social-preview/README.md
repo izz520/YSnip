@@ -2,8 +2,8 @@
 
 GitHub 仓库 Settings › General › Social preview 使用的图片（分享仓库链接时显示的卡片）。
 
-- `social-preview.png`：已上传的成图，2560×1280（1280×640 的 2 倍），需小于 1 MB。
-- `social-preview.html`：源文件。首屏截图引用 `../showcase/hero-en.png`，图标引用 `../msnip-icon.png`。
+- `social-preview.png`：生成的预览图，2560×1280（1280×640 的 2 倍），需小于 1 MB。
+- `social-preview.html`：源文件。首屏截图引用 `../showcase/hero-en.png`，图标引用 `../ysnip-icon.png`。
 - `translation-frame.png`：双栏翻译窗口，取自 `showcase/outputs/translation-clips.zip` 中 `en/03-screenshot-side-by-side.mp4` 第 7 秒，并裁去四周背景。
 
 修改 HTML 后重新渲染：

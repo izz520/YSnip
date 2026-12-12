@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/msnip-icon.png" width="112" alt="YSnip 图标">
+<img src="docs/ysnip-icon.png" width="112" alt="YSnip 图标">
 
 # YSnip
 
@@ -24,7 +24,7 @@
   <a href="https://linux.do/"><img alt="LINUX DO" src="https://img.shields.io/badge/LINUX_DO-Community-1677FF?style=flat-square"></a>
 </p>
 
-[**🌐 原项目官网**](https://msnip.online/) · [**⬇️ 本项目发布页**](https://github.com/izz520/YSnip/releases) · [功能与性能对比](#和常见截图工具比较) · [操作实录](#操作实录) · [安装](#安装) · [核心功能](#核心功能) · [常见问题](#常见问题) · [English](README.md)
+[**⬇️ 下载 YSnip**](https://github.com/izz520/YSnip/releases) · [功能与性能对比](#和常见截图工具比较) · [操作实录](#操作实录) · [安装](#安装) · [核心功能](#核心功能) · [常见问题](#常见问题) · [English](README.md)
 
 </div>
 
@@ -40,14 +40,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/footprint-zh-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="docs/showcase/footprint-zh-light.svg" />
-  <img src="docs/showcase/footprint-zh-light.svg" width="100%" alt="MSnip 约 3 MB 体积对比、内部文件占比与常驻性能实测" />
+  <img src="docs/showcase/footprint-zh-light.svg" width="100%" alt="YSnip 约 3 MB 体积对比、内部文件占比与常驻性能实测" />
 </picture>
 
 YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、ScreenCaptureKit、Vision、VideoToolbox、Accelerate、Translation），不打包 Electron、Qt、ONNX 或 `ffmpeg`。arm64 版本解压后约 3 MB（Zip 约 2 MB）：绝大部分是裁剪后的可执行文件（约 97%），代码生成的图标约 40 KB，LZMA 压缩的英文译文表约 36 KB，其余约 16 KB 是清单和签名。
 
 编译时启用 `-Osize`、LLVM Outliner 和符号裁剪，本地打包与 CI 都会校验体积上限。刚启动时物理内存约 15 MB，日常截图后约 23 MB，CPU 0%，没有后台轮询；各项功能第一次使用时，macOS 会建立字体、图标和色彩缓存，用过各项功能后实测 51–62 MB，重复使用不再增长，0 泄漏（[实测数据](docs/MEMORY_ZH.md)）；截图、长截图和录屏结束后会立即释放全屏位图和临时缓存，设置、拼图、识字、公式与权限引导窗口关闭即销毁。离线的 Vision 识字、扫码和打码运行在按需启动的子进程里；识字时子进程占 50–140 MB（取决于识别区域大小），闲置 25 秒自动退出，全部还给系统；MP4 录屏走硬件 H.264，长 GIF 走 LZ4 磁盘暂存，录久了内存也不会跟着涨。
 
-> 基础截图、标注和桌面贴图各家大多已支持，下表主要对比体积、内存和特色功能（整理自 2026 年 12 月官网与公开安装包，价格按原价，「—」表示未提及或不支持，如有出入欢迎[提 Issue](https://github.com/xy-tuoren/MSnip/issues)）。
+> 基础截图、标注和桌面贴图各家大多已支持，下表主要对比体积、内存和特色功能（整理自 2026 年 12 月官网与公开安装包，价格按原价，「—」表示未提及或不支持）。
 
 | | macOS 自带 | Shottr | Snipaste | CleanShot X | PixPin | **YSnip** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -68,7 +68,7 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
 <a id="操作实录"></a>
 ## 操作实录
 
-以下素材均为 MSnip 本机实录（取景自 [msnip.online](https://msnip.online/) 与虚构代码/配置）。[完整双语实录](docs/showcase/README.md) · [翻译素材包（7 段 MP4）](docs/showcase/outputs/translation-clips.zip?raw=true)
+以下实录来自[上游项目](https://github.com/xy-tuoren/MSnip)，以网页、示例代码和配置文件演示操作。[完整双语实录](docs/showcase/README.md) · [翻译素材包（7 段 MP4）](docs/showcase/outputs/translation-clips.zip?raw=true)
 
 ### 常用效率功能
 
@@ -81,10 +81,10 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a href="docs/showcase/stills/redaction.png"><img src="docs/showcase/stills/redaction.png" width="100%" alt="终端 .env 输出中的 API Key、邮箱和手机号已被马赛克遮住"/></a>
     </td>
     <td width="50%" valign="top">
-      <a id="多码识别与水印"></a>
-      <b>多码识别与快捷水印</b><br/>
-      <sub>框选命中多张二维码时，每张码上方各弹出一个小气泡，可直接打开链接或复制 Wi-Fi 密码；右侧三个按钮可顺手加圆角和水印。</sub><br/><br/>
-      <a href="docs/showcase/stills/multi-qr-watermark.png"><img src="docs/showcase/stills/multi-qr-watermark.png" width="100%" alt="同屏识别两张二维码并在每张码上方浮出独立小气泡，右侧开启圆角与平铺水印"/></a>
+      <a id="公式识别"></a>
+      <b>公式识别转 LaTeX</b><br/>
+      <sub>框选公式按 <code>⇧T</code>，左侧保留原图，右侧显示实时排版与 LaTeX 源码，核对后直接复制。</sub><br/><br/>
+      <a href="docs/showcase/latex.gif"><img src="docs/showcase/latex.gif" width="100%" alt="框选 softmax 公式按 ⇧T，结果窗左侧是原图，右侧是公式预览和 LaTeX 源码"/></a>
     </td>
   </tr>
   <tr>
@@ -92,13 +92,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="表格识字"></a>
       <b>表格识字转 Markdown</b><br/>
       <sub>框住表格按 <code>T</code> 离线识别，点左下角「复制表格」按原行列结构粘贴为 Markdown 或 TSV。</sub><br/><br/>
-      <a href="docs/showcase/table-ocr.gif"><img src="docs/showcase/table-ocr.gif" width="100%" alt="框选快捷键表格按 T 离线识字，结果窗左下角提供一键复制 Markdown 表格按钮"/></a>
+      <a href="docs/showcase/table-ocr.gif">查看上游实录</a>
     </td>
     <td width="50%" valign="top">
-      <a id="公式识别"></a>
-      <b>公式识别转 LaTeX</b><br/>
-      <sub>框选公式按 <code>⇧T</code>，左侧保留原图，右侧显示实时排版与 LaTeX 源码，核对后直接复制。</sub><br/><br/>
-      <a href="docs/showcase/latex.gif"><img src="docs/showcase/latex.gif" width="100%" alt="框选 softmax 公式按 ⇧T，结果窗左侧是原图，右侧是公式预览和 LaTeX 源码"/></a>
+      <a id="多码识别与水印"></a>
+      <b>多码识别与快捷水印</b><br/>
+      <sub>框选命中多张二维码时，每张码上方各弹出一个小气泡，可直接打开链接或复制 Wi-Fi 密码；右侧三个按钮可顺手加圆角和水印。</sub><br/><br/>
+      <a href="docs/showcase/stills/multi-qr-watermark.png">查看上游截图</a>
     </td>
   </tr>
 </table>
@@ -111,13 +111,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="原位翻译"></a>
       <b>截图原位翻译</b><br/>
       <sub>框住外文网页按 <code>Y</code>，Apple 离线译文自动匹配原底色覆盖在原位，按住选区对比原文；按 <code>⌥Y</code> 切到<a href="docs/showcase/translate-side-by-side.gif">双栏对照</a>。</sub><br/><br/>
-      <a href="docs/showcase/translate-in-place.gif"><img src="docs/showcase/translate-in-place.gif" width="100%" alt="框选英文官网 FAQ 按 Y，中文译文直接覆盖在原位且自动匹配底色"/></a>
+      <a href="docs/showcase/translate-in-place.gif">查看上游实录</a>
     </td>
     <td width="50%" valign="top">
       <a id="输入框原地翻译"></a>
       <b>输入框原地翻译并替换</b><br/>
       <sub>在 GitHub、Slack、邮件或任意输入框写完母语直接按 <code>⌥⇧X</code>，零弹窗就地翻译替换；保留 <code>⌘Z</code> 撤回原文，不污染剪贴板。</sub><br/><br/>
-      <a href="docs/showcase/input-translate-replace.gif"><img src="docs/showcase/input-translate-replace.gif" width="100%" alt="在 GitHub PR 评论输入框内写完中文后按 ⌥⇧X，无需弹窗直接用 Apple 离线翻译原地替换成英文"/></a>
+      <a href="docs/showcase/input-translate-replace.gif">查看上游实录</a>
     </td>
   </tr>
   <tr>
@@ -131,12 +131,12 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="多引擎并行翻译"></a>
       <b>多引擎并行对照与润色</b><br/>
       <sub>选中文字按 <code>⌥X</code> 或点悬浮译标，并排对比 Apple 离线（38 ms）与 DeepSeek 等模型的译文，也支持润色、纠错、解释和词典朗读。</sub><br/><br/>
-      <a href="docs/showcase/stills/parallel-translate.png"><img src="docs/showcase/stills/parallel-translate.png" width="100%" alt="文本翻译小窗暗黑模式并行展示 Apple 离线翻译（38ms）与 DeepSeek（310ms），顶部提供翻译、润色、纠错、解释与回填"/></a>
+      <a href="docs/showcase/stills/parallel-translate.png"><img src="docs/showcase/stills/parallel-translate.png" width="100%" alt="文本翻译小窗暗黑模式并行展示 Apple 离线翻译（38ms）与 DeepSeek（310ms），支持翻译、润色、纠错、解释与回填"/></a>
     </td>
   </tr>
 </table>
 
-### 贴图、长截图、录屏与暂存架
+### 贴图、长截图、录屏与文档划词
 
 <table>
   <tr>
@@ -158,19 +158,19 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="边录边画"></a>
       <b>录屏实时标注（边录边画）</b><br/>
       <sub>MP4 走硬件 H.264，GIF 走 LZ4 磁盘暂存；录屏时可用 8 种标注工具直接画在画面上（支持常驻或 2.6 秒渐隐），录完可<a href="docs/showcase/record-and-trim.webp">裁剪首尾</a>。<a href="docs/showcase/outputs/swatch-recording.mp4?raw=true">成片 MP4</a></sub><br/><br/>
-      <a href="docs/showcase/recording-ink.webp"><img src="docs/showcase/recording-ink.webp" width="100%" alt="用麦截画笔圈住靛蓝的色值，接着回放导出的视频，同一笔画保留在画面中"/></a>
+      <a href="docs/showcase/recording-ink.webp"><img src="docs/showcase/recording-ink.webp" width="100%" alt="用画笔圈住靛蓝的色值，接着回放导出的视频，同一笔画保留在画面中"/></a>
     </td>
     <td width="50%" valign="top">
-      <a id="顶部暂存架"></a><a id="从菜单栏打开暂存架"></a>
-      <b>顶部暂存架与拼图</b><br/>
-      <sub>鼠标移到屏幕顶边呼出暂存架，按住 <code>⌘</code> 依次点选卡片排好顺序，一键送进拼图工作台。<a href="docs/showcase/outputs/coast-atlas.png">查看成品图册</a></sub><br/><br/>
-      <a href="docs/showcase/top-shelf.gif"><img src="docs/showcase/top-shelf.gif" width="100%" alt="鼠标移至屏幕顶边滑出暂存架，按住 ⌘ 依次点选四张地图后点击「拼图 (4)」直接打开拼图工作台"/></a>
+      <a id="文档划词"></a>
+      <b>文档划词小窗翻译</b><br/>
+      <sub>在系统文档或编辑器里划选文字，点击光标旁小译标弹出小窗，支持词典查词、朗读与回填。</sub><br/><br/>
+      <a href="docs/showcase/selection-translate.webp"><img src="docs/showcase/selection-translate.webp" width="100%" alt="在文本编辑里选中英文句子并点击悬浮译标查看译文"/></a>
     </td>
   </tr>
 </table>
 
 <details>
-<summary><b>展开更多操作实录（多段落原位翻译 · 截图双栏对照 · 录屏首尾裁剪 · 多图拼接工作台 · 菜单栏最近截图）</b></summary>
+<summary><b>展开更多操作实录（多段落原位翻译 · 截图双栏对照 · 录屏首尾裁剪 · 多图拼接工作台 · 菜单栏最近截图 · 暂存架）</b></summary>
 <br/>
 <table>
   <tr>
@@ -184,7 +184,7 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="截图双栏翻译"></a>
       <b>截图双栏对照翻译</b><br/>
       <sub>框选后按 <code>⌥Y</code> 打开双栏窗口，左侧保留原图可划选，右侧实时核对原文与离线译文。</sub><br/><br/>
-      <a href="docs/showcase/translate-side-by-side.gif"><img src="docs/showcase/translate-side-by-side.gif" width="100%" alt="双栏识字与翻译窗口左侧保留原图，右侧显示英文原文与 Apple 离线中文译文"/></a>
+      <a href="docs/showcase/translate-side-by-side.gif"><img src="docs/showcase/stills/ysnip-ocr-translate-light.png" width="100%" alt="双栏识字与翻译窗口左侧保留原图，右侧显示原文与 Apple 离线译文"/></a>
     </td>
   </tr>
   <tr>
@@ -206,13 +206,13 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
       <a id="从菜单栏找回最近截图"></a><a id="菜单栏入口"></a>
       <b>从菜单栏找回最近截图</b><br/>
       <sub>悬停菜单栏「最近截图」即可查看缩略图、时间与像素尺寸，单击直接复制回剪贴板。</sub><br/><br/>
-      <a href="docs/showcase/menu-bar.webp"><img src="docs/showcase/menu-bar.webp" width="100%" alt="菜单中指针从「划词 / 文本翻译」移到「最近截图」，子菜单列出三张地图的缩略图、时间和尺寸"/></a>
+      <a href="docs/showcase/menu-bar.webp">查看上游实录</a>
     </td>
     <td width="50%" valign="top">
-      <a id="文档划词"></a>
-      <b>文档划词小窗翻译</b><br/>
-      <sub>在系统文档或编辑器里划选文字，点击光标旁小译标弹出小窗，支持词典查词、朗读与回填。</sub><br/><br/>
-      <a href="docs/showcase/selection-translate.webp"><img src="docs/showcase/selection-translate.webp" width="100%" alt="在文本编辑里选中英文句子并点击悬浮译标查看译文"/></a>
+      <a id="顶部暂存架"></a><a id="从菜单栏打开暂存架"></a>
+      <b>顶部暂存架与拼图</b><br/>
+      <sub>鼠标移到屏幕顶边呼出暂存架，按住 <code>⌘</code> 依次点选卡片排好顺序，一键送进拼图工作台。<a href="docs/showcase/outputs/coast-atlas.png">查看成品图册</a></sub><br/><br/>
+      <a href="docs/showcase/top-shelf.gif">查看上游实录</a>
     </td>
   </tr>
 </table>
@@ -226,24 +226,24 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
     <td width="50%" valign="top">
       <a id="msnip-settings-general"></a>
       <b>通用</b> · 系统权限、外观与保存位置<br/><br/>
-      <img src="docs/msnip-settings.png" width="100%" alt="明亮模式下的通用设置页，顶部显示屏幕录制与辅助功能的授权状态，下方是外观与保存位置"/>
+      <img src="docs/ysnip-settings.png" width="100%" alt="暗色模式下的通用设置页，顶部显示屏幕录制与辅助功能的授权状态，下方是外观与保存位置"/>
     </td>
     <td width="50%" valign="top">
       <a id="msnip-settings-shortcuts"></a>
       <b>快捷键</b> · 全局与截图内按键、快捷键预设<br/><br/>
-      <img src="docs/msnip-settings-shortcuts.png" width="100%" alt="明亮模式下的快捷键设置页，显示两组按键标签、当前预设以及按用途分组的全局快捷键"/>
+      <img src="docs/ysnip-settings-shortcuts.png" width="100%" alt="暗色模式下的快捷键设置页，显示两组按键标签、当前预设以及按用途分组的全局快捷键"/>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a id="msnip-settings-ocr"></a>
       <b>识字与翻译</b> · 截图展示方式与悬浮译标<br/><br/>
-      <img src="docs/msnip-settings-ocr.png" width="100%" alt="明亮模式下的识字与翻译设置页，显示原位与双栏展示方式，以及已打开的「选中文字后显示悬浮译标」"/>
+      <img src="docs/ysnip-settings-ocr.png" width="100%" alt="暗色模式下的识字与翻译设置页，显示原位与双栏展示方式，以及已打开的「选中文字后显示悬浮译标」"/>
     </td>
     <td width="50%" valign="top">
       <a id="msnip-settings-services"></a>
-      <b>模型与服务</b> · Apple 离线翻译与语言包<br/><br/>
-      <img src="docs/msnip-settings-services.png" width="100%" alt="明亮模式下的模型与服务设置页，显示当前使用的 Apple 离线翻译和中英离线模型就绪状态"/>
+      <b>模型与服务</b> · 翻译服务与模型设置<br/><br/>
+      <img src="docs/ysnip-settings-services.png" width="100%" alt="暗色模式下的模型与服务设置页，显示当前使用的 Apple 离线翻译和智谱 GLM 配置表单"/>
     </td>
   </tr>
 </table>
@@ -251,7 +251,7 @@ YSnip 没有引入第三方依赖，只调用 macOS 自带框架（AppKit、Scre
 
 ## 安装
 
-本分支基于 [xy-tuoren/MSnip](https://github.com/xy-tuoren/MSnip)，从 1.2.7 起独立发版。应用只检查 [izz520/YSnip 的正式版本](https://github.com/izz520/YSnip/releases)。旧版用户需先手动安装本分支构建一次。
+YSnip 从 1.2.7 起独立发版，只检查 [YSnip 正式版](https://github.com/izz520/YSnip/releases)。从原应用迁移时，请先手动安装一次 YSnip。
 
 ### Homebrew
 
@@ -340,7 +340,7 @@ YSnip 常驻菜单栏、不占程序坞，零第三方依赖，待机 CPU 为 0%
 <details>
 <summary><strong>为什么有些网页或应用选了字，悬浮译标却没出现？</strong></summary>
 
-1. 在 macOS「系统设置 › 隐私与安全性 › 辅助功能」中允许 YSnip，再到YSnip「设置 › 识字与翻译」打开「选中文字后显示悬浮译标」。[查看设置截图](docs/msnip-settings-ocr.png)
+1. 在 macOS「系统设置 › 隐私与安全性 › 辅助功能」中允许 YSnip，再到YSnip「设置 › 识字与翻译」打开「选中文字后显示悬浮译标」。[查看设置截图](docs/ysnip-settings-ocr.png)
 2. 用鼠标拖选一段文字或双击一个词，松开鼠标。可以先在「文本编辑」里试一句，再用同样的手势试网页。[文本编辑实录](docs/showcase/selection-translate.webp) · [Chrome 网页实录](docs/showcase/selection-translate-browser.webp)
 3. 悬浮译标通过辅助功能读取选区，不碰剪贴板。有些应用能复制文字，却没有向辅助功能提供选区。这时保留选区按 `⌥X`，YSnip会按需临时复制并还原剪贴板。远程桌面和虚拟机里不会模拟按键，请先在远端复制，再粘贴到翻译小窗。密码框和密码管理器会跳过取词。图片或扫描件里的文字可用 `⌥D` 框选翻译。
 
@@ -376,14 +376,14 @@ YSnip 常驻菜单栏、不占程序坞，零第三方依赖，待机 CPU 为 0%
 <details>
 <summary><strong>为什么活动监视器里的内存比 15 MB 高？</strong></summary>
 
-刚启动约 15 MB。每种界面第一次出现时，macOS 会建立字体、图标和色彩缓存，所以截过图后约 23 MB，用过各项功能后实测 51–62 MB。这些缓存只在第一次时建立，之后反复使用不会再涨，放着不用时系统还会回收一部分（实测空闲 10 分钟从 62 MB 降到 57 MB）。如果同一个功能反复使用后内存一直上涨，那才不正常，欢迎[提 Issue](https://github.com/xy-tuoren/MSnip/issues)。完整数据见 [内存实测](docs/MEMORY_ZH.md)。
+刚启动约 15 MB。每种界面第一次出现时，macOS 会建立字体、图标和色彩缓存，所以截过图后约 23 MB，用过各项功能后实测 51–62 MB。这些缓存只在第一次时建立，之后反复使用不会再涨，放着不用时系统还会回收一部分（实测空闲 10 分钟从 62 MB 降到 57 MB）。如果同一个功能反复使用后内存一直上涨，那才不正常。完整数据见 [内存实测](docs/MEMORY_ZH.md)。
 
 </details>
 
 <details>
 <summary><strong>可以商用吗？为什么不是 MIT？</strong></summary>
 
-MSnip 采用 PolyForm Noncommercial 1.0.0 协议：源码公开，个人学习、研究和非商业使用免费，但不允许直接售卖、换皮分发或集成到付费产品里。需要商业授权请[提 Issue](https://github.com/xy-tuoren/MSnip/issues) 联系作者。
+YSnip 采用 PolyForm Noncommercial 1.0.0 协议：源码公开，个人学习、研究和非商业使用免费，但不允许直接售卖、换皮分发或集成到付费产品里。需要商业授权请[联系原作者](https://github.com/xy-tuoren/MSnip/issues)。
 
 </details>
 
@@ -434,9 +434,9 @@ scripts/            # bundle.sh / generate-icon.swift / install.sh / update-cask
 
 ## 反馈、鸣谢与许可协议
 
-- 遇到问题或有建议欢迎[提 Issue](https://github.com/xy-tuoren/MSnip/issues)（附上「设置 › 通用 › 复制诊断信息」能更快定位）；如果 YSnip 帮到了你，欢迎点个 ⭐ Star。
+- 欢迎通过 [YSnip Pull Requests](https://github.com/izz520/YSnip/pulls) 提交修复和改进。如果 YSnip 帮到了你，欢迎点个 ⭐ Star。
 - 感谢 [LINUX DO](https://linux.do/) 社区各位佬友的反馈、建议与支持，也感谢 macOS 效率工具生态里众多优秀作品带来的启发。
-- **许可协议**：采用 [PolyForm Noncommercial License 1.0.0](LICENSE)（SPDX：`PolyForm-Noncommercial-1.0.0`，源码公开，非 OSI 开源协议）——**允许**个人学习、研究与非商业免费使用、编译及保留声明的非商业分享；**禁止**未经作者书面授权的任何商业售卖、换皮分发或集成至付费产品/服务；**商业授权**请通过 [GitHub Issues](https://github.com/xy-tuoren/MSnip/issues) 联系。
+- **许可协议**：采用 [PolyForm Noncommercial License 1.0.0](LICENSE)（SPDX：`PolyForm-Noncommercial-1.0.0`，源码公开，非 OSI 开源协议）——**允许**个人学习、研究与非商业免费使用、编译及保留声明的非商业分享；**禁止**未经作者书面授权的任何商业售卖、换皮分发或集成至付费产品/服务；**商业授权**请通过 [GitHub Issues](https://github.com/xy-tuoren/MSnip/issues) 联系原作者。
 
 ## Star History
 
