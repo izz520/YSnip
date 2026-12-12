@@ -21,7 +21,7 @@ final class ColorPickButton: NSButton {
     override func drawFocusRingMask() { GeekAccessibility.fillRoundedMask(bounds, radius: 6) }
 
     override func keyDown(with event: NSEvent) {
-        if event.keyCode == 53 { superview?.keyDown(with: event) }
+        if event.keyCode == 48 || event.keyCode == 53 { superview?.keyDown(with: event) }
         else if GeekAccessibility.isActivationKey(event) { performClick(nil) }
         else { super.keyDown(with: event) }
     }
@@ -47,7 +47,7 @@ final class OverlayColorPickCardView: GlassBarView {
         frame: CGRect(x: 191, y: 11, width: 22, height: 22), label: L("关闭取色器"),
         target: self, action: #selector(dismissPicker)
     )
-    var firstCopyButton: NSButton { rows[0].button }
+    var keyboardButtons: [ColorPickButton] { rows.map(\.button) + [closeButton] }
     private var hovered: ColorPickButton?
 
     override var isFlipped: Bool { true }

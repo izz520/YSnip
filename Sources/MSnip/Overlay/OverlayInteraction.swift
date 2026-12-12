@@ -351,6 +351,7 @@ extension OverlayView {
 
         case .resizingSelection(let handle, let initial, let start):
             let delta = CGPoint(x: p.x - start.x, y: p.y - start.y)
+            if colorPickerActive, hypot(delta.x, delta.y) < 1.5 { return }
             selection = handle.resizedRect(from: initial, delta: delta, minSize: 8, preserveAspect: shift).intersection(bounds)
 
         case .drawingAnnotation(let tool, let start):

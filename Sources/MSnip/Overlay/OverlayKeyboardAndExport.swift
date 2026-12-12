@@ -8,6 +8,23 @@ import MSnipCore
 extension OverlayView {
     private var isEditingAnyInput: Bool { isEditingText || watermarkPanel.isEditingInput || cornerSlider.isEditingInput }
 
+    var usesPickerKeyboardNavigation: Bool {
+        toolbar.isCaptureMode && !toolbar.isHidden && NSApp.isFullKeyboardAccessEnabled
+    }
+
+    private func movePickerFocus(backward: Bool) {
+        guard let window else { return }
+        var buttons = [toolbar.colorPickerButton]
+        if !colorPickCard.isHidden { buttons += colorPickCard.keyboardButtons }
+
+        guard let index = buttons.firstIndex(where: { $0 === window.firstResponder }) else {
+            window.makeFirstResponder(backward ? buttons.last : buttons.first)
+            return
+        }
+        let next = (index + (backward ? -1 : 1) + buttons.count) % buttons.count
+        window.makeFirstResponder(buttons[next])
+    }
+
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         guard !isEditingAnyInput else { return super.performKeyEquivalent(with: event) }
         if let pCombo = activePinCombo, KeyCombo.from(event: event) == pCombo { exportAndFinish(mode: .pin); return true }
@@ -68,11 +85,8 @@ extension OverlayView {
         let opt = flags.contains(.option)
         let letter = ansiLetter(for: event.keyCode) ?? (event.charactersIgnoringModifiers?.lowercased() ?? "")
 
-        if NSApp.isFullKeyboardAccessEnabled, toolbar.isCaptureMode, !toolbar.isHidden {
-            if event.keyCode == 48 {
-                window?.makeFirstResponder(colorPickCard.isHidden ? toolbar.colorPickerButton : colorPickCard.firstCopyButton)
-                return
-            }
+        if usesPickerKeyboardNavigation {
+            if event.keyCode == 48 { movePickerFocus(backward: shift); return }
             if colorPickerActive, event.keyCode == 49 { pickColorAtCursor(); return }
         }
         if event.keyCode == 49 { if dragOp != nil || selection != nil { spacePressed = true }; return }

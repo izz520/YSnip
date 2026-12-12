@@ -323,7 +323,8 @@ extension OverlayView {
         let refMinX = useRelativeCoordinates ? Int(((selection ?? hoveredAutoRect)?.minX ?? 0) * snapshot.scaleFactor) : 0
         let refMinY = useRelativeCoordinates ? Int(((selection ?? hoveredAutoRect)?.minY ?? 0) * snapshot.scaleFactor) : 0
         let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        let key = "\(sample.px),\(sample.py)|\(refMinX),\(refMinY)|\(colorCopyFormat.rawValue)|\(useRelativeCoordinates)|\(eyedropperActive)|\(colorPickerActive)|\(caliperActive)|\(optionPressed)|\(selection != nil)|\(magnifierVisibilityOverride == true)|\(isDark)"
+        let formatKey = usesPickerKeyboardNavigation ? "⇧" : "Tab"
+        let key = "\(sample.px),\(sample.py)|\(refMinX),\(refMinY)|\(colorCopyFormat.rawValue)|\(formatKey)|\(useRelativeCoordinates)|\(eyedropperActive)|\(colorPickerActive)|\(caliperActive)|\(optionPressed)|\(selection != nil)|\(magnifierVisibilityOverride == true)|\(isDark)"
         if key == lastMagnifierKey {
             magnifierView.moveOnly(to: origin)
             return
@@ -338,7 +339,7 @@ extension OverlayView {
         let forceVisible = (selection != nil && magnifierVisibilityOverride == true)
         let kCopy = keyUpper(.copy), kCal = keyUpper(.caliper), kCoord = keyUpper(.copyCoord)
         let kRel = keyUpper(.backdropOrCoord), kMag = keyUpper(.toggleMagnifier)
-        let legendKey = "\(pickMode)|\(caliperActive)|\(useRelativeCoordinates)|\(forceVisible)|\(kCopy)\(kCal)\(kCoord)\(kRel)\(kMag)|\(isDark)"
+        let legendKey = "\(formatKey)|\(pickMode)|\(caliperActive)|\(useRelativeCoordinates)|\(forceVisible)|\(kCopy)\(kCal)\(kCoord)\(kRel)\(kMag)|\(isDark)"
 
         magnifierView.updateGPU(
             origin: origin,
@@ -357,7 +358,7 @@ extension OverlayView {
                 width: Self.loupeCardW, height: 46, scale: max(1.0, self.snapshot.scaleFactor),
                 pickMode: pickMode, caliperActive: self.caliperActive,
                 useRelativeCoordinates: self.useRelativeCoordinates, forceVisible: forceVisible,
-                keys: (kCopy, kCal, kCoord, kRel, kMag)
+                keys: (kCopy, kCal, kCoord, kRel, kMag, formatKey)
             )
             if let img { self.magnifierLegendCache = (legendKey, img) }
             return img
@@ -413,7 +414,7 @@ extension OverlayView {
     private static func renderLegendCache(
         width: CGFloat, height: CGFloat, scale: CGFloat,
         pickMode: Bool, caliperActive: Bool, useRelativeCoordinates: Bool, forceVisible: Bool,
-        keys: (copy: String, cal: String, coord: String, rel: String, mag: String)
+        keys: (copy: String, cal: String, coord: String, rel: String, mag: String, format: String)
     ) -> CGImage? {
         let pw = Int((width * scale).rounded()), ph = Int((height * scale).rounded())
         guard pw > 0, ph > 0, let ctx = CGContext(
@@ -426,7 +427,7 @@ extension OverlayView {
         defer { NSGraphicsContext.current = prev }
         let coral = NSColor(srgbRed: 0.965, green: 0.255, blue: 0.376, alpha: 1.0)
         drawMiniKeyHint(ctx: ctx, x: 14, y: 2, key: pickMode ? L("左键") : keys.copy, label: pickMode ? L("吸色") : L("色值"))
-        drawMiniKeyHint(ctx: ctx, x: 80, y: 2, key: "Tab", label: L("格式"))
+        drawMiniKeyHint(ctx: ctx, x: 80, y: 2, key: keys.format, label: L("格式"))
         drawMiniKeyHint(ctx: ctx, x: 14, y: 17, key: keys.cal, label: caliperActive ? L("关距") : L("测距"), activeTint: caliperActive ? coral : nil)
         drawMiniKeyHint(ctx: ctx, x: 80, y: 17, key: keys.coord, label: L("坐标"))
         drawMiniKeyHint(ctx: ctx, x: 14, y: 32, key: keys.rel, label: useRelativeCoordinates ? L("绝对") : L("相对"), activeTint: useRelativeCoordinates ? MSnipUITheme.accent : nil)
