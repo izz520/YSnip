@@ -81,6 +81,7 @@ final class ToolbarView: GlassBarView {
         (canvasKeyMap[action] ?? action.defaultKey).uppercased()
     }
     var isRecordingMode: Bool = false { didSet { if oldValue != isRecordingMode { markItemsDirty() } } }
+    var isCaptureMode: Bool { !isPinEditorMode && !isRecordingMode }
     var recordingFormat: RecordingFormat = .gif { didSet { if oldValue != recordingFormat { markItemsDirty() } } }
     var recordingHUDEnabled: Bool = true { didSet { if oldValue != recordingHUDEnabled { markItemsDirty() } } }
 
@@ -259,7 +260,7 @@ final class ToolbarView: GlassBarView {
         ctx.saveGState()
         ctx.clip(to: dirtyRect)
 
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, fill: isCaptureMode ? MSnipUITheme.captureBar : MSnipUITheme.glassTint)
 
         if showsDragHandle {
             Self.drawGripDots(ctx: ctx, in: CGRect(x: 4, y: 0, width: Self.gripWidth - 2, height: Self.barHeight))
@@ -276,16 +277,22 @@ final class ToolbarView: GlassBarView {
 
 /// 悬浮工具栏（Daylight Porcelain 清爽浅色白底风格）的按钮底色、SF Symbol 位图缓存、拖拽手柄与主操作胶囊绘制
 extension ToolbarView {
-    static func drawButtonBg(ctx: CGContext, rect: CGRect, active: Bool, hovered: Bool, tint: NSColor? = nil) {
-        if hovered {
+    static func drawButtonBg(ctx: CGContext, rect: CGRect, active: Bool, hovered: Bool, tint: NSColor? = nil, capture: Bool = false) {
+        // 截图栏只在悬停时铺灰底，选中状态由图标颜色表示。
+        if capture {
+            guard hovered else { return }
+        } else if hovered {
             MSnipUITheme.drawHover(ctx: ctx, rect: rect, radius: 8, tint: active ? MSnipUITheme.accent : tint)
-        } else if active {
-            ctx.saveGState()
-            ctx.setFillColor(MSnipUITheme.toolbarActive.cgColor)
-            ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 8, cornerHeight: 8, transform: nil))
-            ctx.fillPath()
-            ctx.restoreGState()
+            return
+        } else if !active {
+            return
         }
+
+        ctx.saveGState()
+        ctx.setFillColor(MSnipUITheme.toolbarActive.cgColor)
+        ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 8, cornerHeight: 8, transform: nil))
+        ctx.fillPath()
+        ctx.restoreGState()
     }
 
     static func drawGripDots(ctx: CGContext, in rect: CGRect) {
@@ -352,7 +359,7 @@ extension ToolbarView {
         customColor: RGBAColor?,
         hovered: Bool
     ) {
-        drawButtonBg(ctx: ctx, rect: rect, active: active, hovered: hovered)
+        drawButtonBg(ctx: ctx, rect: rect, active: active, hovered: hovered, capture: true)
         let tint: NSColor = active ? MSnipUITheme.accent : MSnipUITheme.toolbarInk
         drawSymbol("eyedropper", in: rect, pointSize: 13.5, alpha: 0.96, tint: tint)
         if let c = customColor {

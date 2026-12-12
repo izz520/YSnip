@@ -411,7 +411,7 @@ extension OverlayView {
         cornerSlider.attach(to: self)
         watermarkPanel.attach(to: self)
         toolbar.attach(to: self)
-        subbar.attach(to: self)
+        addSubview(subbar)
         saveMenu.attach(to: self)
         addSubview(caliperView)
         magnifierView.attach(to: self, radius: 8)

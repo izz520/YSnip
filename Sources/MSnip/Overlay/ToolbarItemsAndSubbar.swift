@@ -6,6 +6,8 @@ import MSnipCore
 /// 紧凑单行主工具栏组装扩展（分组工具带 `▾` 二级样式弹出指示，复刻参考图清爽白底工具条布局）
 extension ToolbarView {
     func rebuildItems() {
+        // 录屏与截图共用主栏，保留背景视图在原来的层级供录屏使用。
+        backdrop.alphaValue = isCaptureMode ? 0 : 1
         var list: [HitItem] = []
         var x: CGFloat = showsDragHandle ? (Self.gripWidth + 1) : 4
         let h: CGFloat = 26
@@ -169,7 +171,7 @@ extension ToolbarView {
                 tooltip: L("一键保存到默认目录 (%@ · ⌘S 另存为)", keyUpper(.quickSave)),
                 enabled: true,
                 draw: { ctx, r, hov in
-                    Self.drawButtonBg(ctx: ctx, rect: r, active: false, hovered: hov)
+                    Self.drawButtonBg(ctx: ctx, rect: r, active: false, hovered: hov, capture: true)
                     Self.drawToolbarIcon("square.and.arrow.down", in: r, alpha: 0.96, tint: MSnipUITheme.toolbarInk)
                 },
                 action: .quickSave
@@ -181,8 +183,8 @@ extension ToolbarView {
                 tooltip: L("选择其他保存目录 / 另存为 (⌘S)"),
                 enabled: true,
                 draw: { ctx, r, hov in
-                    Self.drawButtonBg(ctx: ctx, rect: r, active: false, hovered: hov)
-                    Self.drawSmallChevron(ctx: ctx, x: r.midX - 1.0, centerY: r.midY + 0.5, active: hov)
+                    Self.drawButtonBg(ctx: ctx, rect: r, active: false, hovered: hov, capture: true)
+                    Self.drawSmallChevron(ctx: ctx, x: r.midX - 1.0, centerY: r.midY + 0.5, active: false)
                 },
                 action: .save
             ))
@@ -218,8 +220,8 @@ extension ToolbarView {
             rect: rect,
             tooltip: tip,
             enabled: true,
-            draw: { ctx, r, hov in
-                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov)
+            draw: { [capture = isCaptureMode] ctx, r, hov in
+                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov, capture: capture)
                 let iconRect = hasChevron ? CGRect(x: r.minX + 4, y: r.minY, width: 19, height: r.height) : r
                 let tint = active ? MSnipUITheme.accent : MSnipUITheme.toolbarInk
                 Self.drawToolbarIcon(symbol, in: iconRect, alpha: 0.96, tint: tint)
@@ -264,8 +266,8 @@ extension ToolbarView {
             rect: rect,
             tooltip: tip,
             enabled: enabled,
-            draw: { ctx, r, hov in
-                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov && enabled, tint: tint)
+            draw: { [capture = isCaptureMode] ctx, r, hov in
+                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov && enabled, tint: tint, capture: capture)
                 Self.drawToolbarIcon(symbol, in: r, alpha: enabled ? 0.96 : 0.30, tint: tint ?? MSnipUITheme.toolbarInk)
             },
             action: action
@@ -460,6 +462,7 @@ final class ToolbarSubbarView: GlassBarView {
     }
 
     func refresh() {
+        let capture = !isPinEditorMode
         sepXs.removeAll()
         var list: [Slot] = []
         var x: CGFloat = 4
@@ -486,25 +489,26 @@ final class ToolbarSubbarView: GlassBarView {
                 let r = CGRect(x: x, y: y, width: 27, height: h)
                 x += 29
                 list.append(Slot(rect: r, tip: tip, action: .selectTool(vTool)) { ctx, rect, hov in
-                    ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: sel, hovered: hov)
+                    ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: sel, hovered: hov, capture: capture)
                     ToolbarView.drawToolbarIcon(sym, in: rect, baseSize: 13.0, alpha: 0.96, tint: sel ? MSnipUITheme.accent : MSnipUITheme.toolbarInk)
                 })
             }
 
             if tool == .text {
                 let capOn = textCapsule
+                let capActiveColor = capture ? MSnipUITheme.accent : MSnipUITheme.inkPrimary
                 let capLabel = L("胶囊底")
                 let capFont = NSFont.systemFont(ofSize: 11, weight: .semibold)
                 let capW = max(54, ceil(GeekTheme.measureTextWidth(capLabel, font: capFont) + 14))
                 let r = CGRect(x: x, y: y, width: capW, height: h)
                 x += capW + 2
                 list.append(Slot(rect: r, tip: L("切换圆角胶囊底色标签 (K / ⌘B)"), action: .toggleTextCapsule) { ctx, rect, hov in
-                    ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: capOn, hovered: hov)
+                    ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: capOn, hovered: hov, capture: capture)
                     GeekTheme.drawText(
                         capLabel,
                         in: rect.insetBy(dx: 4, dy: 0),
                         font: capFont,
-                        color: capOn ? MSnipUITheme.inkPrimary : MSnipUITheme.toolbarInk,
+                        color: capOn ? capActiveColor : MSnipUITheme.toolbarInk,
                         align: .center
                     )
                 })
@@ -523,7 +527,7 @@ final class ToolbarSubbarView: GlassBarView {
             list.append(Slot(rect: r, tip: tip, action: .selectStroke(presetW)) { [weak self] ctx, rect, hov in
                 let curW = self?.lineWidth ?? 3.0
                 let sel = abs(curW - presetW) < 0.6
-                ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: sel, hovered: hov)
+                ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: sel, hovered: hov, capture: capture)
                 let col = sel ? MSnipUITheme.accent : MSnipUITheme.toolbarInk.withAlphaComponent(0.65)
                 ctx.setFillColor(col.cgColor)
                 ctx.fillEllipse(in: CGRect(x: rect.midX - dotR, y: rect.midY - dotR, width: dotR * 2, height: dotR * 2))
@@ -548,7 +552,7 @@ final class ToolbarSubbarView: GlassBarView {
             let redW = max(78, ceil(redSymW + 5 + redTextW + 14))
             let redRect = CGRect(x: x, y: y, width: redW, height: h); x += redW
             list.append(Slot(rect: redRect, tip: L("一键智能隐私打码：自动识别并遮盖 API Key、邮箱、手机号、身份证与 IP"), action: .autoRedact) { ctx, rect, hov in
-                ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: false, hovered: hov)
+                ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: false, hovered: hov, capture: capture)
                 let sx = GeekTheme.snap(rect.midX - (redSymW + 5 + redTextW) * 0.5)
                 GeekTheme.drawSymbol("eye.slash", pointSize: 13.0, weight: .medium, in: CGRect(x: sx, y: rect.minY, width: redSymW, height: rect.height), alpha: 0.94, tint: MSnipUITheme.accent)
                 GeekTheme.drawText(redLabel, in: CGRect(x: sx + redSymW + 5, y: rect.minY, width: redTextW + 2, height: rect.height), font: redFont, color: MSnipUITheme.inkPrimary)
@@ -563,7 +567,7 @@ final class ToolbarSubbarView: GlassBarView {
             let clrRect = CGRect(x: x, y: y, width: clrW, height: h)
             x += clrW
             list.append(Slot(rect: clrRect, tip: L("清空当前全部标注（可用 ⌘Z 撤销）"), action: .clearAnnotations) { ctx, rect, hov in
-                ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: false, hovered: hov)
+                ToolbarView.drawButtonBg(ctx: ctx, rect: rect, active: false, hovered: hov, capture: capture)
                 let sx = GeekTheme.snap(rect.midX - (clrSymW + 5 + clrTextW) * 0.5)
                 GeekTheme.drawSymbol("trash", pointSize: 13.0, weight: .medium, in: CGRect(x: sx, y: rect.minY, width: clrSymW, height: rect.height), alpha: 0.94, tint: MSnipUITheme.danger)
                 GeekTheme.drawText(clrLabel, in: CGRect(x: sx + clrSymW + 5, y: rect.minY, width: clrTextW + 2, height: rect.height), font: clrFont, color: MSnipUITheme.danger)
@@ -604,7 +608,7 @@ final class ToolbarSubbarView: GlassBarView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, fill: isPinEditorMode ? MSnipUITheme.glassTint : MSnipUITheme.captureBar)
         ctx.saveGState()
         ctx.setFillColor(MSnipUITheme.borderHairline.cgColor)
         for sx in sepXs {

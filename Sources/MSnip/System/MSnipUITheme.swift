@@ -33,6 +33,7 @@ enum MSnipUITheme {
 
     static let glassTint      = dyn(light: .white.withAlphaComponent(0.78), dark: rgb(0x1E1E1F, alpha: 0.36))
     static let menuSelection  = dyn(light: rgb(0xF4F4F5), dark: rgb(0x363635))
+    static let captureBar     = dyn(light: .white, dark: rgb(0x1E1E1F))
     static let toolbarActive  = dyn(light: rgb(0xE5E5E5), dark: rgb(0x333333))
     static let toolbarInk     = dyn(light: rgb(0x515151), dark: rgb(0xE0E0E5))
     static let hudBg          = rgb(0x1E1E1E, alpha: 0.75)
@@ -67,11 +68,11 @@ enum MSnipUITheme {
         ctx.restoreGState()
     }
 
-    static func drawPorcelainBar(ctx: CGContext, bounds: CGRect, radius: CGFloat = 10) {
+    static func drawPorcelainBar(ctx: CGContext, bounds: CGRect, radius: CGFloat = 10, fill: NSColor = glassTint) {
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
         let cr = min(radius, min(r.width, r.height) * 0.5)
         ctx.saveGState()
-        ctx.setFillColor(glassTint.cgColor)
+        ctx.setFillColor(fill.cgColor)
         ctx.setStrokeColor(toolbarInk.withAlphaComponent(0.15).cgColor)
         ctx.setLineWidth(1)
         ctx.addPath(CGPath(roundedRect: r, cornerWidth: cr, cornerHeight: cr, transform: nil))
