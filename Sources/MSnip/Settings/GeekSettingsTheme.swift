@@ -574,7 +574,7 @@ final class GeekBrandTitleView: NSView {
             refreshToolTip()
         }
     }
-    /// 窄窗紧凑态：无更新时隐藏版本微胶囊仅留 MSnip；有更新时缩为紧致上箭头微胶囊
+    /// 窄窗紧凑态：无更新时隐藏版本微胶囊仅留 YSnip；有更新时缩为紧致上箭头微胶囊
     var isCompactMode: Bool = false {
         didSet {
             guard isCompactMode != oldValue else { return }
@@ -598,7 +598,7 @@ final class GeekBrandTitleView: NSView {
     }
     @available(*, unavailable) required convenience init?(coder: NSCoder) { fatalError() }
 
-    private var brandWidth: CGFloat { GeekTheme.measureTextWidth("MSnip", font: brandFont) }
+    private var brandWidth: CGFloat { GeekTheme.measureTextWidth("YSnip", font: brandFont) }
     private var showsVersionPill: Bool { !isCompactMode || availableUpdateVersion != nil }
     var versionPillRect: CGRect {
         let pillH: CGFloat = 20
@@ -677,7 +677,7 @@ final class GeekBrandTitleView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let bw = brandWidth
-        GeekTheme.drawText("MSnip", in: CGRect(x: 0, y: 0, width: bw + 2, height: bounds.height), font: brandFont, color: GeekTheme.inkPrimary)
+        GeekTheme.drawText("YSnip", in: CGRect(x: 0, y: 0, width: bw + 2, height: bounds.height), font: brandFont, color: GeekTheme.inkPrimary)
         guard showsVersionPill else { return }
 
         let pillR = versionPillRect

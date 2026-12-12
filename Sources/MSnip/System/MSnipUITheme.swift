@@ -146,42 +146,35 @@ enum MSnipUITheme {
         ctx.restoreGState()
     }
 
-    /// 商业级定制菜单栏矢量图标（「非对称双层取景快门 + 右上快门星点」，自带立体层叠辨识度，原生自适应 @1x/@2x 与浅/深色菜单栏）
+    /// 取景框、镜头与状态点。常态使用系统模板色，录屏时保留红色指示。
     static func menuBarIcon(recording: Bool = false) -> NSImage {
         let img = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
             guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
             let ink = recording ? NSColor.labelColor : NSColor.black
 
-            // 1) 后层左上同心圆弧取景 L 框（象征裁切与选区）
-            let back = CGMutablePath()
-            back.move(to: CGPoint(x: 2.2, y: 6.2))
-            back.addLine(to: CGPoint(x: 2.2, y: 13.1))
-            back.addArc(tangent1End: CGPoint(x: 2.2, y: 15.8), tangent2End: CGPoint(x: 4.9, y: 15.8), radius: 2.7)
-            back.addLine(to: CGPoint(x: 11.6, y: 15.8))
+            // 两段错开的取景框围住镜头，右上角为录屏指示点留白。
             ctx.setStrokeColor(ink.cgColor)
-            ctx.setLineWidth(1.65)
-            ctx.setLineCap(.round); ctx.setLineJoin(.round)
-            ctx.addPath(back); ctx.strokePath()
+            ctx.setLineWidth(2)
+            ctx.setLineCap(.round)
+            ctx.move(to: CGPoint(x: 2, y: 7))
+            ctx.addArc(tangent1End: CGPoint(x: 2, y: 16), tangent2End: CGPoint(x: 11, y: 16), radius: 3.5)
+            ctx.addLine(to: CGPoint(x: 11, y: 16))
+            ctx.move(to: CGPoint(x: 16, y: 11))
+            ctx.addArc(tangent1End: CGPoint(x: 16, y: 2), tangent2End: CGPoint(x: 7, y: 2), radius: 3.5)
+            ctx.addLine(to: CGPoint(x: 7, y: 2))
+            ctx.strokePath()
 
-            // 2) 前层悬浮实心光学镜头卡片（象征截图贴图与镜头，中空圆孔在 @1x 下依旧锐利）
-            let cardRect = CGRect(x: 5.4, y: 2.2, width: 10.6, height: 10.6)
-            let card = CGPath(roundedRect: cardRect, cornerWidth: 3.0, cornerHeight: 3.0, transform: nil)
-            let holeR: CGFloat = 2.45
-            let hole = CGPath(ellipseIn: CGRect(x: cardRect.midX - holeR, y: cardRect.midY - holeR, width: holeR * 2, height: holeR * 2), transform: nil)
+            let focus = CGRect(x: 5, y: 5, width: 8, height: 8)
             ctx.setFillColor(ink.cgColor)
-            ctx.addPath(card); ctx.addPath(hole)
+            ctx.addPath(CGPath(roundedRect: focus, cornerWidth: 2.5, cornerHeight: 2.5, transform: nil))
+            ctx.addEllipse(in: focus.insetBy(dx: 2, dy: 2))
             ctx.fillPath(using: .evenOdd)
 
-            // 3) 右上角标志性快门星点（呼应 AppIcon 珊瑚指示灯；录屏中与镜头中心同步点亮珊瑚红）
             if recording {
-                let coral = NSColor(srgbRed: 0.98, green: 0.24, blue: 0.35, alpha: 1.0)
-                ctx.setFillColor(coral.cgColor)
-                ctx.fillEllipse(in: CGRect(x: cardRect.midX - 1.9, y: cardRect.midY - 1.9, width: 3.8, height: 3.8))
-                ctx.fillEllipse(in: CGRect(x: 13.1, y: 13.4, width: 3.1, height: 3.1))
-            } else {
-                ctx.setFillColor(ink.cgColor)
-                ctx.fillEllipse(in: CGRect(x: 13.3, y: 13.5, width: 2.7, height: 2.7))
+                ctx.setFillColor(NSColor(srgbRed: 0.98, green: 0.24, blue: 0.35, alpha: 1).cgColor)
+                ctx.fillEllipse(in: focus.insetBy(dx: 2.5, dy: 2.5))
             }
+            ctx.fillEllipse(in: CGRect(x: 13.5, y: 13.5, width: 3.5, height: 3.5))
             return true
         }
         img.isTemplate = !recording
@@ -446,7 +439,7 @@ final class LightDropdownPill: NSView {
 
 extension Notification.Name {
     /// 全局外观（明亮 / 暗黑 / 跟随系统）变更通知，所有打开窗口实时同步
-    static let msnipAppearanceDidChange = Notification.Name("top.xy.msnip.appearanceDidChange")
+    static let msnipAppearanceDidChange = Notification.Name("com.yasol.ysnip.appearanceDidChange")
 }
 
 /// 全局唯一外观协调器：

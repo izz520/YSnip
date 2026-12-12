@@ -57,7 +57,7 @@ final class VisionWorkerClient: @unchecked Sendable {
         case failed
     }
 
-    private let queue = DispatchQueue(label: "top.xy.msnip.vision-worker", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.yasol.ysnip.vision-worker", qos: .userInitiated)
     private var process: Process?
     private var inPipe: Pipe?
     private var outPipe: Pipe?

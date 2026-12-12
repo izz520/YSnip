@@ -32,10 +32,10 @@ enum DiagnosticLogging {
         #else
         let arch = "x86_64"
         #endif
-        MSnipLog.info(.app, "Launch MSnip v\(ver) (\(build)) · macOS \(ProcessInfo.processInfo.operatingSystemVersionString) · \(arch) · displays=\(NSScreen.screens.count)")
+        MSnipLog.info(.app, "Launch YSnip v\(ver) (\(build)) · macOS \(ProcessInfo.processInfo.operatingSystemVersionString) · \(arch) · displays=\(NSScreen.screens.count)")
     }
 
-    /// 最近 `days` 天内系统为 MSnip 生成的崩溃/卡死报告（文件名与时间，最新在前）
+    /// 最近 `days` 天内系统为 YSnip 生成的崩溃/卡死报告（文件名与时间，最新在前）
     static func recentCrashReports(days: Int = 14, limit: Int = 5) -> [(name: String, date: Date)] {
         let dir = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Logs/DiagnosticReports", isDirectory: true)
@@ -45,7 +45,7 @@ enum DiagnosticLogging {
         )) ?? []
         return urls.compactMap { url -> (name: String, date: Date)? in
             let name = url.lastPathComponent
-            guard name.hasPrefix("MSnip"), ["ips", "crash", "hang", "spin", "diag"].contains(url.pathExtension.lowercased()),
+            guard name.hasPrefix("YSnip"), ["ips", "crash", "hang", "spin", "diag"].contains(url.pathExtension.lowercased()),
                   let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate,
                   date >= cutoff else { return nil }
             return (name, date)

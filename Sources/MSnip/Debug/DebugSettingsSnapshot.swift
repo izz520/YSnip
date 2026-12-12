@@ -340,7 +340,7 @@ enum DebugSettingsSnapshot {
         - 重构双栏「识字与翻译」浮窗：拆分为独立原文与译文双卡，顶栏精简清爽。
         - 收窄「超过行数 / 超过字数打开双栏」设置行，与上方分段齐平。
         ### 下载说明
-        - Apple 芯片：`MSnip-v1.1.1-macOS-arm64.zip`
+        - Apple 芯片：`YSnip-v1.1.1-macOS-arm64.zip`
         """) ?? ""
         let tipUpdate = FloatingTooltipHUD.debugMakeBubbleView(
             text: "\(L("发现新版本 v%@ · 点击更新", "1.1.1"))\n\n\(sampleNotes)",

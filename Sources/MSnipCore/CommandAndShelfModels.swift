@@ -161,7 +161,8 @@ public enum MSnipLaunchCommand: String, CaseIterable, Codable, Sendable {
     case settings
     case tray
 
-    public static let ipcNotificationName = "top.xy.msnip.remoteCommand"
+    public static let bundleIdentifier = "com.yasol.ysnip"
+    public static let ipcNotificationName = "\(bundleIdentifier).remoteCommand"
 
     /// 解析命令行参数（支持 `--enter=ocr` / `--ocr` / `--capture` / `--shelf` 等常见写法）
     public static func parse(arguments: [String]) -> MSnipLaunchCommand? {
@@ -174,16 +175,16 @@ public enum MSnipLaunchCommand: String, CaseIterable, Codable, Sendable {
             } else if trimmed.hasPrefix("--") {
                 let val = String(trimmed.dropFirst(2))
                 if let cmd = matchToken(val) { return cmd }
-            } else if trimmed.lowercased().hasPrefix("msnip://"), let url = URL(string: trimmed) {
+            } else if trimmed.contains("://"), let url = URL(string: trimmed) {
                 if let cmd = parse(url: url) { return cmd }
             }
         }
         return nil
     }
 
-    /// 解析 `msnip://<action>` URL Scheme（如 `msnip://ocr`、`msnip://silent-ocr`、`msnip://shelf`）
+    /// 解析 `ysnip://<action>`，兼容原有 `msnip://` URL Scheme（如 `msnip://ocr`、`msnip://silent-ocr`、`msnip://shelf`）
     public static func parse(url: URL) -> MSnipLaunchCommand? {
-        guard url.scheme?.lowercased() == "msnip" else { return nil }
+        guard let scheme = url.scheme?.lowercased(), scheme == "ysnip" || scheme == "msnip" else { return nil }
         let host = (url.host ?? "").trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         if !host.isEmpty, let cmd = matchToken(host) { return cmd }
         let pathToken = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))

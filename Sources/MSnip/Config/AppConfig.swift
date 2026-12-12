@@ -249,6 +249,24 @@ struct AppConfig: Codable {
         return dir.appendingPathComponent("config.json")
     }
 
+    /// 仅继承用户设置，权限记录、模型缓存和更新状态与应用标识绑定。
+    static func importLegacyPreferences(from source: String, into domain: String) {
+        let defaults = UserDefaults.standard
+        let marker = "YSnip.importedLegacyPreferences"
+        var current = defaults.persistentDomain(forName: domain) ?? [:]
+        guard current[marker] == nil else { return }
+
+        let legacy = defaults.persistentDomain(forName: source) ?? [:]
+        let keys = ["AppleLanguages", "MSnip.preferKeychainStorage", "msnip.dismissedDefaultHotKeyHints"]
+        for (key, value) in legacy where current[key] == nil {
+            if keys.contains(key) || key.hasPrefix("MSnip.SettingsWindow.") || key.hasPrefix("MSnip.ResultWindow.") {
+                current[key] = value
+            }
+        }
+        current[marker] = true
+        defaults.setPersistentDomain(current, forName: domain)
+    }
+
     static func load() -> AppConfig {
         guard let data = try? Data(contentsOf: configURL) else { return AppConfig() }
         do {
@@ -259,7 +277,7 @@ struct AppConfig: Codable {
         }
     }
 
-    private static let writeQueue = DispatchQueue(label: "top.xy.msnip.config.write", qos: .utility)
+    private static let writeQueue = DispatchQueue(label: "com.yasol.ysnip.config.write", qos: .utility)
     @MainActor private static var pendingWrite: DispatchWorkItem?
 
     @MainActor func scheduleSave() {
@@ -299,7 +317,7 @@ struct AppConfig: Codable {
 
 /// 开机自启管理：优先 SMAppService；注册失败或未以 .app 运行（如 swift run）时回退 LaunchAgents plist
 enum LaunchAtLoginManager {
-    private static let agentLabel = "top.xy.msnip.launch"
+    private static let agentLabel = "com.yasol.ysnip.launch"
     private static var cachedEnabled: Bool?
 
     private static var plistURL: URL {
@@ -374,10 +392,10 @@ enum AppConfigPortability {
     static func exportConfigInteractive(_ config: AppConfig) {
         let panel = NSSavePanel()
         let df = DateFormatter(); df.dateFormat = "yyyyMMdd"
-        panel.nameFieldStringValue = "MSnip-config-\(df.string(from: Date())).json"
+        panel.nameFieldStringValue = "YSnip-config-\(df.string(from: Date())).json"
         panel.allowedContentTypes = [.json]
         panel.canCreateDirectories = true
-        panel.title = L("导出 MSnip 配置文件（不含任何 API 密钥）")
+        panel.title = L("导出 YSnip 配置文件（不含任何 API 密钥）")
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
@@ -405,14 +423,14 @@ enum AppConfigPortability {
         panel.allowedContentTypes = [.json]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
-        panel.title = L("选择 MSnip 配置文件 (.json)")
+        panel.title = L("选择 YSnip 配置文件 (.json)")
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         guard let data = try? Data(contentsOf: url),
               let rawObj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               Self.looksLikeMSnipConfig(rawObj),
               let decoded = try? JSONDecoder().decode(AppConfig.self, from: data) else {
-            ToastHUD.show(message: L("导入失败：文件格式无效或不是 MSnip 配置文件"))
+            ToastHUD.show(message: L("导入失败：文件格式无效或不是 YSnip 配置文件"))
             return nil
         }
         ToastHUD.show(message: L("✓ 已导入配置并即时生效"))

@@ -4,13 +4,14 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
-APP_NAME="MSnip"
+APP_NAME="YSnip"
+SWIFT_PRODUCT="MSnip"
 VERSION="$(cat "$ROOT_DIR/VERSION")"
 if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     echo "❌ VERSION 应为三段数字，例如 1.2.7" >&2
     exit 1
 fi
-BUNDLE_ID="top.xy.msnip"
+BUNDLE_ID="com.yasol.ysnip"
 DIST_DIR="$ROOT_DIR/dist"
 APP_BUNDLE="$DIST_DIR/$APP_NAME.app"
 CONTENTS="$APP_BUNDLE/Contents"
@@ -70,7 +71,7 @@ mkdir -p "$MACOS_DIR" "$RES_DIR"
 # 保留完整 Swift 反射元数据以确保 SwiftUI / Translation / VisionKit 运行期 100% 安全，
 # 通过单 LLVM 单元合并 + 跨模块优化 + 仅导出 _main 实现极致瘦身。
 BUILD_FLAGS=(
-    -c release --product "$APP_NAME"
+    -c release --product "$SWIFT_PRODUCT"
     -Xswiftc -Osize
     -Xswiftc -gnone
     -Xswiftc -cross-module-optimization
@@ -111,7 +112,7 @@ if [ "$TARGET_ARCH" != "$HOST_ARCH" ]; then
     BUILD_FLAGS+=(--triple "${TARGET_ARCH}-apple-macosx${MIN_MACOS}")
 fi
 swift build "${BUILD_FLAGS[@]}"
-BUILT_SRC="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)/$APP_NAME"
+BUILT_SRC="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)/$SWIFT_PRODUCT"
 FINAL_BIN="$DIST_DIR/${APP_NAME}_bin"
 cp "$BUILT_SRC" "$FINAL_BIN"
 /usr/bin/vtool -set-build-version macos "$MIN_MACOS" "$SDK_VER" -replace -output "$FINAL_BIN" "$FINAL_BIN" 2>/dev/null || true
@@ -128,7 +129,9 @@ rm -f "$FINAL_BIN"
 chmod +x "$MACOS_DIR/$APP_NAME"
 
 echo "==> [3/5] 生成纯矢量调色板 PNG 应用图标 AppIcon.icns 并编译本地化文案..."
-swift "$ROOT_DIR/scripts/generate-icon.swift" "$RES_DIR/AppIcon.icns"
+swiftc -O "$ROOT_DIR/scripts/generate-icon.swift" -o "$DIST_DIR/generate-icon"
+"$DIST_DIR/generate-icon" "$RES_DIR/AppIcon.icns"
+rm -f "$DIST_DIR/generate-icon"
 # Resources/<语言>.lproj/*.strings 以 UTF-8 文本打包并去掉整行注释与空行：
 # 二进制 plist 会把含「·」「…」等非 ASCII 字符的英文整串存成 UTF-16，反而比 UTF-8 文本大约 20%。
 # 打包后再校验语法与条目数，与源文件不一致直接中断。
@@ -207,14 +210,15 @@ cat > "$CONTENTS/Info.plist" << EOF
             <string>$BUNDLE_ID</string>
             <key>CFBundleURLSchemes</key>
             <array>
+                <string>ysnip</string>
                 <string>msnip</string>
             </array>
         </dict>
     </array>
     <key>NSScreenCaptureUsageDescription</key>
-    <string>MSnip 需要屏幕录制权限以捕捉并冻结当前屏幕区域供你圈记和贴图。</string>
+    <string>$APP_NAME 需要屏幕录制权限以捕捉并冻结当前屏幕区域供你圈记和贴图。</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>MSnip 仅在你主动开启「麦克风旁白」录屏时使用麦克风录制人声。</string>
+    <string>$APP_NAME 仅在你主动开启「麦克风旁白」录屏时使用麦克风录制人声。</string>
 </dict>
 </plist>
 EOF

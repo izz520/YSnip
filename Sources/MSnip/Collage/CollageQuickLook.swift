@@ -121,7 +121,7 @@ final class CollageQuickLook: NSObject, @preconcurrency QLPreviewPanelDataSource
         titles.enumerated().map { i, raw in
             let clean = raw.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: "-")
                 .trimmingCharacters(in: .whitespacesAndNewlines)
-            let name = clean.isEmpty ? "MSnip" : clean
+            let name = clean.isEmpty ? "YSnip" : clean
             return (titles.count > 1 ? "\(i + 1) · \(name)" : name) + ".png"
         }
     }

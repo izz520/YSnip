@@ -25,8 +25,8 @@ final class RegionDetector: @unchecked Sendable {
     private let axTrusted: Bool
     let hasOpenPopupMenu: Bool
 
-    private let detectQueue = DispatchQueue(label: "top.xy.msnip.region.detect", qos: .userInteractive)
-    private let preindexQueue = DispatchQueue(label: "top.xy.msnip.region.preindex", qos: .userInitiated)
+    private let detectQueue = DispatchQueue(label: "com.yasol.ysnip.region.detect", qos: .userInteractive)
+    private let preindexQueue = DispatchQueue(label: "com.yasol.ysnip.region.preindex", qos: .userInitiated)
     private let stateLock = NSLock()
     private var appElementCache: [pid_t: AXUIElement] = [:]
     private var timeoutStrikes: [pid_t: Int] = [:]

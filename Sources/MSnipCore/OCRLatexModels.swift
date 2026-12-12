@@ -2,7 +2,7 @@ import Foundation
 
 public extension Notification.Name {
     /// OCR 识字、LaTeX 公式或服务池配置变更后发出，通知已打开的双栏对照窗实时同步
-    static let msnipOCRLatexConfigChanged = Notification.Name("top.xy.msnip.ocrLatexConfigChanged")
+    static let msnipOCRLatexConfigChanged = Notification.Name("com.yasol.ysnip.ocrLatexConfigChanged")
 }
 
 /// 文字识别 (OCR) 引擎类型：支持原生离线、视觉大模型、国内三大云 OCR 及统一自定义 HTTP 适配接口

@@ -95,7 +95,7 @@ public enum UpdateCheck {
         var page = releasesPage
         if let raw = obj["html_url"] as? String, let url = URL(string: raw), isTrustedReleasePage(url) { page = url }
 
-        let expectedName = "MSnip-v\(version.description)-macOS-\(arch).zip"
+        let expectedName = "YSnip-v\(version.description)-macOS-\(arch).zip"
         var matchedAsset: ReleaseAsset?
         if let assets = obj["assets"] as? [[String: Any]] {
             for item in assets {

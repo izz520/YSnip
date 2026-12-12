@@ -30,7 +30,7 @@ final class UpdateChecker {
     private var lastProgressFraction: Double = 0.02
     private var pendingCompletions: [(Outcome) -> Void] = []
 
-    // 不同发布仓库共用应用标识，更新结果和检查时间按仓库隔离。
+    // 更新结果和检查时间按仓库隔离。
     private enum Key {
         static let prefix = "MSnipUpdate.\(UpdateCheck.repository)."
         static let latestVersion = "\(prefix)LatestVersion"
@@ -52,9 +52,9 @@ final class UpdateChecker {
 
     /// 用 Homebrew 安装的，更新时提示 `brew upgrade` 而不是绕过 Cask 覆盖应用
     static var installedViaHomebrew: Bool {
-        ["/opt/homebrew/Caskroom/msnip", "/usr/local/Caskroom/msnip"].contains { FileManager.default.fileExists(atPath: $0) }
+        ["/opt/homebrew/Caskroom/ysnip", "/usr/local/Caskroom/ysnip"].contains { FileManager.default.fileExists(atPath: $0) }
     }
-    static let homebrewUpgradeCommand = "brew upgrade --cask \(UpdateCheck.repository.lowercased())/msnip"
+    static let homebrewUpgradeCommand = "brew upgrade --cask \(UpdateCheck.repository.lowercased())/ysnip"
 
     func start() {
         guard currentVersion != nil else { return }
@@ -97,7 +97,7 @@ final class UpdateChecker {
 
         var request = URLRequest(url: UpdateCheck.latestReleaseAPI, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("MSnip/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("YSnip/\(currentVersion)", forHTTPHeaderField: "User-Agent")
         let cached = cachedRelease()
         // 仅当缓存里已存有安装包资产与更新摘要记录时才复用 ETag，确保老版本升级后自动补全 SHA-256、直链与更新说明
         if cached?.asset != nil, defaults.bool(forKey: Key.latestNotesChecked),
@@ -145,13 +145,13 @@ final class UpdateChecker {
             if let release = target ?? available {
                 if isDownloadingPhase {
                     ToastHUD.showProgress(
-                        message: L("正在下载 MSnip %@…", release.version.description),
+                        message: L("正在下载 YSnip %@…", release.version.description),
                         subtitle: L("正在下载更新，请稍候…"),
                         progress: lastProgressFraction
                     )
                 } else {
                     ToastHUD.showProgress(
-                        message: L("正在校验并安装 MSnip %@…", release.version.description),
+                        message: L("正在校验并安装 YSnip %@…", release.version.description),
                         subtitle: L("完成后将自动校验并重启"),
                         progress: 1.0
                     )
@@ -226,7 +226,7 @@ final class UpdateChecker {
         lastProgressFraction = 0.02
         let versionLabel = release.version.description
         ToastHUD.showProgress(
-            message: L("正在下载 MSnip %@…", versionLabel),
+            message: L("正在下载 YSnip %@…", versionLabel),
             subtitle: L("正在连接下载服务器…"),
             progress: 0.02
         )
@@ -247,7 +247,7 @@ final class UpdateChecker {
             do {
                 try FileManager.default.createDirectory(at: stageDir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
                 var req = URLRequest(url: asset.downloadURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
-                req.setValue("MSnip/\(verStr)", forHTTPHeaderField: "User-Agent")
+                req.setValue("YSnip/\(verStr)", forHTTPHeaderField: "User-Agent")
                 let zipURL = stageDir.appendingPathComponent("update.zip")
                 let fallbackSize = asset.size
                 try await Self.downloadWithProgress(request: req, destinationURL: zipURL, configuration: cfg) { [weak self] written, expected in
@@ -266,7 +266,7 @@ final class UpdateChecker {
                     }
                     self.lastProgressFraction = frac
                     ToastHUD.showProgress(
-                        message: L("正在下载 MSnip %@…", versionLabel),
+                        message: L("正在下载 YSnip %@…", versionLabel),
                         subtitle: sub,
                         progress: frac
                     )
@@ -275,7 +275,7 @@ final class UpdateChecker {
                 self?.isDownloadingPhase = false
                 self?.lastProgressFraction = 1.0
                 ToastHUD.showProgress(
-                    message: L("正在校验并安装 MSnip %@…", versionLabel),
+                    message: L("正在校验并安装 YSnip %@…", versionLabel),
                     subtitle: L("完成后将自动校验并重启"),
                     progress: 1.0
                 )
@@ -300,7 +300,7 @@ final class UpdateChecker {
                 MSnipLog.info(.app, "In-app update installed: \(release.version)")
                 self?.clearCachedRelease()
                 self?.setAvailable(nil)
-                ToastHUD.show(message: L("✓ 更新已就绪，正在重启 MSnip…"), essential: true)
+                ToastHUD.show(message: L("✓ 更新已就绪，正在重启 YSnip…"), essential: true)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                     MSnipRelauncher.relaunch()
                 }
@@ -359,12 +359,12 @@ final class UpdateChecker {
         }
 
         // 3) 核验包身份、版本号、目标芯片架构与代码签名
-        let stagedAppURL = extractDir.appendingPathComponent("MSnip.app", isDirectory: true)
+        let stagedAppURL = extractDir.appendingPathComponent("YSnip.app", isDirectory: true)
         let plistURL = stagedAppURL.appendingPathComponent("Contents/Info.plist")
-        let binURL = stagedAppURL.appendingPathComponent("Contents/MacOS/MSnip")
+        let binURL = stagedAppURL.appendingPathComponent("Contents/MacOS/YSnip")
         guard let plistData = try? Data(contentsOf: plistURL),
               let plist = (try? PropertyListSerialization.propertyList(from: plistData, format: nil)) as? [String: Any],
-              plist["CFBundleIdentifier"] as? String == "top.xy.msnip",
+              plist["CFBundleIdentifier"] as? String == MSnipLaunchCommand.bundleIdentifier,
               let rawVer = plist["CFBundleShortVersionString"] as? String,
               AppVersion(rawVer) == expectedVersion,
               let binHandle = try? FileHandle(forReadingFrom: binURL) else {
@@ -392,7 +392,7 @@ final class UpdateChecker {
             _ = try fm.replaceItemAt(
                 targetAppURL,
                 withItemAt: stagedAppURL,
-                backupItemName: "MSnip.app.update-backup",
+                backupItemName: "YSnip.app.update-backup",
                 options: .usingNewMetadataOnly
             )
         } catch {
@@ -402,8 +402,8 @@ final class UpdateChecker {
 
         // 若替换后为无证书 ad-hoc 签名，旧 CDHash 在系统设置里的授权记录已失效；顺手清掉僵尸记录避免出现「假开启开关」
         if UpdateCheck.isAdHocSigned(codesignOutput: stagedCodeInfo) {
-            _ = runTool("/usr/bin/tccutil", ["reset", "ScreenCapture", "top.xy.msnip"])
-            _ = runTool("/usr/bin/tccutil", ["reset", "Accessibility", "top.xy.msnip"])
+            _ = runTool("/usr/bin/tccutil", ["reset", "ScreenCapture", MSnipLaunchCommand.bundleIdentifier])
+            _ = runTool("/usr/bin/tccutil", ["reset", "Accessibility", MSnipLaunchCommand.bundleIdentifier])
         }
     }
 

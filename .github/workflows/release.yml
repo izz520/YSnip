@@ -1,7 +1,7 @@
 name: Release
 
 # 推送 v* 标签时：构建 Apple 芯片（arm64）与 Intel（x86_64）两个包 → Developer ID 签名 → Apple 公证并盖章
-# → 上传到草稿 Release → 提交更新 Casks/msnip.rb 的 PR。
+# → 上传到草稿 Release → 提交更新 Casks/ysnip.rb 的 PR。
 # 仓库变量 MSNIP_RELEASE_SIGNING 为 true 才运行（未开启时本 job 显示为跳过）；
 # 证书与公证凭据放在 release 环境的 Secrets 里，配置步骤见 docs/RELEASING.md。
 # 重新构建：在 Actions 里手动运行，「Use workflow from」选对应标签（只允许覆盖尚未发布的草稿）。
@@ -100,13 +100,13 @@ jobs:
           mkdir -p "$OUT"
           for ARCH in arm64 x86_64; do
             bash scripts/bundle.sh --release --arch "$ARCH"
-            cp "dist/MSnip-v$VERSION-macOS-$ARCH.zip" "$OUT/"
+            cp "dist/YSnip-v$VERSION-macOS-$ARCH.zip" "$OUT/"
           done
 
       - name: Upload to draft release
         run: |
           OUT="$RUNNER_TEMP/release"
-          ZIPS=("$OUT/MSnip-v$VERSION-macOS-arm64.zip" "$OUT/MSnip-v$VERSION-macOS-x86_64.zip")
+          ZIPS=("$OUT/YSnip-v$VERSION-macOS-arm64.zip" "$OUT/YSnip-v$VERSION-macOS-x86_64.zip")
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" "${ZIPS[@]}" --clobber
           else
@@ -115,10 +115,10 @@ jobs:
               "" \
               "安装包已用 Developer ID 签名并通过 Apple 公证，解压后拖进「应用程序」即可直接打开。" \
               > "$OUT/notes.md"
-            gh release create "$TAG" "${ZIPS[@]}" --draft --verify-tag --title "MSnip $TAG" --notes-file "$OUT/notes.md"
+            gh release create "$TAG" "${ZIPS[@]}" --draft --verify-tag --title "YSnip $TAG" --notes-file "$OUT/notes.md"
           fi
           {
-            echo "### MSnip $TAG 已上传到草稿 Release"
+            echo "### YSnip $TAG 已上传到草稿 Release"
             echo
             echo '```'
             (cd "$OUT" && shasum -a 256 ./*.zip | sed 's| \./| |')
@@ -135,12 +135,12 @@ jobs:
           git fetch --depth=1 origin main
           git checkout -B "$BRANCH" FETCH_HEAD
           bash scripts/update-cask.sh "$VERSION" --dir "$RUNNER_TEMP/release" --notarized
-          git add -- Casks/msnip.rb
-          if git diff --cached --quiet -- Casks/msnip.rb; then
+          git add -- Casks/ysnip.rb
+          if git diff --cached --quiet -- Casks/ysnip.rb; then
             echo "Cask 已是最新，无需 PR"
             exit 0
           fi
-          git commit -m "build(cask): update Homebrew Cask to $TAG" -- Casks/msnip.rb
+          git commit -m "build(cask): update Homebrew Cask to $TAG" -- Casks/ysnip.rb
           git push --force origin "$BRANCH"
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             echo "已更新现有 PR"
@@ -148,7 +148,7 @@ jobs:
           fi
           gh pr create --base main --head "$BRANCH" \
             --title "build(cask): update Homebrew Cask to $TAG" \
-            --body "把 Casks/msnip.rb 更新到 $TAG 的公证安装包（arm64 与 x86_64 两个 SHA256 都取自上传到 Release 的同一批文件）。**请先发布草稿 Release $TAG 再合并**：草稿里的安装包外部下载不到，提前合并会让 brew 安装失败。" \
+            --body "把 Casks/ysnip.rb 更新到 $TAG 的公证安装包（arm64 与 x86_64 两个 SHA256 都取自上传到 Release 的同一批文件）。**请先发布草稿 Release $TAG 再合并**：草稿里的安装包外部下载不到，提前合并会让 brew 安装失败。" \
             || echo "::warning::未能自动创建 PR（仓库需开启 Settings › Actions › General › Allow GitHub Actions to create and approve pull requests），分支 $BRANCH 已推送，可手动开 PR"
 
       - name: Remove signing material

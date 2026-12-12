@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/msnip-icon.png" width="112" alt="MSnip icon">
+<img src="docs/msnip-icon.png" width="112" alt="YSnip icon">
 
-# MSnip
+# YSnip
 
 **A native macOS screenshot & translation tool in ~3 MB**
 
@@ -43,13 +43,13 @@ All in one menu bar app with zero third-party dependencies. Captures stay on you
   <img src="docs/showcase/footprint-en-light.svg" width="100%" alt="MSnip ~3 MB macOS app size comparison, bundle breakdown, and measured idle memory" />
 </picture>
 
-MSnip has no third-party dependencies. It relies only on built-in macOS frameworks (AppKit, ScreenCaptureKit, Vision, VideoToolbox, Accelerate, Translation), without bundling Electron, Qt, ONNX, or `ffmpeg`. On Apple silicon (arm64), the unpacked app is around 3 MB (~2 MB zipped): almost all of it is the stripped executable (~97%), plus ~40 KB for the generated icon, ~36 KB for the LZMA-compressed localization file, and ~16 KB for metadata and signature.
+YSnip has no third-party dependencies. It relies only on built-in macOS frameworks (AppKit, ScreenCaptureKit, Vision, VideoToolbox, Accelerate, Translation), without bundling Electron, Qt, ONNX, or `ffmpeg`. On Apple silicon (arm64), the unpacked app is around 3 MB (~2 MB zipped): almost all of it is the stripped executable (~97%), plus ~40 KB for the generated icon, ~36 KB for the LZMA-compressed localization file, and ~16 KB for metadata and signature.
 
 Release builds use `-Osize`, LLVM Outliner, and symbol stripping, with a size check on every local build and CI run. It starts at about 15 MB of physical memory and stays around 23 MB after everyday captures, at 0% CPU with no background polling. macOS builds font, icon, and color caches the first time each feature is used; after using each feature it measured 51–62 MB, with no growth on repeated use and zero leaks ([memory report](docs/MEMORY.md)). Full-screen bitmaps and temporary buffers are freed as soon as a capture, scroll stitch, or recording ends, and windows such as Settings, Collage, OCR, Math, and the Permission Guide are released when closed. Offline Vision OCR, QR detection, and redaction run in an on-demand helper process. The helper uses 50–140 MB while recognizing, depending on the region size, and exits after 25 seconds of idle time, returning all of it to macOS. MP4 recordings use hardware H.264, and long GIFs stream to disk with LZ4 instead of growing in memory.
 
 > Basic capture, markup, and desktop pins are common across most tools, so the table below compares size, memory, and key capabilities (compiled from official sites and public macOS installers in December 2026 at list prices; "—" means not mentioned or unsupported; please [open an issue](https://github.com/xy-tuoren/MSnip/issues) if anything is out of date).
 
-| | macOS built-in | Shottr | Snipaste | CleanShot X | PixPin | **MSnip** |
+| | macOS built-in | Shottr | Snipaste | CleanShot X | PixPin | **YSnip** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Price** | Free | Free / $12 | Free / Pro $8.99+ | $35 (1 yr updates) | Free / ¥80/yr | **Free for personal use** |
 | **Size &amp; stack** | Built-in | ~2–3 MB · Swift | ~37 MB · Qt | ~70 MB · Swift | ~280 MB · Qt / ONNX | **~3 MB · Native Swift (0 deps)** |
@@ -63,7 +63,7 @@ Release builds use `-Osize`, LLVM Outliner, and symbol stripping, with a size ch
 | **Detect and redact sensitive info** | — | — | — | — | ✓ | **✓ offline one-click local redaction** |
 | **Paste image path in terminals** | — | — | — | — | — | **✓** |
 
-- **Which one fits**: macOS built-in or Snipaste works well for basic captures and pins; Shottr fits minimal pixel measuring and quick markup; CleanShot X adds cloud hosting and share links; Snipaste and PixPin cover both Windows and Mac. If you want captures, pins, watermarks, offline translation, scrolling capture, recording, OCR, QR scanning, LaTeX, local redaction, and terminal image-path pasting together in one ~3 MB native app with no plugins and no account, MSnip is built for that.
+- **Which one fits**: macOS built-in or Snipaste works well for basic captures and pins; Shottr fits minimal pixel measuring and quick markup; CleanShot X adds cloud hosting and share links; Snipaste and PixPin cover both Windows and Mac. If you want captures, pins, watermarks, offline translation, scrolling capture, recording, OCR, QR scanning, LaTeX, local redaction, and terminal image-path pasting together in one ~3 MB native app with no plugins and no account, YSnip is built for that.
 
 <a id="see-it-in-action"></a>
 ## See it in action
@@ -255,26 +255,26 @@ This fork of [xy-tuoren/MSnip](https://github.com/xy-tuoren/MSnip) tracks its ow
 
 ### Homebrew
 
-Use these commands once both builds have been published and `Casks/msnip.rb` has been merged. Until then, follow the source build instructions below.
+Use these commands once both builds have been published and `Casks/ysnip.rb` has been merged. Until then, follow the source build instructions below.
 
 ```bash
 brew tap izz520/ysnip https://github.com/izz520/YSnip
-brew install --cask izz520/ysnip/msnip
+brew install --cask izz520/ysnip/ysnip
 ```
 
-Upgrade later with `brew upgrade --cask izz520/ysnip/msnip` (on Homebrew 7+, if an upgrade complains about an untrusted tap, run `brew trust izz520/ysnip` once).
+Upgrade later with `brew upgrade --cask izz520/ysnip/ysnip` (on Homebrew 7+, if an upgrade complains about an untrusted tap, run `brew trust izz520/ysnip` once).
 
 ### Direct download
 
 Download from [Releases](https://github.com/izz520/YSnip/releases) (check Apple menu › About This Mac: "Apple M…" means Apple silicon, "Intel" means Intel):
 
-- `MSnip-v*-macOS-arm64.zip`: Apple silicon (M1 and later, ~3 MB unpacked)
-- `MSnip-v*-macOS-x86_64.zip`: Intel Macs (~4–5 MB unpacked)
+- `YSnip-v*-macOS-arm64.zip`: Apple silicon (M1 and later, ~3 MB unpacked)
+- `YSnip-v*-macOS-x86_64.zip`: Intel Macs (~4–5 MB unpacked)
 
-Unzip and drag into Applications. Because the app is not notarized by Apple yet, if macOS says it is damaged or from an unidentified developer on first launch, run `xattr -cr /Applications/MSnip.app` once. Future updates can be installed directly in-app with one click from the menu bar or Settings (with SHA-256 and signature verification), without re-downloading in a browser or running `xattr` again.
+Unzip and drag into Applications. Because the app is not notarized by Apple yet, if macOS says it is damaged or from an unidentified developer on first launch, run `xattr -cr /Applications/YSnip.app` once. Future updates can be installed directly in-app with one click from the menu bar or Settings (with SHA-256 and signature verification), without re-downloading in a browser or running `xattr` again.
 
 > [!IMPORTANT]
-> Check that the release belongs to `izz520/YSnip`. This fork shares the upstream app name and install location, so installing it replaces any existing `MSnip.app`.
+> YSnip uses the bundle ID `com.yasol.ysnip`. If upgrading from `top.xy.msnip`, quit the old app and install this version manually once. Both use the same settings folder. Run only one copy. Grant permissions again if prompted and switch any previous login item to YSnip.
 
 **Requirements &amp; permissions**: macOS 14 Sonoma or later on Apple silicon or Intel (Apple offline translation requires macOS 15+). **Screen Recording** is required; **Accessibility** is optional. It enables control-level snapping, auto-scroll in scrolling capture, priority over conflicting shortcuts, detecting IDE terminals, and grabbing selected text and pasting translations back for text translation. It also lets `Esc` and other keys work in scrolling capture, delayed capture, recording and the shelf while another app is in front, and closes an open menu after you capture it. Without it, these features are unavailable; capturing, pinning, recording and OCR still work. UI supports English and 简体中文.
 
@@ -295,13 +295,13 @@ If you rebuild often, run `bash scripts/setup-cert.sh` once to create a persiste
 
 ## Features
 
-MSnip lives in the menu bar and stays out of the Dock, with zero third-party dependencies, 0% idle CPU, and immediate cleanup of full-screen bitmaps and temporary buffers after each session.
+YSnip lives in the menu bar and stays out of the Dock, with zero third-party dependencies, 0% idle CPU, and immediate cleanup of full-screen bitmaps and temporary buffers after each session.
 
 - **Context-aware paste for AI terminals**: copy a capture and press `⌘V` in a supported terminal (including IDE terminals) to paste a temporary PNG path for Claude Code or Codex; in chat apps, browsers and Finder, `⌘V` pastes the image or file as expected.
 - **Smart snapping & capture modes** (`⌥A` to select, click to lock, double-click to copy):
   - **Smart snapping**: detects the Dock, menu bar, windows, UI controls and visually closed cards while ignoring invisible web / Electron wrapper layers. While the pointer stays inside the highlighted box, it does not jump to a larger box around it. Scroll or press `[` `]` to switch between control, region, window and full screen, or press `F` to align to the window underneath. You can turn snapping off in Settings › General, or press `U` while capturing to turn it off for that capture;
   - **Single window / delayed / full screen**: `⇧↩` exports a window with its native transparent macOS shadow; `⌥W` (1–60 s countdown ring, click to snap immediately) captures context menus and hover states; `⌥S` captures the current display (copy, save or both);
-  - **Styling & export**: a compact 3-button right-edge pill adjusts corner radius (`B`), quick watermark (`J` — corner badge or tiled diagonal with optional date, scroll for size and `⌥-scroll` for opacity, off by default while remembering your text across captures and Collage) and window alignment (`F`); exports PNG / JPG / HEIC / AVIF / BMP / TIFF with optional 1× Retina downscaling, filename templates (`MSnip-{date}-{time}-{w}x{h}`), and a bottom-right quick preview card on save or recording finish.
+  - **Styling & export**: a compact 3-button right-edge pill adjusts corner radius (`B`), quick watermark (`J` — corner badge or tiled diagonal with optional date, scroll for size and `⌥-scroll` for opacity, off by default while remembering your text across captures and Collage) and window alignment (`F`); exports PNG / JPG / HEIC / AVIF / BMP / TIFF with optional 1× Retina downscaling, filename templates (`YSnip-{date}-{time}-{w}x{h}`), and a bottom-right quick preview card on save or recording finish.
 - **12 annotation tools & one-click privacy redaction**:
   - Rectangle, ellipse, arrow, line, pen, highlighter, auto-incrementing steps `①②③`, mosaic, Gaussian blur, spotlight, text (plain or capsule) and segment eraser, with handle editing, `⌘C`/`⌘V`, `⌘D` duplicate-in-place and 100-level undo / redo;
   - **Local redaction**: detects API keys / JWTs, emails, phone numbers, 18-digit ID numbers, IPv4 addresses and card numbers on your Mac and masks them in one click (`⌘Z` to undo).
@@ -324,7 +324,7 @@ MSnip lives in the menu bar and stays out of the Dock, with zero third-party dep
 <details>
 <summary><strong>macOS says the app is damaged or from an unidentified developer</strong></summary>
 
-The app is not notarized by Apple yet, so macOS quarantines files downloaded in a browser. Run `xattr -cr /Applications/MSnip.app` once and it opens normally. Homebrew installs and builds from source don't hit this.
+The app is not notarized by Apple yet, so macOS quarantines files downloaded in a browser. Run `xattr -cr /Applications/YSnip.app` once and it opens normally. Homebrew installs and builds from source don't hit this.
 
 </details>
 
@@ -339,43 +339,43 @@ Everyday use and restarts keep your permissions. If you rebuild from source ofte
 <details>
 <summary><strong>Why doesn’t the floating translate button appear in some apps or webpages?</strong></summary>
 
-1. Allow MSnip in macOS **System Settings › Privacy & Security › Accessibility**, then turn on **Show floating button on text selection** in **MSnip Settings › OCR & Translate**. [Settings screenshot](docs/msnip-settings-ocr-en.png)
+1. Allow YSnip in macOS **System Settings › Privacy & Security › Accessibility**, then turn on **Show floating button on text selection** in **YSnip Settings › OCR & Translate**. [Settings screenshot](docs/msnip-settings-ocr-en.png)
 2. Drag across some text or double-click a word, then release the mouse. Try the gesture in TextEdit first, then on a webpage. [TextEdit recording](docs/showcase/selection-translate-en.webp) · [Chrome recording (Chinese UI)](docs/showcase/selection-translate-browser.webp)
-3. The button reads the selection through Accessibility and leaves the clipboard alone. Some apps allow copying but don’t expose their selection to Accessibility. With the text still selected, press `⌥X` to let MSnip briefly copy it and restore the clipboard if needed. In a remote desktop or virtual machine, MSnip doesn’t simulate keystrokes; copy the text there first, then paste it into the translation window. MSnip skips password fields and password managers. For an image or scanned page, press `⌥D` and select the area to translate.
+3. The button reads the selection through Accessibility and leaves the clipboard alone. Some apps allow copying but don’t expose their selection to Accessibility. With the text still selected, press `⌥X` to let YSnip briefly copy it and restore the clipboard if needed. In a remote desktop or virtual machine, YSnip doesn’t simulate keystrokes; copy the text there first, then paste it into the translation window. YSnip skips password fields and password managers. For an image or scanned page, press `⌥D` and select the area to translate.
 
 </details>
 
 <details>
 <summary><strong>Does it go online, upload screenshots or collect data?</strong></summary>
 
-It never uploads screenshots or collects data. MSnip has no account and no analytics. Capturing, annotating, redacting, Apple offline OCR, QR scanning, scrolling capture, recording and Apple offline translation all run on your Mac. It only makes network requests in three cases:
+It never uploads screenshots or collects data. YSnip has no account and no analytics. Capturing, annotating, redacting, Apple offline OCR, QR scanning, scrolling capture, recording and Apple offline translation all run on your Mac. It only makes network requests in three cases:
 
 - when you configure or explicitly switch to an online/cloud translation service (including the built-in key-free Google Translate), OCR, or math service in Settings › Services and use it, requests go straight to that endpoint;
 - when you open the math result window, it downloads a pinned, integrity-checked KaTeX script from jsDelivr to typeset formulas, without uploading anything; offline, it falls back to built-in MathML;
-- to check for and install updates: only when you open Settings, click the version badge at the top left of Settings, or open the menu bar menu more than 10 minutes after the last check does it read the latest stable version of `izz520/YSnip` number from GitHub (reusing ETag for 304 when unchanged), sending nothing but the MSnip version — no background polling while idle in the menu bar. When a new version is out, the top-left version badge lights up and "Update to …" appears at the top of the menu; only when you explicitly click Update does it re-check the latest version if cached over 30 seconds, then download the matching architecture zip from GitHub Releases, verify its SHA-256 digest and code signature locally, replace the app, and relaunch (Homebrew installs continue to use `brew upgrade --cask izz520/ysnip/msnip`).
+- to check for and install updates: only when you open Settings, click the version badge at the top left of Settings, or open the menu bar menu more than 10 minutes after the last check does it read the latest stable version of `izz520/YSnip` number from GitHub (reusing ETag for 304 when unchanged), sending nothing but the YSnip version — no background polling while idle in the menu bar. When a new version is out, the top-left version badge lights up and "Update to …" appears at the top of the menu; only when you explicitly click Update does it re-check the latest version if cached over 30 seconds, then download the matching architecture zip from GitHub Releases, verify its SHA-256 digest and code signature locally, replace the app, and relaunch (Homebrew installs continue to use `brew upgrade --cask izz520/ysnip/ysnip`).
 
-To help with troubleshooting, MSnip keeps a local event and error-code log in `~/Library/Logs/MSnip` (no screenshots, recognized or translated text, keys or endpoints; about 1 MB at most). It only leaves your Mac if you click Copy Diagnostics in Settings › General.
+To help with troubleshooting, YSnip keeps a local event and error-code log in `~/Library/Logs/MSnip` (no screenshots, recognized or translated text, keys or endpoints; about 1 MB at most). It only leaves your Mac if you click Copy Diagnostics in Settings › General.
 
 </details>
 
 <details>
 <summary><strong>I already use Snipaste / PixPin / another screenshot tool. Will they conflict?</strong></summary>
 
-They may want the same shortcuts. Settings › Shortcuts can scan for conflicts and let MSnip take priority, or you can switch to another preset or record your own.
+They may want the same shortcuts. Settings › Shortcuts can scan for conflicts and let YSnip take priority, or you can switch to another preset or record your own.
 
 </details>
 
 <details>
 <summary><strong>How is it only ~3 MB?</strong></summary>
 
-Many screenshot tools ship an Electron or Qt runtime, a browser engine, ONNX or `ffmpeg`. MSnip uses only frameworks built into macOS (AppKit, ScreenCaptureKit, Vision, VideoToolbox, Accelerate, Translation), builds with `-Osize`, LLVM Outliner and stripped symbols, generates its ~40 KB palette-optimized icon in code, and compresses its English localization table to ~36 KB with LZMA. Packaging and CI refuse any build over the size cap (see [How it compares](#how-it-compares) above).
+Many screenshot tools ship an Electron or Qt runtime, a browser engine, ONNX or `ffmpeg`. YSnip uses only frameworks built into macOS (AppKit, ScreenCaptureKit, Vision, VideoToolbox, Accelerate, Translation), builds with `-Osize`, LLVM Outliner and stripped symbols, generates its ~40 KB palette-optimized icon in code, and compresses its English localization table to ~36 KB with LZMA. Packaging and CI refuse any build over the size cap (see [How it compares](#how-it-compares) above).
 
 </details>
 
 <details>
 <summary><strong>Why does Activity Monitor show more than 15 MB?</strong></summary>
 
-MSnip starts at about 15 MB. The first time each kind of window appears, macOS builds font, icon, and color caches, so memory sits around 23 MB after a few captures and 51–62 MB after using each feature in our measurements. These caches are built only once: using the same features again adds nothing, and macOS reclaims some of them while idle (62 MB dropped to 57 MB after 10 idle minutes). If memory keeps climbing while you repeat the same feature, that is not expected, so please [open an issue](https://github.com/xy-tuoren/MSnip/issues). Full measurements are in the [memory report](docs/MEMORY.md).
+YSnip starts at about 15 MB. The first time each kind of window appears, macOS builds font, icon, and color caches, so memory sits around 23 MB after a few captures and 51–62 MB after using each feature in our measurements. These caches are built only once: using the same features again adds nothing, and macOS reclaims some of them while idle (62 MB dropped to 57 MB after 10 idle minutes). If memory keeps climbing while you repeat the same feature, that is not expected, so please [open an issue](https://github.com/xy-tuoren/MSnip/issues). Full measurements are in the [memory report](docs/MEMORY.md).
 
 </details>
 
@@ -394,8 +394,8 @@ MSnip uses the PolyForm Noncommercial 1.0.0 license: the source is available, an
 Works with Raycast, Alfred, Shortcuts and shell scripts (externally triggered captures always open the interactive overlay for confirmation so other programs cannot silently borrow Screen Recording permission):
 
 ```bash
-open "msnip://capture"     # also translate, ocr, silent-ocr, shelf, long, record, pin, settings
-# Or trigger a running instance: MSnip --enter=ocr|shelf|long|video|pin
+open "ysnip://capture"     # also translate, ocr, silent-ocr, shelf, long, record, pin, settings
+# Or trigger a running instance: YSnip --enter=ocr|shelf|long|video|pin
 ```
 
 #### Architecture &amp; build commands
@@ -433,7 +433,7 @@ scripts/            # bundle.sh / generate-icon.swift / install.sh / notarize.sh
 
 ## Feedback, Acknowledgments &amp; License
 
-- Found a bug or have an idea? Please [open an issue](https://github.com/xy-tuoren/MSnip/issues) (attaching Settings › General › Copy Diagnostics helps a lot). If MSnip helps you, a ⭐ star helps others find it.
+- Found a bug or have an idea? Please [open an issue](https://github.com/xy-tuoren/MSnip/issues) (attaching Settings › General › Copy Diagnostics helps a lot). If YSnip helps you, a ⭐ star helps others find it.
 - Thanks to the [LINUX DO](https://linux.do/) community for feedback, suggestions and support, and to the many great native macOS utilities that inspired this project.
 - **License**: released under the [PolyForm Noncommercial License 1.0.0](LICENSE) (SPDX: `PolyForm-Noncommercial-1.0.0`, source-available, not an OSI open-source license) — **Allowed**: free personal, research and noncommercial use, building from source, and noncommercial sharing with original notices retained; **Not allowed**: commercial use, selling, rebranded redistribution or integration into paid products/services without written permission; **Commercial licensing**: contact via [GitHub Issues](https://github.com/xy-tuoren/MSnip/issues).
 

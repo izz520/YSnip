@@ -3,7 +3,7 @@
 # 把公证票据盖章进 App，最后用 Gatekeeper 复核。由 bundle.sh --release 调用，也可单独运行。
 #
 # 用法：
-#   bash scripts/notarize.sh <MSnip.app>   # 签名、公证、盖章、校验
+#   bash scripts/notarize.sh <YSnip.app>   # 签名、公证、盖章、校验
 #   bash scripts/notarize.sh --check       # 只检查证书与公证凭据是否就绪
 #
 # 证书：MSNIP_SIGN_IDENTITY（证书全名或 SHA-1；省略时用钥匙串里第一张 Developer ID Application 证书）
@@ -14,7 +14,7 @@
 # 完整配置步骤见 docs/RELEASING.md。
 set -euo pipefail
 
-BUNDLE_ID="top.xy.msnip"
+BUNDLE_ID="com.yasol.ysnip"
 
 fail() {
     echo "  ❌ $*" >&2
@@ -60,14 +60,14 @@ if [ "${1:-}" = "--check" ]; then
 fi
 
 APP="${1:-}"
-[ -n "$APP" ] && [ -d "$APP" ] || fail "用法：bash scripts/notarize.sh <MSnip.app> | --check"
+[ -n "$APP" ] && [ -d "$APP" ] || fail "用法：bash scripts/notarize.sh <YSnip.app> | --check"
 
 check_tools
 IDENTITY="$(resolve_identity)" || exit 1
 resolve_notary_args
 
 echo "  ✓ Developer ID 签名（加固运行时 + 安全时间戳）"
-# MSnip 只有一个可执行文件、不含内嵌框架，直接签整个 App 即可，不用 Apple 不推荐的 --deep。
+# YSnip 只有一个可执行文件、不含内嵌框架，直接签整个 App 即可，不用 Apple 不推荐的 --deep。
 # 加固运行时下不需要任何例外权限（无 JIT、无麦克风、无 Apple 事件、不加载第三方动态库），因此不带 entitlements。
 codesign --force --options runtime --timestamp --identifier "$BUNDLE_ID" --sign "$IDENTITY" "$APP"
 codesign --verify --strict --deep "$APP" || fail "签名校验失败"

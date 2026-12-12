@@ -132,7 +132,7 @@ extension AppController {
 
         // 4) 设置
         addItem(title: L("设置…"), symbol: "slider.horizontal.3", action: #selector(openGeneralPreferences), key: ",", mods: [.command])
-        addItem(title: L("退出 MSnip"), symbol: "power", action: #selector(quitApp), key: "q")
+        addItem(title: L("退出 YSnip"), symbol: "power", action: #selector(quitApp), key: "q")
 
         menu.delegate = self
         statusMenu = menu

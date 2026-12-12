@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 发版后运行：取 GitHub Release 上实际发布的 Apple 芯片（arm64）与 Intel（x86_64）两个 Zip，
-# 按它们的版本号与 SHA256 重新生成 Casks/msnip.rb（Homebrew 按用户的芯片自动选包）。
+# 按它们的版本号与 SHA256 重新生成 Casks/ysnip.rb（Homebrew 按用户的芯片自动选包）。
 #
 # 哈希必须取自用户实际会下载的那个文件：本机重新打包得到的 Zip 字节不同，用本机哈希会让所有 brew 用户安装失败。
 #
@@ -11,7 +11,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-CASK="$ROOT_DIR/Casks/msnip.rb"
+CASK="$ROOT_DIR/Casks/ysnip.rb"
 REPO_URL="https://github.com/izz520/YSnip"
 
 VERSION=""
@@ -42,7 +42,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 # 注意：macOS 自带的 bash 3.2 在 $(...) 里不继承 set -e，所以每一步都显式 `|| return 1`
 sha_for_arch() {
     local arch="$1"
-    local name="MSnip-v${VERSION}-macOS-${arch}.zip"
+    local name="YSnip-v${VERSION}-macOS-${arch}.zip"
     local zip="$TMP_DIR/$name"
     if [ -n "$LOCAL_DIR" ]; then
         [ -f "$LOCAL_DIR/$name" ] || { echo "❌ 找不到 $LOCAL_DIR/$name" >&2; return 1; }
@@ -56,13 +56,13 @@ sha_for_arch() {
     fi
 
     local zip_version
-    zip_version="$(unzip -p "$zip" "MSnip.app/Contents/Info.plist" 2>/dev/null \
+    zip_version="$(unzip -p "$zip" "YSnip.app/Contents/Info.plist" 2>/dev/null \
         | plutil -extract CFBundleShortVersionString raw -o - - 2>/dev/null || true)"
     if [ "$zip_version" != "$VERSION" ]; then
         echo "❌ $name 内的 App 版本 '${zip_version:-无法读取}' 与目标版本 '$VERSION' 不一致，未修改 Cask" >&2
         return 1
     fi
-    unzip -p "$zip" "MSnip.app/Contents/MacOS/MSnip" > "$TMP_DIR/bin-$arch" || { echo "❌ $name 中找不到 MSnip 可执行文件" >&2; return 1; }
+    unzip -p "$zip" "YSnip.app/Contents/MacOS/YSnip" > "$TMP_DIR/bin-$arch" || { echo "❌ $name 中找不到 YSnip 可执行文件" >&2; return 1; }
     local bin_arch
     bin_arch="$(lipo -archs "$TMP_DIR/bin-$arch" 2>/dev/null || true)"
     if [ "$bin_arch" != "$arch" ]; then
@@ -86,47 +86,48 @@ if [ "$NOTARIZED" != "1" ]; then
     POSTFLIGHT='
   postflight_steps do
     run "/usr/bin/xattr",
-        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/MSnip.app"],
-        writable_paths: ["MSnip.app"],
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/YSnip.app"],
+        writable_paths: ["YSnip.app"],
         writable_base:  :appdir
   end
 '
 fi
 
-cat > "$TMP_DIR/msnip.rb" <<EOF
-cask "msnip" do
+cat > "$TMP_DIR/ysnip.rb" <<EOF
+cask "ysnip" do
   arch arm: "arm64", intel: "x86_64"
 
   version "$VERSION"
   sha256 arm:   "$SHA_ARM",
          intel: "$SHA_INTEL"
 
-  url "$REPO_URL/releases/download/v#{version}/MSnip-v#{version}-macOS-#{arch}.zip"
-  name "MSnip"
-  name "麦截"
+  url "$REPO_URL/releases/download/v#{version}/YSnip-v#{version}-macOS-#{arch}.zip"
+  name "YSnip"
   desc "Screenshot, annotation, pinning, recording, OCR and translation tool"
   homepage "$REPO_URL"
 
   depends_on macos: :sonoma
 
-  app "MSnip.app"
+  app "YSnip.app"
 ${POSTFLIGHT}
   zap trash: [
     "~/Library/Application Support/MSnip",
-    "~/Library/Caches/top.xy.msnip",
-    "~/Library/LaunchAgents/top.xy.msnip.launch.plist",
+    "~/Library/Caches/com.yasol.ysnip",
+    "~/Library/Caches/top.xy.msnip/History",
+    "~/Library/LaunchAgents/com.yasol.ysnip.launch.plist",
+    "~/Library/Preferences/com.yasol.ysnip.plist",
   ]
 end
 EOF
 
-if command -v ruby > /dev/null && ! ruby -c "$TMP_DIR/msnip.rb" > /dev/null 2>&1; then
+if command -v ruby > /dev/null && ! ruby -c "$TMP_DIR/ysnip.rb" > /dev/null 2>&1; then
     echo "❌ 生成的 Cask 语法有误，未修改" >&2
     exit 1
 fi
 mkdir -p "$ROOT_DIR/Casks"
-cat "$TMP_DIR/msnip.rb" > "$CASK"
+cat "$TMP_DIR/ysnip.rb" > "$CASK"
 
-echo "✅ 已更新 Casks/msnip.rb"
+echo "✅ 已更新 Casks/ysnip.rb"
 echo "  version:      $VERSION"
 echo "  sha256 arm:   $SHA_ARM"
 echo "  sha256 intel: $SHA_INTEL"

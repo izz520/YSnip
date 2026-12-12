@@ -74,12 +74,12 @@ extension TranslationSettingsWindow {
         }
         modeControls.languageSegment = addSegmentRow(
             L("界面语言"), row: 1, width: 276, items: MSnipInterfaceLanguage.allCases.map(\.nativeName),
-            tip: L("切换 MSnip 的界面语言（重启后生效）；「跟随系统」时按 macOS 首选语言自动选择"), in: baseCard
+            tip: L("切换 YSnip 的界面语言（重启后生效）；「跟随系统」时按 macOS 首选语言自动选择"), in: baseCard
         ) { idx in
             let all = MSnipInterfaceLanguage.allCases
             guard all.indices.contains(idx), all[idx] != MSnipInterfaceLanguage.current() else { return }
             MSnipInterfaceLanguage.apply(all[idx])
-            ToastHUD.show(message: L("界面语言将在重启 MSnip 后切换"), actionTitle: L("立即重启 ›"), essential: true) {
+            ToastHUD.show(message: L("界面语言将在重启 YSnip 后切换"), actionTitle: L("立即重启 ›"), essential: true) {
                 MSnipRelauncher.relaunch()
             }
         }
@@ -98,7 +98,7 @@ extension TranslationSettingsWindow {
         let openW = openDirBtn.widthFitting(atLeast: 56), chooseW = chooseBtn.widthFitting(atLeast: 56)
         let openX = cardW - insetX - openW
         let chooseX = openX - 8 - chooseW
-        saveDirPathLabel = NSTextField(labelWithString: "~/Pictures/MSnip")
+        saveDirPathLabel = NSTextField(labelWithString: "~/Pictures/YSnip")
         saveDirPathLabel.font = .monospacedSystemFont(ofSize: 12.0, weight: .regular)
         saveDirPathLabel.textColor = GeekTheme.inkSecondary
         saveDirPathLabel.lineBreakMode = .byTruncatingMiddle
@@ -420,7 +420,7 @@ extension TranslationSettingsWindow {
         }
         modeControls.recordAudioSwitch = addSwitchRow(
             L("MP4 录制系统音频"), row: 4,
-            tip: L("仅对 MP4 生效（ScreenCaptureKit 原生内录系统声音，自动排除 MSnip 自身提示音）"), in: recCard
+            tip: L("仅对 MP4 生效（ScreenCaptureKit 原生内录系统声音，自动排除 YSnip 自身提示音）"), in: recCard
         ) { [weak self] on in self?.onAppConfigMutated? { $0.recordingOptions.captureSystemAudio = on } }
         modeControls.recordMicSwitch = addSwitchRow(
             L("MP4 录制麦克风旁白"), row: 5,
@@ -440,7 +440,7 @@ extension TranslationSettingsWindow {
                     self.modeControls.recordMicSwitch?.isOn = false
                     ToastHUD.show(
                         message: L("未获得麦克风权限"),
-                        subtitle: L("请在「系统设置 › 隐私与安全性 › 麦克风」中允许 MSnip"),
+                        subtitle: L("请在「系统设置 › 隐私与安全性 › 麦克风」中允许 YSnip"),
                         actionTitle: L("打开设置 ›"),
                         essential: true,
                         onAction: {

@@ -152,7 +152,7 @@ final class RegionRecordingSession {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         Self.pruneStaleTempClips(in: dir)
         let stamp = Int(Date().timeIntervalSince1970 * 1000)
-        let outURL = dir.appendingPathComponent("MSnip-\(stamp).\(fmt.rawValue)")
+        let outURL = dir.appendingPathComponent("YSnip-\(stamp).\(fmt.rawValue)")
 
         let scale = max(1.0, screen.backingScaleFactor)
         let mp4Size = activeOptions.mp4Resolution.scaledEvenSize(
@@ -511,7 +511,7 @@ extension RegionRecordingSession {
         let dirURL = ClipboardAndSave.resolveQuickSaveDirectory(preferred: saveDirHint)
         try? FileManager.default.createDirectory(at: dirURL, withIntermediateDirectories: true)
         let df = DateFormatter(); df.dateFormat = "yyyyMMdd-HHmmss-SSS"
-        let dst = dirURL.appendingPathComponent("MSnip-\(df.string(from: Date())).\(format.rawValue)")
+        let dst = dirURL.appendingPathComponent("YSnip-\(df.string(from: Date())).\(format.rawValue)")
         do {
             try FileManager.default.copyItem(at: tempURL, to: dst)
         } catch {
@@ -525,7 +525,7 @@ extension RegionRecordingSession {
     func promptSaveMedia(tempURL: URL, format: RecordingFormat) -> (url: URL, dir: String)? {
         let panel = NSSavePanel()
         let df = DateFormatter(); df.dateFormat = "yyyyMMdd-HHmmss"
-        panel.nameFieldStringValue = "MSnip-\(df.string(from: Date())).\(format.rawValue)"
+        panel.nameFieldStringValue = "YSnip-\(df.string(from: Date())).\(format.rawValue)"
         panel.allowedContentTypes = [format == .gif ? .gif : .mpeg4Movie]
         panel.canCreateDirectories = true
         panel.level = .modalPanel

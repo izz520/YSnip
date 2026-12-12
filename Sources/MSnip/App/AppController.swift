@@ -149,7 +149,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self.settingsSlot.loaded?.refreshPermissionsRows()
             if !ok {
                 ToastHUD.show(
-                    message: L("MSnip 需要「屏幕录制」权限才能截图"),
+                    message: L("YSnip 需要「屏幕录制」权限才能截图"),
                     subtitle: L("点击右侧按钮前往授权，或稍后在菜单栏开启"),
                     actionTitle: L("前往授权 ›"),
                     essential: true
@@ -183,7 +183,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             switch outcome {
             case .available(let release):
                 let actionTitle = self.updateChecker.canInstallInPlace(for: release) ? L("立即更新 ›") : L("查看更新 ›")
-                ToastHUD.show(message: L("MSnip %@ 已发布", release.version.description), subtitle: L("当前版本 %@", installed),
+                ToastHUD.show(message: L("YSnip %@ 已发布", release.version.description), subtitle: L("当前版本 %@", installed),
                               actionTitle: actionTitle, essential: true) { [weak self] in self?.updateChecker.performUpdate(for: release) }
             case .upToDate:
                 ToastHUD.show(message: L("✓ 已是最新版本（%@）", installed), essential: true)
@@ -198,8 +198,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let button = statusItem.button {
             button.image = MSnipUITheme.menuBarIcon(recording: false)
             button.imagePosition = .imageOnly
-            button.toolTip = L("MSnip（麦截）· 点击展开菜单 · ⌥+左键切换暂存架")
-            button.setAccessibilityLabel(L("MSnip（麦截）"))
+            button.toolTip = L("YSnip · 点击展开菜单 · ⌥+左键切换暂存架")
+            button.setAccessibilityLabel(L("YSnip"))
         }
         installStatusBarMenuPreHook()
         rebuildMenu()

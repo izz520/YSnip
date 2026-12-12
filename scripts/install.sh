@@ -4,20 +4,28 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
-APP_NAME="MSnip"
-BUNDLE_ID="top.xy.msnip"
+APP_NAME="YSnip"
+BUNDLE_ID="com.yasol.ysnip"
+LEGACY_BUNDLE_ID="top.xy.msnip"
 SRC_APP="$ROOT_DIR/dist/$APP_NAME.app"
 DEST_APP="/Applications/$APP_NAME.app"
+LEGACY_APP="/Applications/MSnip.app"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 
-if [ "${1:-}" = "--rebuild" ] || [ ! -d "$SRC_APP" ]; then
+if [ "${1:-}" = "--rebuild" ] || [ "$(plutil -extract CFBundleIdentifier raw "$SRC_APP/Contents/Info.plist" 2>/dev/null || true)" != "$BUNDLE_ID" ]; then
     echo "==> 构建最新本机 Release 应用包..."
     bash "$ROOT_DIR/scripts/bundle.sh" --local-cert
 fi
 
+OLD_APP="$DEST_APP"
+if [ -d "$LEGACY_APP" ] && [ "$(plutil -extract CFBundleIdentifier raw "$LEGACY_APP/Contents/Info.plist" 2>/dev/null)" = "$LEGACY_BUNDLE_ID" ]; then
+    [ -d "$DEST_APP" ] || OLD_APP="$LEGACY_APP"
+    pkill -f '^/Applications/MSnip\.app/Contents/MacOS/MSnip( |$)' 2>/dev/null || true
+    echo "旧版 MSnip.app 已保留，两者共用配置目录，请勿同时运行。"
+fi
 OLD_CDHASH=""
-if [ -d "$DEST_APP" ]; then
-    OLD_CDHASH="$(codesign -dvvv "$DEST_APP" 2>&1 | awk -F= '/^CDHash=/ && !s {print $2; s=1}')"
+if [ -d "$OLD_APP" ]; then
+    OLD_CDHASH="$(codesign -dvvv "$OLD_APP" 2>&1 | awk -F= '/^CDHash=/ && !s {print $2; s=1}')"
 fi
 NEW_SIG_INFO="$(codesign -dvvv "$SRC_APP" 2>&1 || true)"
 NEW_CDHASH="$(echo "$NEW_SIG_INFO" | awk -F= '/^CDHash=/ && !s {print $2; s=1}')"
@@ -39,7 +47,7 @@ rm -rf "$DEST_APP"
 ditto "$SRC_APP" "$DEST_APP"
 xattr -cr "$DEST_APP" 2>/dev/null || true
 
-# 移除 dist/MSnip.app 防止 LaunchServices / 系统设置将权限绑定到编译临时目录
+# 移除 dist/YSnip.app 防止 LaunchServices / 系统设置将权限绑定到编译临时目录
 "$LSREGISTER" -u "$SRC_APP" 2>/dev/null || true
 rm -rf "$SRC_APP"
 touch "$DEST_APP"

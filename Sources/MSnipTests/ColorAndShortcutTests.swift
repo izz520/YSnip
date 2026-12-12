@@ -163,6 +163,9 @@ func testShortcutPresetsOverridesAndCanvasSwap() {
     check(trClashed[GlobalHotKeyAction.translateReplace.rawValue] == .disabled
           && trClashed[GlobalHotKeyAction.latex.rawValue] == .custom(trCombo),
           "升级新增的翻译并原地替换默认键与旧自定义键冲突时应自动设为未绑定")
+    check(MSnipLaunchCommand.parse(url: URL(string: "ysnip://text-translate")!) == .textTranslate
+          && MSnipLaunchCommand.parse(arguments: ["YSnip", "ysnip://shelf"]) == .shelf,
+          "YSnip 应支持从 URL 和命令行参数启动")
     check(MSnipLaunchCommand.parse(url: URL(string: "msnip://text-translate")!) == .textTranslate
           && MSnipLaunchCommand.parse(arguments: ["MSnip", "--lookup"]) == .textTranslate
           && MSnipLaunchCommand.parse(url: URL(string: "msnip://translate-replace")!) == .translateReplace
@@ -214,7 +217,7 @@ func testShortcutPresetsOverridesAndCanvasSwap() {
         combo: optT, excluding: .capture, ownBindings: ownBindings,
         systemEntries: sysEntries, runningAppEntries: noAppsRunning, carbonExclusiveOccupied: false
     )
-    check(internalHits.first?.owner == "MSnip" && internalHits.first?.severity == .blocking, "应拦截 MSnip 内部重复按键")
+    check(internalHits.first?.owner == "YSnip" && internalHits.first?.severity == .blocking, "应拦截 YSnip 内部重复按键")
 
     let sysHits = HotKeyConflictCatalog.evaluate(
         combo: cmdSpace, excluding: .capture, ownBindings: ownBindings,

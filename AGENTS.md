@@ -1,7 +1,7 @@
-# MSnip 开发指南 (AGENTS.md)
+# YSnip 开发指南 (AGENTS.md)
 
 ## 1. 项目概览
-- **名称**：`MSnip`（麦截）
+- **名称**：`YSnip`。发布用 `YSnip.app` 和 `YSnip-v<版本>-macOS-<架构>.zip`。Swift 构建目标仍为 `MSnip`。应用标识为 `com.yasol.ysnip`，保留配置目录 `~/Library/Application Support/MSnip` 和旧版 `msnip://` 链接。
 - **定位**：轻量纯原生 macOS 截图、圈记、贴图、滚动长截图、GIF/MP4 录屏、离线 OCR / LaTeX 识别与多引擎原位/流式翻译工具（零第三方依赖）。
 - **兼容性目标**：`macOS 14.0+`（Sonoma 及以上），Apple 芯片（`arm64`）与 Intel（`x86_64`）分别出包，不再打 Universal；不要再为 macOS 14 以下写 `#available` 回退分支。
 
@@ -64,7 +64,7 @@ swift run MSnipTests                    # 运行全部核心几何/撤销栈/渲
 bash scripts/bundle.sh                  # 本机单架构极致瘦身打包（约 3.5 MB，上限 3.6 MB）
 bash scripts/bundle.sh --arch x86_64    # 交叉编译 Intel 版（≤ 5.0 MB）；不加参数打本机架构
 bash scripts/bundle.sh --arch arm64 --release  # 发版包：Developer ID 签名 + Apple 公证（需证书与凭据，见 docs/RELEASING.md）
-bash scripts/install.sh                 # 停止旧实例并安装启动至 /Applications/MSnip.app
-bash scripts/update-cask.sh             # 上传 Release 后，用线上 arm64 / x86_64 两个 Zip 重新生成 Casks/msnip.rb
+bash scripts/install.sh                 # 停止旧实例并安装启动至 /Applications/YSnip.app
+bash scripts/update-cask.sh             # 上传 Release 后，用线上 arm64 / x86_64 两个 Zip 重新生成 Casks/ysnip.rb
 swift run MSnip --debug-render-settings /tmp/shots --lang en  # 仅 Debug：离屏渲染设置窗口（含各服务/引擎表单与三个弹窗）、权限引导、各工具栏、速览卡、暂存架与拼图窗口，并做截断审计、窗口控制器回收检查与识字窗口实况文本对位检查（只读，不碰用户配置；有截断退出码 2，控制器未释放退出码 3，高亮字块与拖选偏离原图退出码 4，设置表单联动出错（切换服务后密钥仍以明文显示、改导出格式后文件名示例未刷新）退出码 5，控件缺旁白名称或键盘 / 旁白操作失效退出码 6）
 ```

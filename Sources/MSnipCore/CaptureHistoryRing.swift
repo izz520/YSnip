@@ -119,7 +119,7 @@ public enum ToastDurationPolicy {
 /// - 预烘焙 `212×124 px` 紧凑卡片缩略图供菜单栏与顶部暂存架零阻塞共用（不常驻全尺寸原图、不阻塞主线程等待 PNG 落盘）；
 ///   它只在写盘前留在内存，写完即丢，之后用到时再从 thumb 文件读。
 public final class CaptureHistoryRing: @unchecked Sendable {
-    private static let ioQueue = DispatchQueue(label: "top.xy.msnip.history.io", qos: .utility)
+    private static let ioQueue = DispatchQueue(label: "com.yasol.ysnip.history.io", qos: .utility)
 
     private var _maxCount: Int
     public var maxCount: Int {

@@ -354,8 +354,8 @@ enum ScreenCapturer {
 final class RegionStreamSampler {
     private var activeStream: SCStream?
     private var outputProxy: AnyObject?
-    private let captureQueue = DispatchQueue(label: "top.xy.msnip.longshot.capture", qos: .userInteractive)
-    private let audioQueue = DispatchQueue(label: "top.xy.msnip.recording.audio", qos: .userInteractive)
+    private let captureQueue = DispatchQueue(label: "com.yasol.ysnip.longshot.capture", qos: .userInteractive)
+    private let audioQueue = DispatchQueue(label: "com.yasol.ysnip.recording.audio", qos: .userInteractive)
     private var stopped = false
     private var sessionGen: UInt64 = 0
 

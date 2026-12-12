@@ -1,12 +1,12 @@
 # YSnip 发版
 
-`izz520/YSnip` 从 `1.2.7` 开始独立发版。根目录的 [VERSION](../VERSION) 是打包和标签校验的版本来源。应用名仍为 `MSnip`，沿用原有应用标识和配置。检查更新只读取本仓库的最新正式 Release，草稿、预发布版以及同版本不会触发升级。切换前的客户端仍查询上游，需要先手动安装一次本分支构建。
+`izz520/YSnip` 从 `1.2.7` 开始独立发版。根目录的 [VERSION](../VERSION) 是打包和标签校验的版本来源。应用包为 `YSnip.app`，应用标识为 `com.yasol.ysnip`，沿用原配置目录。检查更新只读取本仓库的最新正式 Release，草稿、预发布版以及同版本不会触发升级。旧标识 `top.xy.msnip` 的应用会拒绝新标识的更新包，首次切换时请退出旧版并手动安装 YSnip，按系统提示重新授权。
 
 ## 手动发版
 
-1. 在 `VERSION` 填入三段数字，例如下一次修复版 `1.2.8`。将改动提交到本仓库，用同一提交构建两个架构的 ZIP。可以使用 CI 生成的 `MSnip-macOS` 产物，也可以依次运行 `bash scripts/bundle.sh --arch arm64` 和 `bash scripts/bundle.sh --arch x86_64`。脚本每次都会清空 `dist`，请先将上一个 ZIP 移到其他目录。
-2. 在 [本仓库发布页](https://github.com/izz520/YSnip/releases) 为同一提交创建对应标签及正式 Release，例如 `v1.2.8`。上传原始的 `MSnip-v1.2.8-macOS-arm64.zip` 和 `MSnip-v1.2.8-macOS-x86_64.zip`，保留文件名。
-3. 发布后运行 `bash scripts/update-cask.sh`，用实际发布的两个安装包生成 `Casks/msnip.rb` 并提交。首次发布前仓库不提供 Cask，避免安装到上游版本。
+1. 在 `VERSION` 填入三段数字，例如下一次修复版 `1.2.8`。将改动提交到本仓库，用同一提交构建两个架构的 ZIP。可以使用 CI 生成的 `YSnip-macOS` 产物，也可以依次运行 `bash scripts/bundle.sh --arch arm64` 和 `bash scripts/bundle.sh --arch x86_64`。脚本每次都会清空 `dist`，请先将上一个 ZIP 移到其他目录。
+2. 在 [本仓库发布页](https://github.com/izz520/YSnip/releases) 为同一提交创建对应标签及正式 Release，例如 `v1.2.8`。上传原始的 `YSnip-v1.2.8-macOS-arm64.zip` 和 `YSnip-v1.2.8-macOS-x86_64.zip`，保留文件名。
+3. 发布后运行 `bash scripts/update-cask.sh`，用实际发布的两个安装包生成 `Casks/ysnip.rb` 并提交。首次发布前仓库不提供 Cask，避免安装到上游版本。
 
 ## 自动发版（Developer ID 签名与 Apple 公证）
 
@@ -16,7 +16,7 @@
 2. 用 Developer ID 签名，开启加固运行时和安全时间戳。
 3. 提交 Apple 公证并把公证票据盖章进 App。
 4. 上传到一个草稿 Release。
-5. 提一个更新 `Casks/msnip.rb` 的 PR。
+5. 提一个更新 `Casks/ysnip.rb` 的 PR。
 
 在下面的配置做完之前，这个 workflow 显示为「跳过」，原来的发版方式不受影响。
 
@@ -86,7 +86,7 @@
 
 - **README：** 在 `README.md` 和 `README_ZH.md` 里删掉 `xattr -cr` 和「ad-hoc 签名」相关的说明和常见问题，改成下载解压后直接打开。Homebrew 段落里「用 `xattr -cr` 清除隔离属性」那句也要删掉。
 - **Release 说明：** 写明从旧版本升级后，要重新授予一次「屏幕录制」和「辅助功能」，因为签名身份从 ad-hoc 换成了 Developer ID。
-  - 如果系统设置里 MSnip 的开关是打开的但不生效，先用 − 删掉这一项，再重新添加。
+  - 如果系统设置里 YSnip 的开关是打开的但不生效，先用 − 删掉这一项，再重新添加。
   - 之后的版本不用再授权。
 - **Cask：** 不用手动处理，Cask PR 会自动删掉 `postflight` 里的 `xattr -cr`。
 

@@ -285,7 +285,7 @@ public final class ClipboardFileBox: @unchecked Sendable {
 
         let df = DateFormatter()
         df.dateFormat = "yyyyMMdd-HHmmss-SSS"
-        let outURL = dir.appendingPathComponent("MSnip-\(df.string(from: Date())).png")
+        let outURL = dir.appendingPathComponent("YSnip-\(df.string(from: Date())).png")
         do {
             try pngData.write(to: outURL, options: .atomic)
         } catch {

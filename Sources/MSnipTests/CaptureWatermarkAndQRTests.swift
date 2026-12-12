@@ -15,7 +15,7 @@ func testCaptureWatermarkAndQR() {
     let withDate = CaptureWatermarkConfig(preferredStyle: .tiled, text: "", opacity: 1.8, sizeScale: 9.0, includeDate: true)
     check(abs(withDate.opacity - 1.0) < 0.001, "过高透明度应钳位至 1.0")
     check(abs(withDate.sizeScale - CaptureWatermarkConfig.maxSizeScale) < 0.001, "过大缩放比例应钳位至 maxSizeScale")
-    check(withDate.resolvedText(now: fixedDate) == "MSnip · 2026.12.07", "空文案开启附加日期应拼出 MSnip · yyyy.MM.dd")
+    check(withDate.resolvedText(now: fixedDate) == "YSnip · 2026.12.07", "空文案开启附加日期应拼出 YSnip · yyyy.MM.dd")
     let customDate = CaptureWatermarkConfig(preferredStyle: .corner, text: "内部文档", opacity: 0.65, sizeScale: 1.4, includeDate: true)
     check(customDate.resolvedText(now: fixedDate) == "内部文档 · 2026.12.07", "自定义文案附加日期格式应正确")
 

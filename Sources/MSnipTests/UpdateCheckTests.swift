@@ -64,24 +64,24 @@ func testUpdateCheck() {
         "html_url": "https://github.com/izz520/YSnip/releases/tag/v1.2.0",
         "assets": [
             [
-                "name": "MSnip-v1.2.0-macOS-arm64.zip",
-                "browser_download_url": "https://github.com/izz520/YSnip/releases/download/v1.2.0/MSnip-v1.2.0-macOS-arm64.zip",
+                "name": "YSnip-v1.2.0-macOS-arm64.zip",
+                "browser_download_url": "https://github.com/izz520/YSnip/releases/download/v1.2.0/YSnip-v1.2.0-macOS-arm64.zip",
                 "digest": "sha256:\(armSha.uppercased())",
                 "size": 1_555_975
             ],
             [
-                "name": "MSnip-v1.2.0-macOS-x86_64.zip",
-                "browser_download_url": "https://github.com/izz520/YSnip/releases/download/v1.2.0/MSnip-v1.2.0-macOS-x86_64.zip",
+                "name": "YSnip-v1.2.0-macOS-x86_64.zip",
+                "browser_download_url": "https://github.com/izz520/YSnip/releases/download/v1.2.0/YSnip-v1.2.0-macOS-x86_64.zip",
                 "digest": "sha256:\(x64Sha)",
                 "size": 1_844_198
             ]
         ]
     ])
     let parsedArm = UpdateCheck.parseLatestRelease(withAssets, arch: "arm64")
-    check(parsedArm?.asset?.name == "MSnip-v1.2.0-macOS-arm64.zip" && parsedArm?.asset?.sha256 == armSha && parsedArm?.asset?.size == 1_555_975,
+    check(parsedArm?.asset?.name == "YSnip-v1.2.0-macOS-arm64.zip" && parsedArm?.asset?.sha256 == armSha && parsedArm?.asset?.size == 1_555_975,
           "应按 arm64 匹配对应安装包并规范化小写 SHA-256")
     let parsedX64 = UpdateCheck.parseLatestRelease(withAssets, arch: "x86_64")
-    check(parsedX64?.asset?.name == "MSnip-v1.2.0-macOS-x86_64.zip" && parsedX64?.asset?.sha256 == x64Sha,
+    check(parsedX64?.asset?.name == "YSnip-v1.2.0-macOS-x86_64.zip" && parsedX64?.asset?.sha256 == x64Sha,
           "应按 x86_64 匹配对应安装包")
 
     let upstream = "https://github.com/xy-tuoren/MSnip/releases"
@@ -89,8 +89,8 @@ func testUpdateCheck() {
     let oldAsset = json([
         "tag_name": "v1.2.8",
         "assets": [[
-            "name": "MSnip-v1.2.8-macOS-arm64.zip",
-            "browser_download_url": "\(upstream)/download/v1.2.8/MSnip-v1.2.8-macOS-arm64.zip",
+            "name": "YSnip-v1.2.8-macOS-arm64.zip",
+            "browser_download_url": "\(upstream)/download/v1.2.8/YSnip-v1.2.8-macOS-arm64.zip",
             "digest": "sha256:\(armSha)"
         ]]
     ])
@@ -99,8 +99,8 @@ func testUpdateCheck() {
     let badAssetHost = json([
         "tag_name": "v1.2.0",
         "assets": [[
-            "name": "MSnip-v1.2.0-macOS-arm64.zip",
-            "browser_download_url": "https://evil.example/MSnip-v1.2.0-macOS-arm64.zip",
+            "name": "YSnip-v1.2.0-macOS-arm64.zip",
+            "browser_download_url": "https://evil.example/YSnip-v1.2.0-macOS-arm64.zip",
             "digest": "sha256:\(armSha)"
         ]]
     ])
@@ -109,18 +109,18 @@ func testUpdateCheck() {
     let badDigest = json([
         "tag_name": "v1.2.0",
         "assets": [[
-            "name": "MSnip-v1.2.0-macOS-arm64.zip",
-            "browser_download_url": "https://github.com/izz520/YSnip/releases/download/v1.2.0/MSnip-v1.2.0-macOS-arm64.zip",
+            "name": "YSnip-v1.2.0-macOS-arm64.zip",
+            "browser_download_url": "https://github.com/izz520/YSnip/releases/download/v1.2.0/YSnip-v1.2.0-macOS-arm64.zip",
             "digest": "sha256:short"
         ]]
     ])
     check(UpdateCheck.parseLatestRelease(badDigest, arch: "arm64")?.asset == nil, "缺少合法 64 位 SHA-256 摘要时必须拒绝自动安装")
 
     // 6) 原地替换路径校验、Team ID 解析与 Mach-O 架构魔数校验
-    check(UpdateCheck.isSelfReplaceable(bundlePath: "/Applications/MSnip.app"), "/Applications/MSnip.app 应允许原地替换")
-    check(UpdateCheck.isSelfReplaceable(bundlePath: "/Users/xy/Applications/MSnip.app"), "用户目录 Applications 应允许原地替换")
-    check(!UpdateCheck.isSelfReplaceable(bundlePath: "/private/var/folders/xx/AppTranslocation/123/d/MSnip.app"), "App Translocation 路径应拒绝原地替换")
-    check(!UpdateCheck.isSelfReplaceable(bundlePath: "/Volumes/MSnip/MSnip.app"), "挂载卷路径应拒绝原地替换")
+    check(UpdateCheck.isSelfReplaceable(bundlePath: "/Applications/YSnip.app"), "/Applications/YSnip.app 应允许原地替换")
+    check(UpdateCheck.isSelfReplaceable(bundlePath: "/Users/xy/Applications/YSnip.app"), "用户目录 Applications 应允许原地替换")
+    check(!UpdateCheck.isSelfReplaceable(bundlePath: "/private/var/folders/xx/AppTranslocation/123/d/YSnip.app"), "App Translocation 路径应拒绝原地替换")
+    check(!UpdateCheck.isSelfReplaceable(bundlePath: "/Volumes/YSnip/YSnip.app"), "挂载卷路径应拒绝原地替换")
     check(!UpdateCheck.isSelfReplaceable(bundlePath: "/Users/xy/code/MSnip/.build/debug/MSnip"), "非 .app 开发二进制应拒绝原地替换")
 
     check(UpdateCheck.parseTeamIdentifier(codesignOutput: "Format=app bundle\nTeamIdentifier=ABC1234567\n") == "ABC1234567", "应提取 Developer ID TeamIdentifier")
@@ -152,7 +152,7 @@ func testUpdateCheck() {
     - 第六条会被省略。
 
     ### 下载说明
-    - Apple 芯片：`MSnip-v1.1.1-macOS-arm64.zip`
+    - Apple 芯片：`YSnip-v1.1.1-macOS-arm64.zip`
     """
     let withBody = UpdateCheck.parseLatestRelease(json([
         "tag_name": "v1.1.1",

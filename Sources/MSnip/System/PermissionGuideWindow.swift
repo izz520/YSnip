@@ -113,7 +113,7 @@ final class PermissionGuideController: NSObject, NSWindowDelegate, ReleasableWin
         let w: CGFloat = 342
         let h: CGFloat = 244
         let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: w, height: h), styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
-        p.title = L("开启 MSnip 权限"); p.titleVisibility = .hidden; p.titlebarAppearsTransparent = true
+        p.title = L("开启 YSnip 权限"); p.titleVisibility = .hidden; p.titlebarAppearsTransparent = true
         p.isMovableByWindowBackground = true
         p.standardWindowButton(.miniaturizeButton)?.isHidden = true
         p.standardWindowButton(.zoomButton)?.isHidden = true
@@ -166,7 +166,7 @@ final class PermissionGuideController: NSObject, NSWindowDelegate, ReleasableWin
         let icon = (NSApp.applicationIconImage?.copy() as? NSImage) ?? NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
         icon.size = NSSize(width: 34, height: 34); iconView.image = icon
 
-        let title = NSTextField(labelWithString: L("开启 MSnip 权限"))
+        let title = NSTextField(labelWithString: L("开启 YSnip 权限"))
         title.font = .systemFont(ofSize: 14.5, weight: .semibold); title.textColor = .labelColor
         let sub = NSTextField(labelWithString: L("点击允许后，从系统设置底部将图标拖入列表"))
         sub.font = .systemFont(ofSize: 11.5, weight: .regular); sub.textColor = .secondaryLabelColor

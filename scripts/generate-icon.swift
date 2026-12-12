@@ -36,7 +36,7 @@ func makeAppleSquircle(in rect: CGRect, radius: CGFloat) -> CGPath {
     return p
 }
 
-/// 纯矢量绘制 MSnip 瑞士纸感裁切图标（严格复刻原版几何比例与配色，零栅格噪点，全分辨率锐利）
+/// YSnip 的裁切框和绿色焦点按输出尺寸绘制。
 func renderVectorIconRGBA(px: Int) -> [UInt8] {
     let s = CGFloat(px)
     let cs = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -74,57 +74,42 @@ func renderVectorIconRGBA(px: Int) -> [UInt8] {
     ctx.setFillColor(CGColor(srgbRed: 242.0 / 255.0, green: 243.0 / 255.0, blue: 246.0 / 255.0, alpha: 1.0))
     ctx.fill(card)
 
-    // 坐标系切换至卡片内部 1024×1024 左上角原点标尺，精确绘制裁切双 L 框与钴蓝核心方块
+    // 坐标系切换至卡片内部 1024×1024 左上角原点标尺，精确绘制裁切双 L 框与绿色镜头
     ctx.saveGState()
     ctx.translateBy(x: card.minX, y: card.maxY)
     ctx.scaleBy(x: card.width / 1024.0, y: -card.height / 1024.0)
 
     let ink = CGColor(srgbRed: 23.0 / 255.0, green: 25.0 / 255.0, blue: 31.0 / 255.0, alpha: 1.0)
-    let cobalt = CGColor(srgbRed: 37.0 / 255.0, green: 105.0 / 255.0, blue: 230.0 / 255.0, alpha: 1.0)
-    let sw: CGFloat = 72.0
-    let half = sw * 0.5
-
+    // 独立打包脚本与 MSnipUITheme.accent 保持一致（#34C759）。
+    let accent = CGColor(srgbRed: 52.0 / 255.0, green: 199.0 / 255.0, blue: 89.0 / 255.0, alpha: 1.0)
+    let sw: CGFloat = px <= 32 ? 80 : 72
+    let gap = max(44, 1024 / card.width)
     ctx.setStrokeColor(ink)
     ctx.setLineWidth(sw)
     ctx.setLineCap(.round)
-    ctx.setLineJoin(.round)
 
-    // 左竖 + 底横连续裁切主 L 臂（外角与右上 L 臂对称圆润过渡）
-    let mainL = CGMutablePath()
-    mainL.move(to: CGPoint(x: 322, y: 241))
-    mainL.addLine(to: CGPoint(x: 322, y: 679))
-    mainL.addArc(tangent1End: CGPoint(x: 322, y: 701), tangent2End: CGPoint(x: 344, y: 701), radius: 22)
-    mainL.addLine(to: CGPoint(x: 782, y: 701))
-    ctx.addPath(mainL)
+    // 两个圆角共用同一半径，保留裁切框伸出画面的短臂。
+    ctx.move(to: CGPoint(x: 304, y: 208))
+    ctx.addArc(tangent1End: CGPoint(x: 304, y: 720), tangent2End: CGPoint(x: 816, y: 720), radius: 82)
+    ctx.addLine(to: CGPoint(x: 816, y: 720))
+    ctx.move(to: CGPoint(x: 208, y: 304))
+    ctx.addLine(to: CGPoint(x: 304, y: 304))
+    ctx.move(to: CGPoint(x: 720, y: 720))
+    ctx.addLine(to: CGPoint(x: 720, y: 816))
     ctx.strokePath()
 
-    // 左上水平短伸臂（圆头）
-    let leftStub = CGMutablePath()
-    leftStub.move(to: CGPoint(x: 241, y: 322))
-    leftStub.addLine(to: CGPoint(x: 322, y: 322))
-    ctx.addPath(leftStub)
+    // 右上取景框与主框之间至少留一个像素。
+    ctx.move(to: CGPoint(x: 304 + sw + gap, y: 304))
+    ctx.addArc(tangent1End: CGPoint(x: 720, y: 304), tangent2End: CGPoint(x: 720, y: 720), radius: 82)
+    ctx.addLine(to: CGPoint(x: 720, y: 720 - sw - gap))
     ctx.strokePath()
 
-    // 右下垂直短伸臂（圆头）
-    let bottomStub = CGMutablePath()
-    bottomStub.move(to: CGPoint(x: 701, y: 701))
-    bottomStub.addLine(to: CGPoint(x: 701, y: 782))
-    ctx.addPath(bottomStub)
-    ctx.strokePath()
-
-    // 右上独立 L 臂（两端平切留白缝隙、外角圆润过渡）
-    ctx.setLineCap(.butt)
-    let upperL = CGMutablePath()
-    upperL.move(to: CGPoint(x: 393, y: 322))
-    upperL.addLine(to: CGPoint(x: 701 - half, y: 322))
-    upperL.addArc(tangent1End: CGPoint(x: 701, y: 322), tangent2End: CGPoint(x: 701, y: 322 + half), radius: 22)
-    upperL.addLine(to: CGPoint(x: 701, y: 631))
-    ctx.addPath(upperL)
-    ctx.strokePath()
-
-    // 钴蓝核心焦点方块
-    ctx.setFillColor(cobalt)
-    ctx.fill(CGRect(x: 538, y: 392, width: 91, height: 91))
+    // 绿色焦点沿用菜单栏镜头的圆形开孔。
+    ctx.setFillColor(accent)
+    let focus = CGRect(x: 400, y: 400, width: 224, height: 224)
+    ctx.addPath(CGPath(roundedRect: focus, cornerWidth: 66, cornerHeight: 66, transform: nil))
+    ctx.addEllipse(in: focus.insetBy(dx: 59, dy: 59))
+    ctx.fillPath(using: .evenOdd)
     ctx.restoreGState()
 
     // 3) 极细内描边，确保浅色底座在亮色访达与暗色 Dock 下均边缘利落
@@ -243,7 +228,7 @@ func encodeRGBAPNG(rgba: [UInt8], width: Int, height: Int) -> Data {
 
 /// 调色板 PNG（PLTE + tRNS，每像素 1 字节）：图标是扁平色块，128px 及以下本来就不到 256 色、完全无损；
 /// 更大的切片只有抗锯齿边缘超出 256 色，在预乘 RGBA 空间按 Ward 准则反复合并代价最小的两色，
-/// 像素占比大的底板、墨色、钴蓝与投影主体都不会被动到。任一像素误差超过 maxError（0–255）时返回 nil。
+/// 像素占比大的底板、墨色、主绿与投影主体都不会被动到。任一像素误差超过 maxError（0–255）时返回 nil。
 func encodePalettePNG(rgba: [UInt8], width: Int, height: Int, maxColors: Int = 256, maxError: Double = 8) -> Data? {
     let pixelCount = width * height
     var keyIndex = [UInt32: Int]()

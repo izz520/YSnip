@@ -12,9 +12,9 @@ if CommandLine.arguments.contains("--vision-worker") {
 if MainActor.assumeIsolated({ DebugSettingsSnapshot.runIfRequested() }) { exit(0) }
 #endif
 
-// 单实例快传：若 MSnip 已在菜单栏运行，带参数执行对应动作，无参数直接点击应用图标则呼出设置面板并 0.01s 退出
+// 单实例快传：若 YSnip 已在菜单栏运行，带参数执行对应动作，无参数直接点击应用图标则呼出设置面板并 0.01s 退出
 let myPID = ProcessInfo.processInfo.processIdentifier
-let bundleID = Bundle.main.bundleIdentifier ?? "top.xy.msnip"
+let bundleID = Bundle.main.bundleIdentifier ?? MSnipLaunchCommand.bundleIdentifier
 let alreadyRunning = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
     .contains { $0.processIdentifier != myPID }
 if alreadyRunning {
@@ -28,6 +28,11 @@ if alreadyRunning {
         )
     }
     exit(0)
+}
+
+// 先迁移语言与窗口偏好，再初始化主实例的界面。
+if Bundle.main.bundleIdentifier == MSnipLaunchCommand.bundleIdentifier {
+    AppConfig.importLegacyPreferences(from: "top.xy.msnip", into: bundleID)
 }
 
 // 仅主实例挂载本地诊断日志（转发命令的第二实例 0.01s 即退出，不写日志）

@@ -54,12 +54,12 @@ jobs:
         run: |
           mkdir -p packages
           bash scripts/bundle.sh --arch arm64
-          cp dist/MSnip-v*-macOS-arm64.zip packages/
+          cp dist/YSnip-v*-macOS-arm64.zip packages/
           bash scripts/bundle.sh --arch x86_64
-          cp dist/MSnip-v*-macOS-x86_64.zip packages/
+          cp dist/YSnip-v*-macOS-x86_64.zip packages/
 
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: MSnip-macOS
+          name: YSnip-macOS
           path: packages/*.zip

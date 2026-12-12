@@ -215,7 +215,7 @@ final class HotKeyConflictBadgeView: NSView {
             isHidden = true; text = ""; isOverridden = false; toolTip = nil; return
         }
         isHidden = false
-        isOverridden = overridden && (c.owner != "MSnip")
+        isOverridden = overridden && (c.owner != "YSnip")
         text = isOverridden ? L("已优先接管") : c.shortBadge
         severity = c.severity
         toolTip = isOverridden

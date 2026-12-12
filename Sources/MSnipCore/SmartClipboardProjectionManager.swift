@@ -25,7 +25,7 @@ public final class SmartClipboardProjectionManager {
     public static let shared = SmartClipboardProjectionManager()
 
     private static let axProbeQueue = DispatchQueue(
-        label: "top.xy.msnip.editor-focus-probe",
+        label: "com.yasol.ysnip.editor-focus-probe",
         qos: .userInteractive
     )
 

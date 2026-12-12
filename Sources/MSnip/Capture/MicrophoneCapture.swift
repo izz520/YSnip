@@ -5,7 +5,7 @@ import MSnipCore
 
 /// 纯原生 macOS 14+ 麦克风实时音频采集器（仅在用户主动开启麦克风旁白时按需申请权限与启动，录完立刻释放设备）
 final class MicrophoneCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
-    private let queue = DispatchQueue(label: "top.xy.msnip.mic", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.yasol.ysnip.mic", qos: .userInitiated)
     private let lock = NSLock()
     private var session: AVCaptureSession?
     private var callback: (@Sendable (CMSampleBuffer) -> Void)?

@@ -218,7 +218,7 @@ final class DraggableAppRowView: NSView, NSDraggingSource {
         let iconRect = NSRect(x: 10, y: round((bounds.height - iconSide) * 0.5), width: iconSide, height: iconSide)
         appIcon(size: iconRect.size).draw(in: iconRect)
 
-        let name = "MSnip" as NSString
+        let name = "YSnip" as NSString
         let nameAttrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 13.5, weight: .medium),
             .foregroundColor: NSColor.labelColor
@@ -260,7 +260,7 @@ final class DraggableAppRowView: NSView, NSDraggingSource {
         p.stroke()
 
         appIcon(size: NSSize(width: 28, height: 28)).draw(in: NSRect(x: 9, y: (size.height - 28) * 0.5, width: 28, height: 28))
-        let label = "MSnip" as NSString
+        let label = "YSnip" as NSString
         let attrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 13, weight: .semibold),
             .foregroundColor: isDark ? NSColor.white : NSColor.black
