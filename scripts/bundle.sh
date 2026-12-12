@@ -132,6 +132,7 @@ echo "==> [3/5] 生成纯矢量调色板 PNG 应用图标 AppIcon.icns 并编译
 swiftc -O "$ROOT_DIR/scripts/generate-icon.swift" -o "$DIST_DIR/generate-icon"
 "$DIST_DIR/generate-icon" "$RES_DIR/AppIcon.icns"
 rm -f "$DIST_DIR/generate-icon"
+cp "$ROOT_DIR/LICENSE" "$RES_DIR/LICENSE"
 # Resources/<语言>.lproj/*.strings 以 UTF-8 文本打包并去掉整行注释与空行：
 # 二进制 plist 会把含「·」「…」等非 ASCII 字符的英文整串存成 UTF-16，反而比 UTF-8 文本大约 20%。
 # 打包后再校验语法与条目数，与源文件不一致直接中断。
