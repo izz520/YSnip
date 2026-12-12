@@ -64,7 +64,7 @@ final class GeekButton: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
-        let p = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
+        let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
         let alpha: CGFloat = isEnabled ? 1.0 : 0.45
         ctx.saveGState()
         let fg: NSColor
@@ -74,7 +74,7 @@ final class GeekButton: NSView {
             ctx.addPath(p); ctx.fillPath()
             ctx.setStrokeColor(GeekTheme.emerald.withAlphaComponent(0.38).cgColor)
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
-            fg = GeekTheme.emerald
+            fg = GeekTheme.emeraldInk
         case .amberSoft:
             ctx.setFillColor(GeekTheme.amber.withAlphaComponent(hovered ? 0.24 : 0.14).cgColor)
             ctx.addPath(p); ctx.fillPath()
@@ -88,18 +88,13 @@ final class GeekButton: NSView {
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
             fg = GeekTheme.danger
         case .accent:
-            ctx.setFillColor((hovered ? GeekTheme.accent.withAlphaComponent(0.26) : GeekTheme.accentSoft).cgColor)
+            ctx.setFillColor((hovered && isEnabled ? GeekTheme.primaryHover : GeekTheme.primary).cgColor)
             ctx.addPath(p); ctx.fillPath()
-            ctx.setStrokeColor(GeekTheme.accent.withAlphaComponent(0.55).cgColor)
-            ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
-            fg = GeekTheme.accent
+            fg = GeekTheme.primaryInk
         case .subtle:
             let lit = hovered && isEnabled
-            ctx.saveGState()
-            ctx.setShadow(offset: CGSize(width: 0, height: 0.6), blur: 1.6, color: GeekTheme.softShadow.cgColor)
             ctx.setFillColor((lit ? GeekTheme.controlHover : GeekTheme.controlBg).cgColor)
             ctx.addPath(p); ctx.fillPath()
-            ctx.restoreGState()
             ctx.setStrokeColor((lit ? GeekTheme.borderStrong : GeekTheme.border).cgColor)
             ctx.setLineWidth(1.0); ctx.addPath(p); ctx.strokePath()
             fg = GeekTheme.inkPrimary
@@ -198,13 +193,10 @@ final class GeekDropdownPill: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
-        let path = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
+        let path = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
         ctx.saveGState()
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: 0.6), blur: 1.6, color: GeekTheme.softShadow.cgColor)
         ctx.setFillColor((hovered ? GeekTheme.controlHover : GeekTheme.controlBg).cgColor)
         ctx.addPath(path); ctx.fillPath()
-        ctx.restoreGState()
         ctx.setStrokeColor((hovered ? GeekTheme.borderStrong : GeekTheme.border).cgColor)
         ctx.setLineWidth(1.0); ctx.addPath(path); ctx.strokePath()
 
@@ -278,7 +270,7 @@ final class ProviderRowCellView: NSTableCellView {
         if showBadge {
             let badgeText: String = isPrimary ? L("使用中") : (isReady ? L("已就绪") : L("填 Key"))
             let badgeBg: NSColor = isPrimary ? GeekTheme.emeraldSoft : (isReady ? GeekTheme.accentSoft : GeekTheme.pillSubtle)
-            let badgeFg: NSColor = isPrimary ? GeekTheme.emerald : (isReady ? GeekTheme.accent : GeekTheme.inkMuted)
+            let badgeFg: NSColor = isPrimary || isReady ? GeekTheme.emeraldInk : GeekTheme.inkMuted
             let bw: CGFloat = 44, bh: CGFloat = 20
             let br = CGRect(x: bounds.width - bw - 8, y: GeekTheme.snap((bounds.height - bh) * 0.5), width: bw, height: bh)
             ctx.setFillColor(badgeBg.cgColor)
@@ -293,7 +285,7 @@ final class ProviderRowCellView: NSTableCellView {
     }
 }
 
-/// 极客暗色文本输入壳（即时响应 firstResponder 蓝框焦点反馈 + 悬停显示完整内容提示）
+/// 极客暗色文本输入壳（即时响应 firstResponder 描边焦点反馈 + 悬停显示完整内容提示）
 final class GeekInputBox: NSView, NSViewToolTipOwner {
     override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
@@ -309,7 +301,7 @@ final class GeekInputBox: NSView, NSViewToolTipOwner {
         super.init(frame: frame)
         wantsLayer = true
         layer?.backgroundColor = GeekTheme.inputBg.cgColor
-        layer?.cornerRadius = 7.5
+        layer?.cornerRadius = 8
         layer?.cornerCurve = .continuous
         layer?.borderWidth = 1.0
         layer?.borderColor = GeekTheme.border.cgColor
@@ -425,9 +417,9 @@ final class GeekDotLabel: NSView {
         if !detail.isEmpty {
             let detFont = NSFont.systemFont(ofSize: 12.5, weight: .medium)
             if alignDetailRight {
-                GeekTheme.drawText(detail, in: CGRect(x: 20 + tW + 8, y: 0, width: max(20, bounds.width - 28 - tW), height: bounds.height), font: detFont, color: dotColor, align: .right)
+                GeekTheme.drawText(detail, in: CGRect(x: 20 + tW + 8, y: 0, width: max(20, bounds.width - 28 - tW), height: bounds.height), font: detFont, color: GeekTheme.emeraldInk, align: .right)
             } else {
-                GeekTheme.drawText(detail, in: CGRect(x: 20 + tW + 12, y: 0, width: max(20, bounds.width - 32 - tW), height: bounds.height), font: detFont, color: dotColor)
+                GeekTheme.drawText(detail, in: CGRect(x: 20 + tW + 12, y: 0, width: max(20, bounds.width - 32 - tW), height: bounds.height), font: detFont, color: GeekTheme.emeraldInk)
             }
         }
     }
@@ -591,7 +583,7 @@ final class GeekProgressSlider: NSView {
         ctx.setFillColor(GeekTheme.inkMuted.withAlphaComponent(0.32).cgColor)
         ctx.fill(CGRect(x: defX, y: trackY - 2, width: 1, height: trackH + 4))
 
-        // 3) 蓝色高亮进度填充
+        // 3) 高亮进度填充
         let fillW = max(0, (r.maxX - r.minX) * value)
         if fillW > 0.5 {
             let fillRect = CGRect(x: r.minX, y: trackY, width: fillW, height: trackH)
@@ -607,7 +599,7 @@ final class GeekProgressSlider: NSView {
         let knobRect = CGRect(x: knobX, y: knobY, width: knobD, height: knobD)
         ctx.saveGState()
         ctx.setShadow(offset: CGSize(width: 0, height: 1.0), blur: 3.0, color: NSColor.black.withAlphaComponent(dragging ? 0.28 : 0.18).cgColor)
-        ctx.setFillColor(GeekTheme.segActiveBg.cgColor)
+        ctx.setFillColor(NSColor.white.cgColor)
         ctx.fillEllipse(in: knobRect)
         ctx.restoreGState()
         ctx.setStrokeColor((dragging ? GeekTheme.accent : GeekTheme.borderStrong).cgColor)
@@ -620,7 +612,7 @@ final class GeekProgressSlider: NSView {
         let font: NSFont = pct == 0
             ? .systemFont(ofSize: 12.0, weight: .medium)
             : .monospacedDigitSystemFont(ofSize: 12.0, weight: .semibold)
-        let color: NSColor = dragging ? GeekTheme.accent : (pct == 0 ? GeekTheme.inkMuted : GeekTheme.inkPrimary)
+        let color: NSColor = dragging ? MSnipUITheme.accentHover : (pct == 0 ? GeekTheme.inkMuted : GeekTheme.inkPrimary)
         let labelRect = CGRect(x: r.maxX + 6, y: 0, width: bounds.width - r.maxX - 6, height: bounds.height)
         GeekTheme.drawText(text, in: labelRect, font: font, color: color, align: .right)
         ctx.restoreGState()

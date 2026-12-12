@@ -101,10 +101,6 @@ final class ToolbarView: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 540, height: Self.barHeight))
         wantsLayer = true
         layer?.masksToBounds = false
-        layer?.shadowColor = NSColor(srgbRed: 0.04, green: 0.08, blue: 0.16, alpha: 1.0).cgColor
-        layer?.shadowOpacity = 0.18
-        layer?.shadowRadius = 12
-        layer?.shadowOffset = CGSize(width: 0, height: 4)
         rebuildItems()
         itemsDirty = false
     }
@@ -263,7 +259,7 @@ final class ToolbarView: NSView {
         ctx.saveGState()
         ctx.clip(to: dirtyRect)
 
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 8.5)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
 
         if showsDragHandle {
             Self.drawGripDots(ctx: ctx, in: CGRect(x: 4, y: 0, width: Self.gripWidth - 2, height: Self.barHeight))
@@ -280,32 +276,12 @@ final class ToolbarView: NSView {
 
 /// 悬浮工具栏（Daylight Porcelain 清爽浅色白底风格）的按钮底色、SF Symbol 位图缓存、拖拽手柄与主操作胶囊绘制
 extension ToolbarView {
-    static let inkDark = MSnipUITheme.inkPrimary
-    static let accentBlue = MSnipUITheme.accent
-
-    static func drawButtonBg(ctx: CGContext, rect: CGRect, active: Bool, hovered: Bool, darkSurface: Bool = false) {
+    static func drawButtonBg(ctx: CGContext, rect: CGRect, active: Bool, hovered: Bool) {
         guard active || hovered else { return }
-        let path = CGPath(roundedRect: rect, cornerWidth: 5.5, cornerHeight: 5.5, transform: nil)
         ctx.saveGState()
-        if darkSurface {
-            let color = active ? accentBlue.withAlphaComponent(0.88) : NSColor.white.withAlphaComponent(0.15)
-            ctx.setFillColor(color.cgColor)
-            ctx.addPath(path)
-            ctx.fillPath()
-        } else if active {
-            ctx.setFillColor(MSnipUITheme.activeSoftFill.cgColor)
-            ctx.addPath(path)
-            ctx.fillPath()
-            let strokePath = CGPath(roundedRect: rect.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 5.0, cornerHeight: 5.0, transform: nil)
-            ctx.setStrokeColor(accentBlue.withAlphaComponent(0.35).cgColor)
-            ctx.setLineWidth(1.0)
-            ctx.addPath(strokePath)
-            ctx.strokePath()
-        } else {
-            ctx.setFillColor(MSnipUITheme.hoverFill.cgColor)
-            ctx.addPath(path)
-            ctx.fillPath()
-        }
+        ctx.setFillColor(MSnipUITheme.toolbarHover.cgColor)
+        ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 8, cornerHeight: 8, transform: nil))
+        ctx.fillPath()
         ctx.restoreGState()
     }
 
@@ -324,7 +300,7 @@ extension ToolbarView {
 
     static func drawSmallChevron(ctx: CGContext, x: CGFloat, centerY: CGFloat, active: Bool) {
         ctx.saveGState()
-        let tint = active ? accentBlue.withAlphaComponent(0.85) : MSnipUITheme.inkSecondary.withAlphaComponent(0.65)
+        let tint = active ? MSnipUITheme.accent.withAlphaComponent(0.85) : MSnipUITheme.inkSecondary.withAlphaComponent(0.65)
         ctx.setStrokeColor(tint.cgColor)
         ctx.setLineWidth(1.2)
         ctx.setLineCap(.round)
@@ -338,12 +314,12 @@ extension ToolbarView {
         ctx.restoreGState()
     }
 
-    static func drawSymbol(_ name: String, in rect: CGRect, pointSize: CGFloat = 12.2, alpha: CGFloat = 0.94, tint: NSColor = ToolbarView.inkDark) {
+    static func drawSymbol(_ name: String, in rect: CGRect, pointSize: CGFloat = 12.2, alpha: CGFloat = 0.94, tint: NSColor = MSnipUITheme.toolbarInk) {
         GeekTheme.drawSymbol(name, pointSize: pointSize, weight: .medium, in: rect, alpha: alpha, tint: tint)
     }
 
     /// 截图主工具栏居中字号图标渲染（14pt 基准 + 按符号墨迹密度微调字号与字重，让整排图标视觉大小与清晰度齐平）
-    static func drawToolbarIcon(_ name: String, in rect: CGRect, baseSize: CGFloat = 14.0, alpha: CGFloat = 0.96, tint: NSColor = ToolbarView.inkDark) {
+    static func drawToolbarIcon(_ name: String, in rect: CGRect, baseSize: CGFloat = 14.0, alpha: CGFloat = 0.96, tint: NSColor = MSnipUITheme.toolbarInk) {
         let (delta, weight): (CGFloat, NSFont.Weight) = {
             switch name {
             case "pencil":
@@ -374,7 +350,7 @@ extension ToolbarView {
         hovered: Bool
     ) {
         drawButtonBg(ctx: ctx, rect: rect, active: active, hovered: hovered)
-        let tint: NSColor = active ? accentBlue : inkDark
+        let tint: NSColor = active ? MSnipUITheme.accent : MSnipUITheme.toolbarInk
         drawSymbol("eyedropper", in: rect, pointSize: 13.5, alpha: 0.96, tint: tint)
         if let c = customColor {
             let dot = CGRect(x: rect.maxX - 8.5, y: rect.maxY - 8.5, width: 6, height: 6)
@@ -386,7 +362,7 @@ extension ToolbarView {
         }
     }
 
-    /// 绘制二级样式栏内的连续大小进度条（紧随大中小快选圆点之后：蓝轨滑块 + 右侧等宽数值读数）
+    /// 绘制二级样式栏内的连续大小进度条（紧随大中小快选圆点之后：绿色滑块 + 右侧等宽数值读数）
     static func drawSubbarSizeSlider(
         ctx: CGContext,
         boundsH: CGFloat,
@@ -451,7 +427,7 @@ extension ToolbarView {
                     fmt.badgeTitle,
                     in: r,
                     font: .monospacedDigitSystemFont(ofSize: 12, weight: .semibold),
-                    color: active ? Self.accentBlue : MSnipUITheme.inkSecondary,
+                    color: active ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary,
                     align: .center
                 )
             }, action: .selectRecordingFormat(fmt)))
@@ -461,11 +437,11 @@ extension ToolbarView {
             : L("已关闭：点击开启录屏点击波纹与按键提示")
         list.append(iconAction(
             x: &x, y: y, h: h, symbol: "cursorarrow.click.2", tip: hudTip, enabled: true,
-            active: recordingHUDEnabled, tint: recordingHUDEnabled ? Self.accentBlue : Self.inkDark, action: .toggleRecordingHUD
+            active: recordingHUDEnabled, tint: recordingHUDEnabled ? MSnipUITheme.accent : MSnipUITheme.toolbarInk, action: .toggleRecordingHUD
         ))
         x = appendDivider(at: x, into: &list)
-        list.append(iconAction(x: &x, y: y, h: h, symbol: "camera.viewfinder", tip: L("切回截图工具栏 (%@)", keyUpper(.record)), enabled: true, tint: Self.inkDark, action: .exitRecordingMode))
-        list.append(iconAction(x: &x, y: y, h: h, symbol: "xmark", tip: L("直接退出录屏 (%@)", keyUpper(.cancel)), enabled: true, tint: MSnipUITheme.inkSecondary, action: .cancel))
+        list.append(iconAction(x: &x, y: y, h: h, symbol: "camera.viewfinder", tip: L("切回截图工具栏 (%@)", keyUpper(.record)), enabled: true, tint: MSnipUITheme.toolbarInk, action: .exitRecordingMode))
+        list.append(iconAction(x: &x, y: y, h: h, symbol: "xmark", tip: L("直接退出录屏 (%@)", keyUpper(.cancel)), enabled: true, tint: MSnipUITheme.danger, action: .cancel))
         let font = NSFont.systemFont(ofSize: 12, weight: .semibold)
         let label = L("开始录制")
         let tw = GeekTheme.measureTextWidth(label, font: font)
@@ -473,7 +449,7 @@ extension ToolbarView {
         let recRect = CGRect(x: x + 2, y: y, width: recW, height: h)
         x += 2 + recW
         list.append(HitItem(rect: recRect, tooltip: L("开始录制当前选区 (↩ / 双击选区)"), enabled: true, draw: { ctx, r, hov in
-            MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: r, radius: 5.5, color: MSnipUITheme.danger, hovered: hov)
+            MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: r, recording: true, hovered: hov)
             let sx = GeekTheme.snap(r.midX - (7.0 + 6.0 + tw) * 0.5)
             MSnipUITheme.drawStatusDot(ctx: ctx, center: CGPoint(x: sx + 3.5, y: r.midY), color: .white, halo: false)
             GeekTheme.drawText(label, in: CGRect(x: sx + 13, y: r.minY, width: tw + 2, height: r.height), font: font, color: .white)

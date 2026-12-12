@@ -136,7 +136,7 @@ final class LongShotBorderView: NSView {
             let coral = NSColor(srgbRed: 0.96, green: 0.25, blue: 0.37, alpha: 1.0)
             ctx.saveGState()
             ctx.setShadow(offset: CGSize(width: 0, height: -5), blur: 16, color: NSColor.black.withAlphaComponent(0.32).cgColor)
-            ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.10, blue: 0.15, alpha: 0.90).cgColor)
+            ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
             ctx.fillEllipse(in: badgeRect)
             ctx.restoreGState()
 
@@ -221,7 +221,7 @@ final class LongShotPreviewView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 10)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
 
         (L("长图预览") as NSString).draw(at: CGPoint(x: 10, y: 7), withAttributes: [
             .font: NSFont.systemFont(ofSize: 11.5, weight: .semibold),
@@ -230,7 +230,7 @@ final class LongShotPreviewView: NSView {
         if let p = preview, p.viewLengthPx > 0 {
             let badge = String(format: "%.1f×", Double(p.totalLengthPx) / Double(p.viewLengthPx)) as NSString
             let bAttrs: [NSAttributedString.Key: Any] = [
-                .font: NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .bold), .foregroundColor: MSnipUITheme.success
+                .font: NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .bold), .foregroundColor: MSnipUITheme.successInk
             ]
             let bSz = badge.size(withAttributes: bAttrs)
             badge.draw(at: CGPoint(x: round(bounds.width - bSz.width - 10), y: 7.5), withAttributes: bAttrs)
@@ -314,7 +314,7 @@ final class LongShotPreviewView: NSView {
 
 // MARK: - 长截图底部悬浮控制栏
 
-/// 长截图底部非抢焦悬浮操作栏（清爽浅色磨砂白底风 + 纵横切换/撤回上段/直达标注 + 蓝色主完成胶囊）
+/// 长截图底部非抢焦悬浮操作栏（纵横切换 / 撤回上段 / 直达标注 / 完成）
 final class LongShotControlBarView: NSView {
     enum Action {
         case toggleAutoScroll
@@ -413,7 +413,7 @@ final class LongShotControlBarView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         rebuildSlots()
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 9.5)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
         for (i, s) in slots.enumerated() {
             s.render(ctx, s.rect, hoveredIdx == i)
         }
@@ -434,7 +434,7 @@ final class LongShotControlBarView: NSView {
             render: { ctx, r, hov in
                 ToolbarView.drawButtonBg(ctx: ctx, rect: r, active: running, hovered: hov)
                 let sym = running ? "pause.fill" : "play.fill"
-                let fg = running ? MSnipUITheme.accent : MSnipUITheme.inkPrimary
+                let fg = running ? MSnipUITheme.accentHover : MSnipUITheme.inkPrimary
                 let font = NSFont.systemFont(ofSize: 12, weight: .semibold)
                 let label = running ? L("停止滚动") : L("自动滚动")
                 let symW = GeekTheme.symbolEntry(sym, pointSize: 11.0, weight: .semibold)?.pointSize.width ?? 10
@@ -471,15 +471,15 @@ final class LongShotControlBarView: NSView {
 
         let okRect = CGRect(x: x + 2, y: y, width: 76, height: h)
         list.append(ButtonSlot(rect: okRect, tip: L("完成并复制长图到剪贴板 (⌘↩ / ↩)"), action: .finishCopy) { ctx, r, hov in
-            MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: r, radius: 6.5, hovered: hov)
+            MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: r, hovered: hov)
             let font = NSFont.systemFont(ofSize: 12, weight: .semibold)
             let txt = L("完成")
             let symW = GeekTheme.symbolEntry("checkmark", pointSize: 11.5, weight: .bold)?.pointSize.width ?? 11
             let textW = GeekTheme.measureTextWidth(txt, font: font)
             let gap: CGFloat = 5.0
             let sx = GeekTheme.snap(r.midX - (symW + gap + textW) * 0.5)
-            GeekTheme.drawSymbol("checkmark", pointSize: 11.5, weight: .bold, in: CGRect(x: sx, y: r.minY, width: symW, height: r.height), alpha: 1.0, tint: .white)
-            GeekTheme.drawText(txt, in: CGRect(x: sx + symW + gap, y: r.minY, width: textW + 2, height: r.height), font: font, color: .white)
+            GeekTheme.drawSymbol("checkmark", pointSize: 11.5, weight: .bold, in: CGRect(x: sx, y: r.minY, width: symW, height: r.height), alpha: 1.0, tint: MSnipUITheme.primaryInk)
+            GeekTheme.drawText(txt, in: CGRect(x: sx + symW + gap, y: r.minY, width: textW + 2, height: r.height), font: font, color: MSnipUITheme.primaryInk)
         })
         slots = list
     }

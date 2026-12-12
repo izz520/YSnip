@@ -2,28 +2,9 @@ import AppKit
 import Foundation
 import MSnipCore
 
-/// OCR 与 LaTeX 双栏窗口自适应深浅色调色板（浅色 Daylight Porcelain / 深色 Carbon Dark）
-enum ResultTheme {
-    private static func dynamic(light: NSColor, dark: NSColor) -> NSColor {
-        NSColor(name: nil) { app in
-            app.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
-        }
-    }
+typealias ResultTheme = MSnipUITheme
 
-    static let canvasBg       = dynamic(light: MSnipUITheme.canvasBg, dark: NSColor(srgbRed: 0.075, green: 0.086, blue: 0.106, alpha: 1.0))
-    static let sidebarBg      = dynamic(light: MSnipUITheme.sidebarBg, dark: NSColor(srgbRed: 0.125, green: 0.145, blue: 0.180, alpha: 1.0))
-    static let cardSolid      = dynamic(light: MSnipUITheme.cardSolid, dark: NSColor(srgbRed: 0.106, green: 0.122, blue: 0.153, alpha: 1.0))
-    static let subtleFill     = dynamic(light: MSnipUITheme.subtleFill, dark: NSColor(srgbRed: 0.137, green: 0.157, blue: 0.196, alpha: 1.0))
-    static let transWellFill  = dynamic(light: MSnipUITheme.transWellFill, dark: NSColor(srgbRed: 0.094, green: 0.125, blue: 0.180, alpha: 1.0))
-    static let activeSoftFill = dynamic(light: MSnipUITheme.activeSoftFill, dark: NSColor(srgbRed: 0.140, green: 0.480, blue: 0.980, alpha: 0.22))
-    static let borderHairline = dynamic(light: MSnipUITheme.borderHairline, dark: NSColor.white.withAlphaComponent(0.09))
-    static let borderStrong   = dynamic(light: MSnipUITheme.borderStrong, dark: NSColor.white.withAlphaComponent(0.16))
-    static let inkPrimary     = dynamic(light: MSnipUITheme.inkPrimary, dark: NSColor(srgbRed: 0.933, green: 0.949, blue: 0.973, alpha: 1.0))
-    static let inkSecondary   = dynamic(light: MSnipUITheme.inkSecondary, dark: NSColor(srgbRed: 0.650, green: 0.695, blue: 0.765, alpha: 1.0))
-    static let inkMuted       = dynamic(light: MSnipUITheme.inkMuted, dark: NSColor(srgbRed: 0.490, green: 0.540, blue: 0.615, alpha: 1.0))
-    static let inkTrans       = dynamic(light: MSnipUITheme.inkTrans, dark: NSColor(srgbRed: 0.815, green: 0.895, blue: 1.000, alpha: 1.0))
-    static let accent         = dynamic(light: MSnipUITheme.accent, dark: NSColor(srgbRed: 0.290, green: 0.610, blue: 1.000, alpha: 1.0))
-
+extension MSnipUITheme {
     static func cgColor(_ color: NSColor, dark: Bool) -> CGColor {
         let app = NSAppearance(named: dark ? .darkAqua : .aqua) ?? NSAppearance.currentDrawing()
         var resolved: CGColor = color.cgColor

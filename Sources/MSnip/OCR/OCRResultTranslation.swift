@@ -36,7 +36,7 @@ extension OCRResultController {
             ToastHUD.show(message: message)
             closeWindow()
         } else {
-            setStatusBadge(message, color: MSnipUITheme.success)
+            setStatusBadge(message, color: MSnipUITheme.successInk)
             relayoutContent()
         }
     }
@@ -126,9 +126,9 @@ extension OCRResultController {
         textView.string = shown
         if !isTranslationActive {
             if alreadyCopied {
-                setStatusBadge(L("✓ %@ · %@ms · 已复制", out.providerName, out.elapsedMs), color: MSnipUITheme.success)
+                setStatusBadge(L("✓ %@ · %@ms · 已复制", out.providerName, out.elapsedMs), color: MSnipUITheme.successInk)
             } else {
-                setStatusBadge("✓ \(out.providerName) · \(out.elapsedMs)ms", color: MSnipUITheme.success)
+                setStatusBadge("✓ \(out.providerName) · \(out.elapsedMs)ms", color: MSnipUITheme.successInk)
             }
         }
         updateStatsLabel(); relayoutContent()
@@ -142,7 +142,7 @@ extension OCRResultController {
             let ocrCfg = OCRRecognitionConfig.load()
             let activeID = TranslationService.shared.settings.activeProfileID
             let profiles = VisionLLMOCRService.availableVisionLLMProfiles()
-            setStatusBadge(L("正在用「%@」识别…", engine.shortName), color: MSnipUITheme.accent)
+            setStatusBadge(L("正在用「%@」识别…", engine.shortName), color: MSnipUITheme.inkSecondary)
             tableCopyButton?.isHidden = true; relayoutContent()
             // 仅挂载左图 Live Text + 轻量二维码扫描，绝不冗余跑整套离线 OCR
             attachLiveTextAndBarcodes(for: image, token: token)
@@ -228,7 +228,7 @@ extension OCRResultController {
         card.addSubview(div)
         self.transDivider = div
 
-        let hdr = ResultWindowChrome.makeLabel(L("译文"), size: 11, weight: .semibold, color: ResultTheme.accent)
+        let hdr = ResultWindowChrome.makeLabel(L("译文"), size: 11, weight: .semibold, color: MSnipUITheme.inkSecondary)
         card.addSubview(hdr)
         self.transHeaderLabel = hdr
 
@@ -452,7 +452,7 @@ extension OCRResultController {
         lastTranslationFailed = false
         lastTranslatedSignature = nil
         transTextView.string = L("正在翻译…")
-        setStatusBadge(L("正在请求翻译…"), color: MSnipUITheme.accent)
+        setStatusBadge(L("正在请求翻译…"), color: MSnipUITheme.inkSecondary)
         relayoutContent()
 
         let hostWin = self.window; let engID = self.selectedEngineID; let srcLang = self.selectedSourceLang; let lang = self.selectedTargetLang
@@ -472,7 +472,7 @@ extension OCRResultController {
                 self.lastTranslatedSignature = requestSig
                 self.transTextView.string = res.translatedText
                 let fbNote = res.usedFallback ? L(" (备选)") : ""
-                self.setStatusBadge("✓ \(res.providerName)\(fbNote) · \(res.elapsedMs)ms", color: MSnipUITheme.success)
+                self.setStatusBadge("✓ \(res.providerName)\(fbNote) · \(res.elapsedMs)ms", color: MSnipUITheme.successInk)
                 self.relayoutContent()
             } catch {
                 guard !Task.isCancelled, self.translationToken == tToken else { return }
@@ -510,10 +510,10 @@ extension OCRResultController {
             enginePill.items = [L("Apple 离线翻译"), "DeepSeek Chat"]
             enginePill.selectedIndex = 0
             transTextView.string = "适用于 macOS 的轻量纯原生截图、离线识字与翻译工具。\n支持离线 Vision 识字、LaTeX 公式识别与双栏流式翻译对照。"
-            setStatusBadge("✓ \(L("Apple 离线翻译")) · 48ms", color: MSnipUITheme.success)
+            setStatusBadge("✓ \(L("Apple 离线翻译")) · 48ms", color: MSnipUITheme.successInk)
         } else {
             transTextView.string = ""
-            setStatusBadge(L("✓ 识别完成 · %@ 字", textView.string.count), color: MSnipUITheme.success)
+            setStatusBadge(L("✓ 识别完成 · %@ 字", textView.string.count), color: MSnipUITheme.successInk)
         }
         updateStatsLabel()
         relayoutContent()
@@ -633,7 +633,7 @@ final class OCRPillButton: NSView {
         let fg: NSColor
         if isPrimaryAccent {
             MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: r, radius: cornerR, hovered: hovered)
-            fg = .white
+            fg = MSnipUITheme.primaryInk
         } else if isToggledOn {
             ctx.setFillColor(ResultTheme.activeSoftFill.cgColor)
             ctx.addPath(path)
@@ -642,7 +642,7 @@ final class OCRPillButton: NSView {
             ctx.setLineWidth(1.0)
             ctx.addPath(path)
             ctx.strokePath()
-            fg = ResultTheme.accent
+            fg = MSnipUITheme.accentHover
         } else {
             ctx.setFillColor((hovered ? ResultTheme.subtleFill : ResultTheme.cardSolid).cgColor)
             ctx.addPath(path)

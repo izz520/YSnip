@@ -301,7 +301,7 @@ extension OverlayView {
 
     func drawSelectionChrome(ctx: CGContext, sel: CGRect, cornerRadius: CGFloat) {
         ctx.saveGState()
-        let borderCol = isRecordingMode ? MSnipUITheme.danger : NSColor(srgbRed: 0.16, green: 0.58, blue: 1.0, alpha: 1.0)
+        let borderCol = isRecordingMode ? MSnipUITheme.danger : MSnipUITheme.accent
         ctx.setStrokeColor(borderCol.cgColor)
         ctx.setLineWidth(2.0)
         if cornerRadius > 0.5 {
@@ -311,12 +311,16 @@ extension OverlayView {
             ctx.stroke(sel)
         }
 
+        var activeHandle: ResizeHandle?
+        if case .resizingSelection(let handle, _, _) = dragOp { activeHandle = handle }
+
         for handle in ResizeHandle.allCases {
             let p = handle.point(in: sel, cornerRadius: cornerRadius)
             let hr = CGRect(x: p.x - 4.75, y: p.y - 4.75, width: 9.5, height: 9.5)
-            ctx.setFillColor(borderCol.cgColor)
+            let filled = isRecordingMode || activeHandle == handle
+            ctx.setFillColor((filled ? borderCol : NSColor.white).cgColor)
             ctx.fillEllipse(in: hr)
-            ctx.setStrokeColor(NSColor.white.cgColor)
+            ctx.setStrokeColor((filled ? NSColor.white : borderCol).cgColor)
             ctx.setLineWidth(2.0)
             ctx.strokeEllipse(in: hr)
         }
@@ -361,7 +365,7 @@ final class OverlaySaveMenuView: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: Self.menuWidth, height: 180))
         wantsLayer = true
         layer?.masksToBounds = false
-        layer?.shadowColor = NSColor(srgbRed: 0.04, green: 0.08, blue: 0.16, alpha: 1.0).cgColor
+        layer?.shadowColor = NSColor.black.cgColor
         layer?.shadowOpacity = 0.22
         layer?.shadowRadius = 12
         layer?.shadowOffset = CGSize(width: 0, height: 4)
@@ -461,7 +465,7 @@ final class OverlaySaveMenuView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 9.5)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
 
         ctx.saveGState()
         ctx.setFillColor(MSnipUITheme.borderHairline.cgColor)
@@ -485,7 +489,7 @@ final class OverlaySaveMenuView: NSView {
                     height: row.rect.height
                 ),
                 font: .systemFont(ofSize: 12.0, weight: hov ? .semibold : .medium),
-                color: hov ? MSnipUITheme.accent : MSnipUITheme.inkPrimary
+                color: MSnipUITheme.inkPrimary
             )
         }
     }
@@ -562,17 +566,17 @@ final class OverlayHudPillView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard !currentPrimary.isEmpty, let ctx = NSGraphicsContext.current?.cgContext else { return }
         let pill = CGPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 5.5, cornerHeight: 5.5, transform: nil)
-        ctx.setFillColor(MSnipUITheme.cardBg.withAlphaComponent(0.95).cgColor)
+        ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
         ctx.addPath(pill); ctx.fillPath()
         ctx.setStrokeColor(MSnipUITheme.borderStrong.cgColor)
         ctx.setLineWidth(1.0)
         ctx.addPath(pill); ctx.strokePath()
         let x: CGFloat = 7
         GeekTheme.drawText(currentPrimary, in: CGRect(x: x, y: 0, width: primaryW + 1, height: bounds.height),
-                           font: Self.primaryFont, color: MSnipUITheme.inkPrimary, align: .left)
+                           font: Self.primaryFont, color: MSnipUITheme.hudInk, align: .left)
         if !currentDetail.isEmpty {
             GeekTheme.drawText(currentDetail, in: CGRect(x: x + primaryW + 5, y: 0, width: detailW + 1, height: bounds.height),
-                               font: Self.detailFont, color: MSnipUITheme.inkSecondary, align: .left)
+                               font: Self.detailFont, color: MSnipUITheme.hudInk, align: .left)
         }
     }
 }

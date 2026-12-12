@@ -84,7 +84,7 @@ final class RegionRecordingSession {
         controlBar.interactionHUDEnabled = interactionHUD
         overlayCompositor.isEnabled = interactionHUD
         overlayCompositor.setLogicalSize(selectionLocalTopLeft.size)
-        borderView.statusStyle = .ready
+        borderView.statusStyle = .recording
         borderView.statusText = L("选区录屏就绪 · 选择 GIF/MP4 后点击开始录制")
 
         let screenRect = Self.toAppKitScreenRect(localTopLeft: selectionLocalTopLeft, on: screen)

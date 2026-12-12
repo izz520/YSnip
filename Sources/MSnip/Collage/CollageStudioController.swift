@@ -160,7 +160,7 @@ final class CollageStudioController: NSObject, NSWindowDelegate, NSTextFieldDele
         let root = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: 920, height: 600), fill: GeekTheme.windowBg)
         let tBar = GeekSurfaceView(frame: .zero, fill: GeekTheme.barBg); root.addSubview(tBar)
         let tDiv = GeekSurfaceView(frame: .zero, fill: GeekTheme.divider); root.addSubview(tDiv)
-        let tLbl = NSTextField(labelWithString: L("拼图")); tLbl.font = .systemFont(ofSize: 12.5, weight: .semibold); tBar.addSubview(tLbl)
+        let tLbl = NSTextField(labelWithString: L("拼图")); tLbl.font = .systemFont(ofSize: 12.5, weight: .medium); tBar.addSubview(tLbl)
         let mPill = CollageMetaPillView(frame: .zero); tBar.addSubview(mPill)
         tBar.addSubview(inlineEditor.topControlsView)
 
@@ -197,7 +197,7 @@ final class CollageStudioController: NSObject, NSWindowDelegate, NSTextFieldDele
         iScroll.hasVerticalScroller = true; iScroll.autohidesScrollers = true; iScroll.scrollerStyle = .overlay
         let iBody = GeekFlippedView(frame: .zero); iScroll.documentView = iBody; iCard.addSubview(iScroll)
         func addSection(_ text: String) -> NSTextField {
-            let l = NSTextField(labelWithString: text); l.font = .systemFont(ofSize: 11.5, weight: .semibold); iBody.addSubview(l); return l
+            let l = NSTextField(labelWithString: text); l.font = .systemFont(ofSize: 11.5, weight: .medium); iBody.addSubview(l); return l
         }
         func addSeg(_ items: [String], symbols: [String]? = nil, sel: Int = 0, tip: String? = nil, onSelect: @escaping (Int) -> Void) -> GeekSegmentControl {
             let s = GeekSegmentControl(items: items, symbols: symbols, selectedIndex: sel)

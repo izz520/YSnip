@@ -208,12 +208,11 @@ private final class CollageEditorBackdropWellView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let isDark = GeekTheme.isDark
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
-        let p = CGPath(roundedRect: r, cornerWidth: 11.5, cornerHeight: 11.5, transform: nil)
+        let p = CGPath(roundedRect: r, cornerWidth: 14, cornerHeight: 14, transform: nil)
         ctx.saveGState()
-        let bg = isDark ? NSColor(srgbRed: 0.088, green: 0.098, blue: 0.120, alpha: 1) : NSColor(srgbRed: 0.925, green: 0.936, blue: 0.956, alpha: 1)
-        ctx.setFillColor(bg.cgColor); ctx.addPath(p); ctx.fillPath()
+        ctx.setFillColor(GeekTheme.inputBg.cgColor); ctx.addPath(p); ctx.fillPath()
         ctx.addPath(p); ctx.clip()
-        ctx.setFillColor((isDark ? NSColor(white: 1, alpha: 0.055) : NSColor(srgbRed: 0.1, green: 0.16, blue: 0.28, alpha: 0.065)).cgColor)
+        ctx.setFillColor(GeekTheme.divider.cgColor)
         var gy: CGFloat = 12
         while gy < bounds.height - 6 {
             var gx: CGFloat = 12

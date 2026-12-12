@@ -675,7 +675,7 @@ final class RecordingAnnotationBarView: NSView {
             : L("常驻模式：新画的标记持续保留，直到撤销或清屏（按 F 开启激光渐隐）")
         list.append(HitSlot(rect: fadeRect, tip: fadeTip, enabled: true, action: .toggleAutoFade) { ctx, r, hov in
             ToolbarView.drawButtonBg(ctx: ctx, rect: r, active: fadeOn, hovered: hov)
-            let fg: NSColor = fadeOn ? MSnipUITheme.accent : MSnipUITheme.inkSecondary
+            let fg: NSColor = fadeOn ? MSnipUITheme.inkPrimary : MSnipUITheme.inkSecondary
             let sx = GeekTheme.snap(r.midX - (fadeSymW + 4.5 + fadeTextW) * 0.5)
             GeekTheme.drawSymbol("sparkles", pointSize: 11.5, weight: .semibold, in: CGRect(x: sx, y: r.minY, width: fadeSymW, height: r.height), alpha: 0.96, tint: fg)
             GeekTheme.drawText(fadeLabel, in: CGRect(x: sx + fadeSymW + 4.5, y: r.minY, width: fadeTextW + 2, height: r.height), font: fadeFont, color: fg)
@@ -765,13 +765,7 @@ final class RecordingAnnotationBarView: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let pad = Self.shadowPad
         let barRect = bounds.insetBy(dx: pad, dy: pad)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -4), blur: 10, color: NSColor.black.withAlphaComponent(0.18).cgColor)
-        ctx.setFillColor(MSnipUITheme.cardBg.cgColor)
-        ctx.addPath(CGPath(roundedRect: barRect, cornerWidth: 11.0, cornerHeight: 11.0, transform: nil))
-        ctx.fillPath()
-        ctx.restoreGState()
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: barRect, radius: 11.0)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: barRect)
 
         ctx.saveGState()
         ctx.setFillColor(MSnipUITheme.borderHairline.cgColor)

@@ -74,7 +74,7 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
         let vc = NSViewController()
         let root = PickerRootView(frame: NSRect(x: 0, y: 0, width: W, height: H))
         root.wantsLayer = true
-        root.layer?.backgroundColor = ResultTheme.cgColor(dark ? GeekTheme.cardBg : MSnipUITheme.cardSolid, dark: dark)
+        root.layer?.backgroundColor = ResultTheme.cgColor(MSnipUITheme.menuBg, dark: dark)
         vc.view = root
         popover.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         popover.contentSize = NSSize(width: W, height: H)
@@ -326,13 +326,11 @@ private final class LangRowView: NSView {
         let r = bounds.insetBy(dx: 6, dy: 1.5)
         if selected || hovered || highlightAccent {
             let p = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
-            let fill: NSColor = selected
-                ? (dark ? GeekTheme.accentSoft : MSnipUITheme.activeSoftFill)
-                : (hovered ? (dark ? GeekTheme.controlHover : MSnipUITheme.hoverFill) : (dark ? NSColor(white: 1, alpha: 0.03) : MSnipUITheme.subtleFill))
-            ctx.setFillColor(fill.cgColor); ctx.addPath(p); ctx.fillPath()
+            ctx.setFillColor(MSnipUITheme.menuSelection.cgColor)
+            ctx.addPath(p); ctx.fillPath()
         }
-        let accent = dark ? GeekTheme.accent : MSnipUITheme.accent
-        let fg = (selected || highlightAccent) ? accent : (dark ? GeekTheme.inkPrimary : MSnipUITheme.inkPrimary)
+        let accent = MSnipUITheme.accent
+        let fg = MSnipUITheme.inkPrimary
         if selected {
             GeekTheme.drawSymbol("checkmark", pointSize: 11.5, weight: .bold, in: CGRect(x: 14, y: 0, width: 14, height: bounds.height), alpha: 1.0, tint: accent)
         } else if highlightAccent {

@@ -375,9 +375,7 @@ private final class ToastCardView: NSView {
         self.onClose = onClose
         self.onHoverChanged = onHoverChanged
         self.statusSymbol = isProgressMode ? "arrow.down" : (isWarn ? "exclamationmark" : (isOK ? "checkmark" : "info"))
-        self.badgeColor = isWarn
-            ? NSColor(srgbRed: 0.95, green: 0.55, blue: 0.08, alpha: 1.0)
-            : (isOK ? NSColor(srgbRed: 0.06, green: 0.68, blue: 0.44, alpha: 1.0) : MSnipUITheme.accent)
+        self.badgeColor = isWarn ? MSnipUITheme.warning : (isOK ? MSnipUITheme.success : MSnipUITheme.inkSecondary)
 
         let interactive = (actionTitle != nil)
         let hasSub = !(self.subtitle ?? "").isEmpty
@@ -522,21 +520,16 @@ private final class ToastCardView: NSView {
         let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         let radius: CGFloat = compact ? cardRect.height * 0.5 : (hasAction ? 15.5 : 12.0)
         let cardPath = CGPath(roundedRect: cardRect, cornerWidth: radius, cornerHeight: radius, transform: nil)
-        let cardFill = isDark ? NSColor(srgbRed: 0.118, green: 0.130, blue: 0.158, alpha: 0.97) : NSColor.white
-        let borderColor = isDark ? NSColor.white.withAlphaComponent(0.14) : NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.16)
-        let titleColor = isDark ? NSColor(srgbRed: 0.94, green: 0.96, blue: 0.98, alpha: 1.0) : MSnipUITheme.inkPrimary
-        let subColor = isDark ? NSColor(srgbRed: 0.65, green: 0.70, blue: 0.77, alpha: 1.0) : MSnipUITheme.inkSecondary
+        let cardFill = MSnipUITheme.cardBg
+        let borderColor = MSnipUITheme.borderStrong
+        let titleColor = MSnipUITheme.inkPrimary
+        let subColor = MSnipUITheme.inkSecondary
         progressClipLayer?.frame = cardRect
         progressTrackLayer?.backgroundColor = MSnipUITheme.accent.withAlphaComponent(0.16).cgColor
         progressBarLayer?.backgroundColor = MSnipUITheme.accent.withAlphaComponent(isProgressMode ? 0.90 : 0.32).cgColor
 
-        // 1) 自适应深浅色投影与立体卡片面
+        // 1) 卡片底色与描边
         ctx.saveGState()
-        ctx.setShadow(
-            offset: CGSize(width: 0, height: -7),
-            blur: 22,
-            color: NSColor(srgbRed: 0.02, green: 0.04, blue: 0.10, alpha: isDark ? 0.52 : 0.28).cgColor
-        )
         ctx.setFillColor(cardFill.cgColor)
         ctx.addPath(cardPath); ctx.fillPath()
         ctx.restoreGState()
@@ -584,12 +577,12 @@ private final class ToastCardView: NSView {
 
         // 4) 右侧醒目圆角主按钮 + 轻量关闭钮
         if let act = actionTitle {
-            MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: actionBtnRect, radius: compact ? actionBtnRect.height * 0.5 : 8.5, hovered: hoveredAction)
+            MSnipUITheme.drawPrimaryCTA(ctx: ctx, rect: actionBtnRect, radius: compact ? actionBtnRect.height * 0.5 : 8, hovered: hoveredAction)
             GeekTheme.drawText(
                 act,
                 in: actionBtnRect.insetBy(dx: compact ? 4 : 6, dy: 0),
                 font: .systemFont(ofSize: compact ? 10.5 : 12.5, weight: .semibold),
-                color: .white,
+                color: MSnipUITheme.primaryInk,
                 align: .center
             )
             if hoveredClose {

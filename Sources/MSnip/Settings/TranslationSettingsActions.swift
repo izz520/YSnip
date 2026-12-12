@@ -98,7 +98,7 @@ extension TranslationSettingsWindow {
         persistDraft()
         tableView.reloadData()
         tableView.selectRowIndexes(IndexSet(integer: selectedIndex), byExtendingSelection: false)
-        testStatusLabel.setTextWithTooltip(L("✓ 已粘贴密钥 · 点左侧「%@」验证", testBtn.title), color: GeekTheme.emerald)
+        testStatusLabel.setTextWithTooltip(L("✓ 已粘贴密钥 · 点左侧「%@」验证", testBtn.title), color: GeekTheme.emeraldInk)
     }
 
     func onOpenConsoleURLClicked() {
@@ -278,7 +278,7 @@ extension TranslationSettingsWindow {
         persistDraft(); refreshTopBarPopups()
         tableView.reloadData(); tableView.selectRowIndexes(IndexSet(integer: selectedIndex), byExtendingSelection: false)
         loadSelectedProfileIntoForm()
-        testStatusLabel.setTextWithTooltip(L("✓ 已设为当前翻译引擎"), color: GeekTheme.emerald)
+        testStatusLabel.setTextWithTooltip(L("✓ 已设为当前翻译引擎"), color: GeekTheme.emeraldInk)
     }
 
     func onTestClicked() {
@@ -298,9 +298,9 @@ extension TranslationSettingsWindow {
                 if self.draft.activeProfileID != prof.id {
                     self.draft.activeProfileID = prof.id
                     self.persistDraft(); self.refreshTopBarPopups(); self.loadSelectedProfileIntoForm()
-                    self.testStatusLabel.setTextWithTooltip(L("%@ · 已启用", res.message), color: GeekTheme.emerald)
+                    self.testStatusLabel.setTextWithTooltip(L("%@ · 已启用", res.message), color: GeekTheme.emeraldInk)
                 } else {
-                    self.persistDraft(); self.testStatusLabel.setTextWithTooltip(res.message, color: GeekTheme.emerald)
+                    self.persistDraft(); self.testStatusLabel.setTextWithTooltip(res.message, color: GeekTheme.emeraldInk)
                 }
             } else {
                 self.testStatusLabel.setTextWithTooltip(res.message, color: GeekTheme.amber)
@@ -332,7 +332,7 @@ extension TranslationSettingsWindow {
                 self.draft.profiles[self.selectedIndex].rememberFetchedModels(models)
                 self.persistDraft()
                 self.syncCachedModelButton(for: self.draft.profiles[self.selectedIndex])
-                self.testStatusLabel.setTextWithTooltip(L("✓ 已拉取 %@ 个可用模型，请选择", models.count), color: GeekTheme.emerald)
+                self.testStatusLabel.setTextWithTooltip(L("✓ 已拉取 %@ 个可用模型，请选择", models.count), color: GeekTheme.emeraldInk)
                 self.presentFetchedModelsMenu(models, currentModel: prof.model)
             } catch {
                 guard !Task.isCancelled, self.draft.profiles.indices.contains(self.selectedIndex),
@@ -387,7 +387,7 @@ extension TranslationSettingsWindow {
         modelField.stringValue = modelID
         commitCurrentFormEdits()
         persistDraft()
-        testStatusLabel.setTextWithTooltip(L("✓ 已选择模型：%@", modelID), color: GeekTheme.emerald)
+        testStatusLabel.setTextWithTooltip(L("✓ 已选择模型：%@", modelID), color: GeekTheme.emeraldInk)
     }
 
     func popAddProviderMenu() {

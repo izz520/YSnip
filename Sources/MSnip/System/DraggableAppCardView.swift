@@ -3,7 +3,7 @@ import QuartzCore
 import Foundation
 import MSnipCore
 
-/// ChatGPT 风格的悬浮蓝白贴纸上指箭头（GPU CoreAnimation 轻柔上弹拉伸，待机 0% CPU）
+/// ChatGPT 风格的悬浮贴纸上指箭头（GPU CoreAnimation 轻柔上弹拉伸，待机 0% CPU）
 final class HintArrowView: NSView {
     private let glyphView = ArrowGlyphView()
 
@@ -91,22 +91,14 @@ private final class ArrowGlyphView: NSView {
         ctx.beginTransparencyLayer(auxiliaryInfo: nil)
 
         ctx.addPath(path)
-        ctx.setStrokeColor(NSColor.white.cgColor)
+        ctx.setStrokeColor(GeekTheme.primaryInk.cgColor)
         ctx.setLineWidth(5.6)
         ctx.setLineJoin(.round)
         ctx.strokePath()
 
-        ctx.saveGState()
         ctx.addPath(path)
-        ctx.clip()
-        let colors = [
-            NSColor(srgbRed: 0.14, green: 0.58, blue: 1.0, alpha: 1.0).cgColor,
-            NSColor(srgbRed: 0.0, green: 0.44, blue: 0.96, alpha: 1.0).cgColor
-        ] as CFArray
-        if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0.0, 1.0]) {
-            ctx.drawLinearGradient(grad, start: CGPoint(x: cx, y: tipY), end: CGPoint(x: cx, y: bottomY), options: [])
-        }
-        ctx.restoreGState()
+        ctx.setFillColor(GeekTheme.primary.cgColor)
+        ctx.fillPath()
         ctx.endTransparencyLayer()
         ctx.restoreGState()
     }
@@ -214,18 +206,10 @@ final class DraggableAppRowView: NSView, NSDraggingSource {
             return
         }
 
-        if isDark {
-            NSColor.white.withAlphaComponent(isHovered ? 0.12 : 0.08).setFill()
-        } else {
-            NSColor.white.withAlphaComponent(isHovered ? 1.0 : 0.90).setFill()
-        }
+        (isHovered ? GeekTheme.controlHover : GeekTheme.controlBg).setFill()
         path.fill()
 
-        let stroke: NSColor = isHovered
-            ? NSColor.controlAccentColor.withAlphaComponent(0.70)
-            : (isDark
-                ? NSColor.white.withAlphaComponent(0.13)
-                : NSColor(srgbRed: 0.86, green: 0.855, blue: 0.88, alpha: 1.0))
+        let stroke = isHovered ? GeekTheme.accent : GeekTheme.borderStrong
         stroke.setStroke()
         path.lineWidth = 1.0
         path.stroke()
@@ -243,7 +227,7 @@ final class DraggableAppRowView: NSView, NSDraggingSource {
         name.draw(at: NSPoint(x: iconRect.maxX + 10, y: round((bounds.height - nSz.height) * 0.5)), withAttributes: nameAttrs)
 
         let hint = L("按住拖入上方") as NSString
-        let hintColor = isHovered ? NSColor.controlAccentColor : NSColor.secondaryLabelColor
+        let hintColor = isHovered ? GeekTheme.inkPrimary : GeekTheme.inkSecondary
         let hintAttrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 11.5, weight: .medium),
             .foregroundColor: hintColor
@@ -269,9 +253,9 @@ final class DraggableAppRowView: NSView, NSDraggingSource {
         img.lockFocus()
         let r = NSRect(origin: .zero, size: size).insetBy(dx: 1, dy: 1)
         let p = NSBezierPath(roundedRect: r, xRadius: 8, yRadius: 8)
-        (isDark ? NSColor(srgbRed: 0.20, green: 0.21, blue: 0.24, alpha: 0.96) : NSColor(white: 1.0, alpha: 0.97)).setFill()
+        GeekTheme.cardBg.setFill()
         p.fill()
-        NSColor.controlAccentColor.withAlphaComponent(0.85).setStroke()
+        GeekTheme.accent.withAlphaComponent(0.85).setStroke()
         p.lineWidth = 1.2
         p.stroke()
 

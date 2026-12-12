@@ -571,7 +571,7 @@ final class PinHoverBarView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
-        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds, radius: 8.0)
+        MSnipUITheme.drawPorcelainBar(ctx: ctx, bounds: bounds)
         ctx.setFillColor(MSnipUITheme.borderHairline.cgColor)
         ctx.fill(CGRect(x: 32.5, y: 5, width: 1, height: bounds.height - 10))
 
@@ -586,7 +586,7 @@ final class PinHoverBarView: NSView {
 // MARK: - 贴图边缘光晕与阴影容器
 
 /// 贴图窗口外发光柔和容器：
-/// - 静置态呈现淡淡发光白边（兼顾浅色壁纸环境分离），鼠标悬浮/选中/标注时平滑点亮柔和蓝色外光晕；
+/// - 静置态呈现淡淡发光白边（兼顾浅色壁纸环境分离），鼠标悬浮/选中/标注时平滑点亮柔和绿色外光晕；
 /// - 采用 even-odd 外环裁切，仅向图像外围渲染光晕，绝不向透明圆角图像内部填底色。
 final class PinGlowContainerView: NSView {
     static let glowPadding: CGFloat = 14.0
@@ -631,7 +631,7 @@ final class PinGlowContainerView: NSView {
         let imgRect = contentHost.frame
         guard imgRect.width >= 4, imgRect.height >= 4 else { return }
 
-        let activeBlue = isHoveredOrFocused || isAnnotating
+        let activeHighlight = isHoveredOrFocused || isAnnotating
         let s = min(1.0, max(0.0, glowStrength))
         let maxR = min(imgRect.width, imgRect.height) * 0.5
         let r: CGFloat = cornerRadiusRatio > 0.005 ? min(maxR * min(1.0, cornerRadiusRatio), maxR) : 0
@@ -660,35 +660,35 @@ final class PinGlowContainerView: NSView {
             ctx.fillPath()
         }
 
-        if !activeBlue && !isGhostMode && s <= 0.005 {
+        if !activeHighlight && !isGhostMode && s <= 0.005 {
             ctx.restoreGState()
             return
         }
 
-        if activeBlue {
+        if activeHighlight {
             let eff = max(0.35, s)
             let outerBlur = 3.5 + 8.5 * eff
             let coreBlur = max(2.0, outerBlur * 0.42)
-            // 1) 宽柔蓝色外光晕
+            // 1) 宽柔绿色外光晕
             ctx.setShadow(
                 offset: .zero,
                 blur: outerBlur,
-                color: NSColor(srgbRed: 0.14, green: 0.50, blue: 1.0, alpha: 0.58 + 0.34 * eff).cgColor
+                color: MSnipUITheme.accent.withAlphaComponent(0.58 + 0.34 * eff).cgColor
             )
-            ctx.setFillColor(NSColor(srgbRed: 0.18, green: 0.54, blue: 1.0, alpha: 1.0).cgColor)
+            ctx.setFillColor(MSnipUITheme.accent.cgColor)
             ctx.addPath(shapePath); ctx.fillPath()
-            // 2) 贴边高亮蓝光核心层
+            // 2) 贴边高亮绿光核心层
             ctx.setShadow(
                 offset: .zero,
                 blur: coreBlur,
-                color: NSColor(srgbRed: 0.28, green: 0.62, blue: 1.0, alpha: 0.78 + 0.18 * eff).cgColor
+                color: MSnipUITheme.accent.withAlphaComponent(0.78 + 0.18 * eff).cgColor
             )
             ctx.addPath(shapePath); ctx.fillPath()
             ctx.restoreGState()
 
-            // 3) 精致 1pt 亮蓝外描边（与圆角同心贴合）
+            // 3) 精致 1pt 亮绿外描边（与圆角同心贴合）
             ctx.saveGState()
-            ctx.setStrokeColor(NSColor(srgbRed: 0.32, green: 0.66, blue: 1.0, alpha: 0.92).cgColor)
+            ctx.setStrokeColor(MSnipUITheme.accent.withAlphaComponent(0.92).cgColor)
             ctx.setLineWidth(1.0)
             ctx.addPath(outerStrokePath(outset: 0.5)); ctx.strokePath()
             ctx.restoreGState()
@@ -700,13 +700,13 @@ final class PinGlowContainerView: NSView {
             ctx.setShadow(
                 offset: .zero,
                 blur: blur,
-                color: NSColor(srgbRed: 0.20, green: 0.54, blue: 1.0, alpha: 0.45).cgColor
+                color: MSnipUITheme.accent.withAlphaComponent(0.45).cgColor
             )
             ctx.setFillColor(NSColor.white.cgColor)
             ctx.addPath(shapePath); ctx.fillPath()
             ctx.restoreGState()
             ctx.saveGState()
-            ctx.setStrokeColor(NSColor(srgbRed: 0.30, green: 0.62, blue: 1.0, alpha: 0.55).cgColor)
+            ctx.setStrokeColor(MSnipUITheme.accent.withAlphaComponent(0.55).cgColor)
             ctx.setLineWidth(1.0)
             ctx.addPath(outerStrokePath(outset: 0.5)); ctx.strokePath()
             ctx.restoreGState()

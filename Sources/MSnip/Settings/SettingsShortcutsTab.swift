@@ -118,8 +118,8 @@ extension TranslationSettingsWindow {
                 hdrBar.addSubview(div)
             }
             let hdr = NSTextField(labelWithString: group.title)
-            hdr.font = .systemFont(ofSize: 11.5, weight: .semibold)
-            hdr.textColor = GeekTheme.accent
+            hdr.font = .systemFont(ofSize: 11.5, weight: .medium)
+            hdr.textColor = GeekTheme.inkPrimary
             GeekTheme.placeCentered(hdr, x: 16, width: 280, centerY: headerH * 0.5 + 1)
             hdrBar.addSubview(hdr)
             listCard.addSubview(hdrBar)
@@ -200,11 +200,11 @@ extension TranslationSettingsWindow {
         if shortcutSubMode == 0 {
             onAppConfigMutated? { $0.clearCustomHotKeys(); $0.hotKeysEnabled = true }
             _ = rescanHotKeyConflicts()
-            hotKeyHintLabel.textColor = GeekTheme.emerald
+            hotKeyHintLabel.textColor = GeekTheme.emeraldInk
             hotKeyHintLabel.stringValue = L("✓ 已恢复为当前预设方案默认热键")
         } else {
             onAppConfigMutated? { $0.resetAllCanvasKeys() }
-            canvasKeyHintLabel.textColor = GeekTheme.emerald
+            canvasKeyHintLabel.textColor = GeekTheme.emeraldInk
             canvasKeyHintLabel.stringValue = L("✓ 已恢复全部截图内按键为默认单键")
         }
         refreshShortcutsPageUI()
@@ -297,7 +297,7 @@ extension TranslationSettingsWindow {
         activeRecordingSlot = slot
         onBeginHotKeyRecording?()
         _ = rescanHotKeyConflicts()
-        hotKeyHintLabel.setTextWithTooltip(L("请按下「%@」快捷键（实时检测系统与应用冲突 · Esc 取消 · ⌫ 停用）", slot.title), color: GeekTheme.accent)
+        hotKeyHintLabel.setTextWithTooltip(L("请按下「%@」快捷键（实时检测系统与应用冲突 · Esc 取消 · ⌫ 停用）", slot.title), color: GeekTheme.inkPrimary)
         refreshShortcutsPageUI()
     }
 
@@ -355,8 +355,8 @@ extension TranslationSettingsWindow {
                 hdrBar.addSubview(div)
             }
             let hdr = NSTextField(labelWithString: group.title)
-            hdr.font = .systemFont(ofSize: 11.5, weight: .semibold)
-            hdr.textColor = GeekTheme.accent
+            hdr.font = .systemFont(ofSize: 11.5, weight: .medium)
+            hdr.textColor = GeekTheme.inkPrimary
             GeekTheme.placeCentered(hdr, x: 16, width: 280, centerY: headerH * 0.5 + 1)
             hdrBar.addSubview(hdr)
             docView.addSubview(hdrBar)
@@ -404,7 +404,7 @@ extension TranslationSettingsWindow {
             onEndHotKeyRecording?()
         }
         activeCanvasRecording = action
-        canvasKeyHintLabel.textColor = GeekTheme.accent
+        canvasKeyHintLabel.textColor = GeekTheme.inkPrimary
         canvasKeyHintLabel.stringValue = L("请直接按下「%@」的单键（无需按 ⌘/⌥ · Esc 取消 · ⌫ 恢复默认 %@）", action.title, action.defaultKey.uppercased())
         refreshShortcutsPageUI()
     }
@@ -470,7 +470,7 @@ extension TranslationSettingsWindow {
         if let warn = conflicts.first {
             hotKeyHintLabel.setTextWithTooltip(L("⚠ 已设为 %@ · %@", combo.displayString, warn.detailMessage), color: GeekTheme.amber)
         } else {
-            hotKeyHintLabel.setTextWithTooltip(L("✓ 「%@」已设为 %@ · 系统与运行中应用均无冲突", slot.title, combo.displayString), color: GeekTheme.emerald)
+            hotKeyHintLabel.setTextWithTooltip(L("✓ 「%@」已设为 %@ · 系统与运行中应用均无冲突", slot.title, combo.displayString), color: GeekTheme.emeraldInk)
         }
         return true
     }
@@ -481,7 +481,7 @@ extension TranslationSettingsWindow {
         if event.keyCode == 51 || event.keyCode == 117 {
             onAppConfigMutated? { $0.resetCanvasKey(for: action) }
             activeCanvasRecording = nil
-            canvasKeyHintLabel.textColor = GeekTheme.emerald
+            canvasKeyHintLabel.textColor = GeekTheme.emeraldInk
             canvasKeyHintLabel.stringValue = L("✓ 「%@」已恢复为默认键 %@", action.title, action.defaultKey.uppercased())
             refreshShortcutsPageUI()
             return true
@@ -503,7 +503,7 @@ extension TranslationSettingsWindow {
         let oldKey = (appConfigProvider?().canvasKey(for: action) ?? action.defaultKey).uppercased()
         onAppConfigMutated? { swapped = $0.setCanvasKey(token, for: action) }
         activeCanvasRecording = nil
-        canvasKeyHintLabel.textColor = GeekTheme.emerald
+        canvasKeyHintLabel.textColor = GeekTheme.emeraldInk
         if let other = swapped {
             canvasKeyHintLabel.stringValue = L("✓ 已设为 %@（原占用项「%@」已自动互换为 %@）", token.uppercased(), other.title, oldKey)
         } else {
@@ -556,7 +556,7 @@ extension TranslationSettingsWindow {
                 guard let self else { return }
                 self.onAppConfigMutated? { c in c.hotKeysEnabled = true; c.setGlobalCombo(combo, for: slot) }
                 _ = self.rescanHotKeyConflicts()
-                self.hotKeyHintLabel.setTextWithTooltip(L("✓ 「%@」已更换为零冲突推荐键 %@", slot.title, combo.displayString), color: GeekTheme.emerald)
+                self.hotKeyHintLabel.setTextWithTooltip(L("✓ 「%@」已更换为零冲突推荐键 %@", slot.title, combo.displayString), color: GeekTheme.emeraldInk)
                 self.refreshShortcutsPageUI()
             },
             onApplyBatchRecommended: { [weak self] pairs in
@@ -566,7 +566,7 @@ extension TranslationSettingsWindow {
                     for (slot, combo) in pairs { c.setGlobalCombo(combo, for: slot) }
                 }
                 _ = self.rescanHotKeyConflicts()
-                self.hotKeyHintLabel.setTextWithTooltip(L("✓ 已一键为 %@ 项动作切换为零冲突组合键", pairs.count), color: GeekTheme.emerald)
+                self.hotKeyHintLabel.setTextWithTooltip(L("✓ 已一键为 %@ 项动作切换为零冲突组合键", pairs.count), color: GeekTheme.emeraldInk)
                 self.refreshShortcutsPageUI()
             },
             onDismissDefault: { [weak self] owner, combo in
@@ -620,7 +620,7 @@ extension TranslationSettingsWindow {
                 let detail = cleared > 0
                     ? L("未触发任何后台应用，已同步消除 %@ 条对应默认参考预警。", cleared)
                     : L("未触发任何后台应用，且与 macOS 系统热键及通用快捷键均无冲突。")
-                let entry = LiveProbeLogEntry(timeText: now, title: L("✓ 实测通过：%@ 可放心使用", combo.displayString), detail: detail, color: GeekTheme.emerald, symbol: "checkmark.shield.fill")
+                let entry = LiveProbeLogEntry(timeText: now, title: L("✓ 实测通过：%@ 可放心使用", combo.displayString), detail: detail, color: GeekTheme.emeraldInk, symbol: "checkmark.shield.fill")
                 HotKeyConflictPopover.shared.finishProbing(entry: entry)
                 ToastHUD.show(message: L("✓ 实测通过：%@ 未被其他应用占用", combo.displayString), essential: true)
             case .timedOut:

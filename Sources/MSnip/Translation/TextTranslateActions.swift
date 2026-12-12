@@ -286,7 +286,7 @@ extension TextTranslateWindowController {
         card.textView.string = L("正在翻译…")
         card.badgeLabel.stringValue = L("正在请求翻译…")
         card.hasFinishedResult = false
-        card.badgeLabel.textColor = MSnipUITheme.accent
+        card.badgeLabel.textColor = MSnipUITheme.inkSecondary
         card.layoutCard()
         flushStreamingRelayoutNow()
 
@@ -314,7 +314,7 @@ extension TextTranslateWindowController {
                 let fbNote = res.usedFallback ? L(" (备选)") : ""
                 card.badgeLabel.stringValue = "✓ \(res.providerName)\(fbNote) · \(res.elapsedMs)ms"
                 card.hasFinishedResult = true
-                card.badgeLabel.textColor = MSnipUITheme.success
+                card.badgeLabel.textColor = MSnipUITheme.successInk
                 self.flushStreamingRelayoutNow()
                 self.onRecordHistory?(TextTranslationHistoryItem(
                     sourceText: source, translatedText: res.translatedText,
@@ -338,7 +338,7 @@ extension TextTranslateWindowController {
             card.textView.string = L("正在翻译…")
             card.badgeLabel.stringValue = L("请求中…")
             card.hasFinishedResult = false
-            card.badgeLabel.textColor = MSnipUITheme.accent
+            card.badgeLabel.textColor = MSnipUITheme.inkSecondary
             card.layoutCard()
         }
         flushStreamingRelayoutNow()
@@ -373,7 +373,7 @@ extension TextTranslateWindowController {
                             card.textView.string = res.translatedText
                             card.badgeLabel.stringValue = "✓ \(res.elapsedMs)ms"
                             card.hasFinishedResult = true
-                            card.badgeLabel.textColor = MSnipUITheme.success
+                            card.badgeLabel.textColor = MSnipUITheme.successInk
                             self.flushStreamingRelayoutNow()
                             return (profile.id, res.translatedText, res.providerName)
                         } catch {
@@ -416,7 +416,7 @@ extension TextTranslateWindowController {
         card.textView.string = L("正在翻译…")
         card.badgeLabel.stringValue = L("请求中…")
         card.hasFinishedResult = false
-        card.badgeLabel.textColor = MSnipUITheme.accent
+        card.badgeLabel.textColor = MSnipUITheme.inkSecondary
         card.layoutCard()
         relayoutContent(autoAdjustHeight: true)
         Task { @MainActor [weak self, weak card] in
@@ -439,7 +439,7 @@ extension TextTranslateWindowController {
                 card.textView.string = res.translatedText
                 card.badgeLabel.stringValue = "✓ \(res.elapsedMs)ms"
                 card.hasFinishedResult = true
-                card.badgeLabel.textColor = MSnipUITheme.success
+                card.badgeLabel.textColor = MSnipUITheme.successInk
                 self.flushStreamingRelayoutNow()
                 self.onRecordHistory?(TextTranslationHistoryItem(
                     sourceText: source, translatedText: res.translatedText,
@@ -570,7 +570,7 @@ extension TextTranslateWindowController {
                     card.textView.string = hit.translatedText
                     card.badgeLabel.stringValue = "✓ \(L("历史"))"
                     card.hasFinishedResult = true
-                    card.badgeLabel.textColor = MSnipUITheme.success
+                    card.badgeLabel.textColor = MSnipUITheme.successInk
                     card.scrollView.contentView.scroll(to: .zero)
                     card.layoutCard()
                 } else {
@@ -588,7 +588,7 @@ extension TextTranslateWindowController {
             first.textView.string = hit?.translatedText ?? entry.translatedText
             first.badgeLabel.stringValue = "✓ \(hit?.providerName ?? entry.providerName) · \(L("历史"))"
             first.hasFinishedResult = true
-            first.badgeLabel.textColor = MSnipUITheme.success
+            first.badgeLabel.textColor = MSnipUITheme.successInk
             first.scrollView.contentView.scroll(to: .zero)
             first.layoutCard()
         }
@@ -665,7 +665,7 @@ extension TextTranslateWindowController {
     func showTemporaryHint(_ text: String) {
         copyFeedbackWork?.cancel()
         hintLabel.stringValue = text
-        hintLabel.textColor = MSnipUITheme.success
+        hintLabel.textColor = MSnipUITheme.successInk
         relayoutContent(autoAdjustHeight: false)
         let work = DispatchWorkItem { [weak self] in
             Task { @MainActor [weak self] in

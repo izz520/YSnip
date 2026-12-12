@@ -449,7 +449,7 @@ enum AnnotationEditChrome {
             ctx.setLineWidth(2.2 / z)
             ctx.setLineDash(phase: 0, lengths: [4.0 / z, 3.0 / z])
             ctx.stroke(outline)
-            ctx.setStrokeColor(NSColor.systemCyan.cgColor)
+            ctx.setStrokeColor(MSnipUITheme.accent.cgColor)
             ctx.setLineWidth(1.25 / z)
             ctx.stroke(outline)
             ctx.setLineDash(phase: 0, lengths: [])
@@ -460,7 +460,7 @@ enum AnnotationEditChrome {
             ctx.setLineWidth(2.2 / z)
             ctx.setLineDash(phase: 0, lengths: [4.0 / z, 3.0 / z])
             ctx.strokeEllipse(in: circle)
-            ctx.setStrokeColor(NSColor.systemCyan.cgColor)
+            ctx.setStrokeColor(MSnipUITheme.accent.cgColor)
             ctx.setLineWidth(1.25 / z)
             ctx.strokeEllipse(in: circle)
             ctx.setLineDash(phase: 0, lengths: [])
@@ -510,7 +510,7 @@ enum AnnotationEditChrome {
 
         ctx.saveGState()
         let path = CGPath(roundedRect: pill, cornerWidth: 5.5 / z, cornerHeight: 5.5 / z, transform: nil)
-        ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.10, blue: 0.14, alpha: 0.86).cgColor)
+        ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
         ctx.addPath(path); ctx.fillPath()
         ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.18).cgColor)
         ctx.setLineWidth(1.0 / z)
@@ -724,7 +724,7 @@ final class OverlayShortcutTipsView: NSView {
 
         let padX: CGFloat = 18
         let hdrH: CGFloat = 31
-        GeekTheme.drawText(L("快捷键操作"), in: CGRect(x: padX, y: 0, width: rect.width * 0.5, height: hdrH), font: .systemFont(ofSize: 12.0, weight: .bold), color: MSnipUITheme.accent)
+        GeekTheme.drawText(L("快捷键操作"), in: CGRect(x: padX, y: 0, width: rect.width * 0.5, height: hdrH), font: .systemFont(ofSize: 12.0, weight: .bold), color: MSnipUITheme.inkPrimary)
         GeekTheme.drawText(L("按 %@ 隐藏", hideKey), in: CGRect(x: padX, y: 0, width: rect.width - padX * 2, height: hdrH), font: .systemFont(ofSize: 11.0, weight: .medium), color: MSnipUITheme.inkMuted, align: .right)
         ctx.setFillColor(MSnipUITheme.borderHairline.cgColor)
         ctx.fill(CGRect(x: padX, y: 31, width: rect.width - padX * 2, height: 1))

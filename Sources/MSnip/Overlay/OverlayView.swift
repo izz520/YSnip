@@ -269,7 +269,7 @@ final class OverlayView: NSView, NSTextFieldDelegate {
     // MARK: - Drawing
 
     override func draw(_ dirtyRect: NSRect) {
-        // 未锁定选区期间：暗化遮罩、蓝框、尺寸胶囊、快捷键提示卡、放大镜与卡尺均由独立 GPU 图层承载，零主画布重绘！
+        // 未锁定选区期间：暗化遮罩、吸附框、尺寸胶囊、快捷键提示卡、放大镜与卡尺均由独立 GPU 图层承载，零主画布重绘！
         guard let sel = selection, sel.width >= 1, sel.height >= 1 else { return }
         let clip = dirtyRect.intersection(bounds)
         guard !clip.isNull, clip.width > 0, clip.height > 0,
@@ -364,7 +364,7 @@ extension OverlayView {
         syncShortcutTipsView()
     }
 
-    /// 120Hz 弹簧滑行帧专用极速通道：仅更新四边暗化遮罩、蓝框与尺寸胶囊位置，跳过快捷键提示卡重算
+    /// 120Hz 弹簧滑行帧专用极速通道：仅更新四边暗化遮罩、吸附框与尺寸胶囊位置，跳过快捷键提示卡重算
     func syncSnapOverlayLayersOnly() {
         let hideAllForCaliper = (selection == nil && caliperActive)
         let activeRadius = (selection != nil && cornerRadiusPt > 0.5)

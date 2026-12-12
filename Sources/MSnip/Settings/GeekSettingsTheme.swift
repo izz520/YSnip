@@ -4,7 +4,7 @@ import CoreText
 import Foundation
 import MSnipCore
 
-/// 设置中心双模动态设计令牌（暗黑 Carbon Dark / 明亮 Daylight Porcelain，随外观实时零闪烁切换）
+/// 设置、拼图和录屏编辑器共用的动态配色。
 enum GeekTheme {
     @MainActor static var currentMode: AppAppearanceMode = .dark
 
@@ -34,39 +34,36 @@ enum GeekTheme {
         return resolved
     }
 
-    private static func dyn(dark: NSColor, light: NSColor) -> NSColor {
-        NSColor(name: nil) { app in
-            app.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
-        }
-    }
+    static let windowBg     = MSnipUITheme.canvasBg
+    static let barBg        = windowBg
+    static let cardBg       = MSnipUITheme.cardBg
+    static let controlBg    = MSnipUITheme.dyn(light: .white, dark: MSnipUITheme.rgb(0x262626))
+    static let controlHover = MSnipUITheme.hoverFill
+    static let segTrackBg   = MSnipUITheme.dyn(light: MSnipUITheme.rgb(0xE5E5E5), dark: MSnipUITheme.rgb(0x232323))
+    static let segActiveBg  = primary
+    static let switchOffBg  = MSnipUITheme.dyn(light: MSnipUITheme.rgb(0xD4D4D8), dark: MSnipUITheme.rgb(0x404040))
+    static let inputBg      = MSnipUITheme.inputWellBg
+    static let hoverSoft    = MSnipUITheme.dyn(light: .black.withAlphaComponent(0.036), dark: .white.withAlphaComponent(0.045))
+    static let pillSubtle   = MSnipUITheme.dyn(light: .black.withAlphaComponent(0.048), dark: .white.withAlphaComponent(0.055))
+    static let inactiveDot  = MSnipUITheme.dyn(light: .black.withAlphaComponent(0.18), dark: .white.withAlphaComponent(0.16))
+    static let border       = MSnipUITheme.borderHairline
+    static let borderStrong = MSnipUITheme.borderStrong
+    static let divider      = MSnipUITheme.dyn(light: .black.withAlphaComponent(0.065), dark: .white.withAlphaComponent(0.06))
 
-    static let windowBg     = dyn(dark: NSColor(srgbRed: 0.067, green: 0.075, blue: 0.090, alpha: 1.0), light: NSColor(srgbRed: 0.953, green: 0.961, blue: 0.976, alpha: 1.0))
-    static let barBg        = dyn(dark: NSColor(srgbRed: 0.082, green: 0.094, blue: 0.118, alpha: 1.0), light: NSColor(srgbRed: 0.980, green: 0.984, blue: 0.992, alpha: 1.0))
-    static let cardBg       = dyn(dark: NSColor(srgbRed: 0.106, green: 0.122, blue: 0.149, alpha: 1.0), light: NSColor.white)
-    static let controlBg    = dyn(dark: NSColor(srgbRed: 0.145, green: 0.165, blue: 0.204, alpha: 1.0), light: NSColor(srgbRed: 0.984, green: 0.988, blue: 0.996, alpha: 1.0))
-    static let controlHover = dyn(dark: NSColor(srgbRed: 0.188, green: 0.216, blue: 0.267, alpha: 1.0), light: NSColor(srgbRed: 0.937, green: 0.949, blue: 0.973, alpha: 1.0))
-    static let segTrackBg   = dyn(dark: NSColor(srgbRed: 0.075, green: 0.086, blue: 0.106, alpha: 1.0), light: NSColor(srgbRed: 0.933, green: 0.945, blue: 0.965, alpha: 1.0))
-    static let segActiveBg  = dyn(dark: NSColor(srgbRed: 0.192, green: 0.220, blue: 0.275, alpha: 1.0), light: NSColor.white)
-    static let switchOffBg  = dyn(dark: NSColor(srgbRed: 0.173, green: 0.196, blue: 0.239, alpha: 1.0), light: NSColor(srgbRed: 0.847, green: 0.871, blue: 0.906, alpha: 1.0))
-    static let inputBg      = dyn(dark: NSColor(srgbRed: 0.075, green: 0.086, blue: 0.106, alpha: 1.0), light: NSColor(srgbRed: 0.961, green: 0.969, blue: 0.980, alpha: 1.0))
-    static let hoverSoft    = dyn(dark: NSColor(white: 1.0, alpha: 0.045), light: NSColor(white: 0.0, alpha: 0.036))
-    static let pillSubtle   = dyn(dark: NSColor(white: 1.0, alpha: 0.055), light: NSColor(white: 0.0, alpha: 0.048))
-    static let inactiveDot  = dyn(dark: NSColor(white: 1.0, alpha: 0.160), light: NSColor(white: 0.0, alpha: 0.180))
-    static let border       = dyn(dark: NSColor(white: 1.0, alpha: 0.080), light: NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.095))
-    static let borderStrong = dyn(dark: NSColor(white: 1.0, alpha: 0.160), light: NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.165))
-    static let divider      = dyn(dark: NSColor(white: 1.0, alpha: 0.060), light: NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.065))
-    static let softShadow   = dyn(dark: NSColor.black.withAlphaComponent(0.30), light: NSColor(srgbRed: 0.06, green: 0.10, blue: 0.18, alpha: 0.09))
+    static let inkPrimary   = MSnipUITheme.inkPrimary
+    static let inkSecondary = MSnipUITheme.inkSecondary
+    static let inkMuted     = MSnipUITheme.inkMuted
+    static let primary      = MSnipUITheme.primary
+    static let primaryHover = MSnipUITheme.primaryHover
+    static let primaryInk   = MSnipUITheme.primaryInk
 
-    static let inkPrimary   = dyn(dark: NSColor(srgbRed: 0.949, green: 0.961, blue: 0.980, alpha: 1.0), light: NSColor(srgbRed: 0.078, green: 0.098, blue: 0.137, alpha: 1.0))
-    static let inkSecondary = dyn(dark: NSColor(srgbRed: 0.624, green: 0.671, blue: 0.749, alpha: 1.0), light: NSColor(srgbRed: 0.318, green: 0.357, blue: 0.427, alpha: 1.0))
-    static let inkMuted     = dyn(dark: NSColor(srgbRed: 0.443, green: 0.490, blue: 0.569, alpha: 1.0), light: NSColor(srgbRed: 0.475, green: 0.514, blue: 0.584, alpha: 1.0))
-
-    static let accent       = dyn(dark: NSColor(srgbRed: 0.310, green: 0.565, blue: 1.000, alpha: 1.0), light: NSColor(srgbRed: 0.047, green: 0.431, blue: 0.953, alpha: 1.0))
-    static let accentSoft   = dyn(dark: NSColor(srgbRed: 0.310, green: 0.565, blue: 1.000, alpha: 0.16), light: NSColor(srgbRed: 0.047, green: 0.431, blue: 0.953, alpha: 0.13))
-    static let emerald      = dyn(dark: NSColor(srgbRed: 0.204, green: 0.827, blue: 0.600, alpha: 1.0), light: NSColor(srgbRed: 0.051, green: 0.580, blue: 0.408, alpha: 1.0))
-    static let emeraldSoft  = dyn(dark: NSColor(srgbRed: 0.204, green: 0.827, blue: 0.600, alpha: 0.15), light: NSColor(srgbRed: 0.051, green: 0.580, blue: 0.408, alpha: 0.12))
-    static let amber        = dyn(dark: NSColor(srgbRed: 0.961, green: 0.620, blue: 0.043, alpha: 1.0), light: NSColor(srgbRed: 0.847, green: 0.467, blue: 0.024, alpha: 1.0))
-    static let danger       = dyn(dark: NSColor(srgbRed: 0.973, green: 0.443, blue: 0.443, alpha: 1.0), light: NSColor(srgbRed: 0.863, green: 0.149, blue: 0.149, alpha: 1.0))
+    static let accent       = MSnipUITheme.accent
+    static let accentSoft   = MSnipUITheme.activeSoftFill
+    static let emerald      = MSnipUITheme.success
+    static let emeraldInk   = MSnipUITheme.successInk
+    static let emeraldSoft  = MSnipUITheme.dyn(light: MSnipUITheme.rgb(0x5EC322, alpha: 0.12), dark: MSnipUITheme.rgb(0x4ADE80, alpha: 0.15))
+    static let amber        = MSnipUITheme.warning
+    static let danger       = MSnipUITheme.danger
 }
 
 class GeekFlippedView: NSView {
@@ -146,7 +143,7 @@ final class GeekCardView: NSView {
     override init(frame: NSRect) {
         super.init(frame: frame)
         wantsLayer = true
-        layer?.cornerRadius = 11.5
+        layer?.cornerRadius = 14
         layer?.cornerCurve = .continuous
         layer?.borderWidth = 1.0
         layer?.masksToBounds = true
@@ -305,7 +302,7 @@ final class GeekHotKeyPill: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
-        let p = CGPath(roundedRect: r, cornerWidth: 7.0, cornerHeight: 7.0, transform: nil)
+        let p = CGPath(roundedRect: r, cornerWidth: 8, cornerHeight: 8, transform: nil)
         ctx.saveGState()
         let bgFill: NSColor
         let strokeCol: NSColor
@@ -327,7 +324,7 @@ final class GeekHotKeyPill: NSView {
         let font: NSFont = (isRecording || isUnset)
             ? .systemFont(ofSize: 12.0, weight: isRecording ? .semibold : .medium)
             : .monospacedSystemFont(ofSize: 13.5, weight: .semibold)
-        let fg: NSColor = isRecording ? GeekTheme.accent : (isUnset ? GeekTheme.inkMuted : GeekTheme.inkPrimary)
+        let fg = isUnset && !isRecording ? GeekTheme.inkMuted : GeekTheme.inkPrimary
         GeekTheme.drawText(text, in: bounds.insetBy(dx: 6, dy: 0), font: font, color: fg, align: .center)
         ctx.restoreGState()
     }
@@ -703,7 +700,7 @@ final class GeekBrandTitleView: NSView {
             } else {
                 let textW = ceil(GeekTheme.measureTextWidth(versionText, font: verFont))
                 let textRect = CGRect(x: pillR.minX + 6, y: pillR.minY, width: textW + 1, height: pillR.height)
-                GeekTheme.drawText(versionText, in: textRect, font: verFont, color: GeekTheme.accent, align: .left)
+                GeekTheme.drawText(versionText, in: textRect, font: verFont, color: MSnipUITheme.accentHover, align: .left)
                 let iconRect = CGRect(x: pillR.maxX - 15, y: pillR.minY, width: 10, height: pillR.height)
                 GeekTheme.drawSymbol("arrow.up", pointSize: 9.2, weight: .bold, in: iconRect, tint: GeekTheme.accent)
             }
@@ -712,11 +709,11 @@ final class GeekBrandTitleView: NSView {
             ctx.saveGState()
             ctx.setFillColor(GeekTheme.barBg.cgColor)
             ctx.fillEllipse(in: CGRect(x: cx - 3.8, y: cy - 3.8, width: 7.6, height: 7.6))
-            ctx.setFillColor(NSColor(srgbRed: 1.0, green: 0.42, blue: 0.22, alpha: 1.0).cgColor)
+            ctx.setFillColor(GeekTheme.accent.cgColor)
             ctx.fillEllipse(in: CGRect(x: cx - 2.5, y: cy - 2.5, width: 5.0, height: 5.0))
             ctx.restoreGState()
         } else {
-            GeekTheme.drawText(versionText, in: pillR, font: verFont, color: active ? GeekTheme.accent : GeekTheme.inkMuted, align: .center)
+            GeekTheme.drawText(versionText, in: pillR, font: verFont, color: active ? GeekTheme.inkPrimary : GeekTheme.inkSecondary, align: .center)
         }
     }
 }

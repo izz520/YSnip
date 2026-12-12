@@ -92,7 +92,7 @@ final class LatexResultController: NSObject, NSWindowDelegate, NSTextViewDelegat
         guard let img = currentImage else { return }
         recognitionTask?.cancel()
         statusBadgeLabel.stringValue = L("正在识别 LaTeX 公式…")
-        statusBadgeLabel.textColor = MSnipUITheme.accent
+        statusBadgeLabel.textColor = MSnipUITheme.inkSecondary
         noticeBanner.isHidden = true
         relayout()
 
@@ -122,7 +122,7 @@ final class LatexResultController: NSObject, NSWindowDelegate, NSTextViewDelegat
                     self.statusBadgeLabel.textColor = MSnipUITheme.warning
                 } else {
                     self.statusBadgeLabel.stringValue = "✓ \(res.providerName) · \(res.elapsedMs)ms"
-                    self.statusBadgeLabel.textColor = MSnipUITheme.success
+                    self.statusBadgeLabel.textColor = MSnipUITheme.successInk
                 }
                 self.relayout()
             } catch {
@@ -284,7 +284,7 @@ extension LatexResultController {
     private func buildUI(in root: NSView) {
         titleLabel = makeLabel(L("LaTeX 公式识别"), size: 14, weight: .bold, color: ResultTheme.inkPrimary)
         root.addSubview(titleLabel)
-        statusBadgeLabel = makeLabel("", size: 11.5, weight: .medium, color: MSnipUITheme.success)
+        statusBadgeLabel = makeLabel("", size: 11.5, weight: .medium, color: MSnipUITheme.successInk)
         statusBadgeLabel.lineBreakMode = .byTruncatingTail
         root.addSubview(statusBadgeLabel)
 

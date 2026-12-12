@@ -199,7 +199,7 @@ final class OCRResultController: NSObject, NSWindowDelegate, NSTextViewDelegate,
             textView.string = source
             transTextView.string = translated
             lastTranslatedSignature = currentTranslationSignature()
-            setStatusBadge("✓ \(seed.preTranslatedProvider ?? L("离线翻译"))", color: MSnipUITheme.success)
+            setStatusBadge("✓ \(seed.preTranslatedProvider ?? L("离线翻译"))", color: MSnipUITheme.successInk)
             updateStatsLabel(); relayoutContent()
             attachLiveTextAndBarcodes(for: image, token: token)
             return
@@ -274,7 +274,7 @@ final class OCRResultController: NSObject, NSWindowDelegate, NSTextViewDelegate,
             if let warn = fallbackWarning {
                 setStatusBadge(warn, color: MSnipUITheme.warning)
             } else {
-                setStatusBadge(alreadyCopied ? L("✓ 已自动复制 · %@ 字", count) : L("✓ 识别完成 · %@ 字", count), color: MSnipUITheme.success)
+                setStatusBadge(alreadyCopied ? L("✓ 已自动复制 · %@ 字", count) : L("✓ 识别完成 · %@ 字", count), color: MSnipUITheme.successInk)
             }
         }
 
@@ -452,7 +452,7 @@ extension OCRResultController {
         titleLabel = makeLabel(L("截图提取文字"), size: 13, weight: .bold, color: ResultTheme.inkPrimary)
         root.addSubview(titleLabel)
 
-        statusBadgeLabel = makeLabel("", size: 11.5, weight: .medium, color: MSnipUITheme.success)
+        statusBadgeLabel = makeLabel("", size: 11.5, weight: .medium, color: MSnipUITheme.successInk)
         statusBadgeLabel.lineBreakMode = .byTruncatingTail
         root.addSubview(statusBadgeLabel)
 

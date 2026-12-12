@@ -5,7 +5,7 @@ import MSnipCore
 
 /// 剪映式磁吸单轨片段时间轴：
 /// - 每个保留片段独立呈现为圆角胶片卡片，切口缝隙清晰可见，删除后前后自动磁吸拼紧
-/// - 单击任意片段卡片选中，选中块左右带粗白/蓝边缘手柄，可无损向内缩进或向外拉回源画面
+/// - 单击任意片段卡片选中，选中块左右带白芯绿边手柄，可无损向内缩进或向外拉回源画面
 /// - 全高播放指针贯穿轨道，点击或拖动即可精准追帧定位，拖拽时顶部浮现实时时间气泡
 final class RecordingTimelineView: NSView {
     var totalSourceDuration: Double = 1.0 { didSet { needsDisplay = true } }
@@ -239,7 +239,7 @@ final class RecordingTimelineView: NSView {
 
             ctx.saveGState()
             ctx.addPath(cardPath); ctx.clip()
-            ctx.setFillColor(NSColor(srgbRed: 0.11, green: 0.13, blue: 0.17, alpha: 1).cgColor)
+            ctx.setFillColor(MSnipUITheme.rgb(0x1E1E1E).cgColor)
             ctx.fill(card)
 
             // 按当前卡片自己的 [clip.start, clip.end] 映射源缩略图
@@ -403,7 +403,7 @@ final class EditorPreviewStageView: NSView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         wantsLayer = true
-        layer?.backgroundColor = NSColor(srgbRed: 0.055, green: 0.065, blue: 0.085, alpha: 1.0).cgColor
+        layer?.backgroundColor = MSnipUITheme.rgb(0x171717).cgColor
         layer?.cornerRadius = 9
         layer?.cornerCurve = .continuous
         layer?.masksToBounds = true
@@ -433,7 +433,7 @@ final class EditorStageMetaPill: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard !text.isEmpty, let ctx = NSGraphicsContext.current?.cgContext else { return }
         let p = CGPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 6, cornerHeight: 6, transform: nil)
-        ctx.setFillColor(NSColor(srgbRed: 0.08, green: 0.10, blue: 0.14, alpha: 0.78).cgColor)
+        ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
         ctx.addPath(p); ctx.fillPath()
         ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.16).cgColor)
         ctx.setLineWidth(1); ctx.addPath(p); ctx.strokePath()
