@@ -68,6 +68,13 @@ extension OverlayView {
         let opt = flags.contains(.option)
         let letter = ansiLetter(for: event.keyCode) ?? (event.charactersIgnoringModifiers?.lowercased() ?? "")
 
+        if NSApp.isFullKeyboardAccessEnabled, toolbar.isCaptureMode, !toolbar.isHidden {
+            if event.keyCode == 48 {
+                window?.makeFirstResponder(colorPickCard.isHidden ? toolbar.colorPickerButton : colorPickCard.firstCopyButton)
+                return
+            }
+            if colorPickerActive, event.keyCode == 49 { pickColorAtCursor(); return }
+        }
         if event.keyCode == 49 { if dragOp != nil || selection != nil { spacePressed = true }; return }
         if event.keyCode == 53 {
             if event.cgEvent?.getIntegerValueField(.eventSourceUserData) == OverlayMenuFocusGuard.syntheticEscMagic { return }
@@ -268,6 +275,7 @@ extension OverlayView {
         shiftTapCandidate = false
         if isEditingText { cancelTextEditing(); return }
         if isSaveMenuVisible { isSaveMenuVisible = false; updateToolbarLayout(); return }
+        if colorPickerActive { colorPickerActive = false; return }
         if caliperActive { caliperActive = false; return }
         if eyedropperActive { eyedropperActive = false; return }
         if activeSideSlider != nil { activeSideSlider = nil; updateToolbarLayout(); return }
@@ -590,7 +598,7 @@ extension OverlayView {
             return
         }
 
-        guard var sel = selection else {
+        guard var sel = selection, !(colorPickerActive && NSApp.isFullKeyboardAccessEnabled) else {
             let mul = shift ? 5 : 1
             warpCursorByPixels(dx: Int(dx) * mul, dy: Int(dy) * mul)
             return

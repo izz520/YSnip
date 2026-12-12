@@ -229,7 +229,8 @@ enum DebugSettingsSnapshot {
                 ("text", { $0.activeTool = .text }),
                 ("mosaic", { $0.activeTool = .mosaic }),
                 ("eraser", { $0.activeTool = .eraser }),
-                ("pinedit", { $0.activeTool = nil; $0.isPinEditorMode = true }),
+                ("colorpicker", { $0.activeTool = nil; $0.colorPickerActive = true }),
+                ("pinedit", { $0.colorPickerActive = false; $0.isPinEditorMode = true }),
                 ("recording", { $0.isPinEditorMode = false; $0.isRecordingMode = true })
             ]
             for (name, apply) in toolStates {
@@ -237,6 +238,12 @@ enum DebugSettingsSnapshot {
                 toolbar.rebuildItems()
                 writePNG(toolbar, named: "\(suffix)-bar-toolbar-\(name)\(modeSuffix)", to: dir, background: bg)
             }
+
+            let picker = OverlayColorPickCardView()
+            picker.appearance = app
+            let color = RGBAColor(51, 136, 255)
+            picker.pick = (.zero, color, color.cgColor)
+            writePNG(picker, named: "\(suffix)-bar-colorpicker\(modeSuffix)", to: dir, background: bg)
 
             let sub = ToolbarSubbarView()
             sub.appearance = app

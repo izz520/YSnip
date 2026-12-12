@@ -127,6 +127,7 @@ extension OverlayView {
             TranslationService.shared.updateSettings { $0.targetLang = lang }
         }
 
+        colorPickerActive = false
         activeTool = nil
         eyedropperActive = false
         selectedObjectIndex = nil

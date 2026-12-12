@@ -32,6 +32,18 @@ extension OverlayView {
             updateToolbarLayout()
             onStyleChanged?(colorIndex, style.lineWidth)
             needsDisplay = true
+        case .toggleColorPicker:
+            if !colorPickerActive {
+                deactivateInPlaceTranslate()
+                eyedropperActive = false
+                caliperActive = false
+                activeSideSlider = nil
+                activeTool = nil
+                selectedObjectIndex = nil
+                hoveredObjectIndex = nil
+            }
+            colorPickerActive.toggle()
+            updateToolbarLayout()
         case .toggleEyedropper:
             eyedropperActive.toggle()
             updateToolbarLayout()
@@ -126,6 +138,7 @@ extension OverlayView {
             width: CGFloat(max(24, Int((rect.width * s).rounded()))),
             height: CGFloat(max(32, Int((rect.height * s).rounded())))
         )
+        colorPickerActive = false
         onStartLongShot?(snapshot.screen, rect, snapshot.cgImage.cropping(to: pxRect).map(ImageTransform.detachedCopy))
     }
 
@@ -167,7 +180,8 @@ extension OverlayView {
     func setRecordingMode(_ enabled: Bool, notifySiblings: Bool) {
         commitTextEditing()
         if enabled {
-                deactivateInPlaceTranslate()
+            deactivateInPlaceTranslate()
+            colorPickerActive = false
             eyedropperActive = false
             activeTool = nil
             selectedObjectIndex = nil
@@ -282,8 +296,10 @@ extension OverlayView {
         toolbar.isHidden = true
         toolbar.onAction = { [weak self] action in self?.handleToolbarAction(action) }
         toolbar.onDraggedOrigin = { [weak self] origin in
-            self?.manualToolbarOrigin = origin
-            self?.repositionSubbar()
+            guard let self else { return }
+            self.manualToolbarOrigin = origin
+            if self.colorPickerActive { self.updateToolbarLayout() }
+            else { self.repositionSubbar() }
         }
 
         subbar.colorIndex = initialColorIndex
@@ -402,6 +418,15 @@ extension OverlayView {
             }
         }
 
+        colorPickCard.onDismiss = { [weak self] in self?.colorPickerActive = false }
+        colorPickCard.onCopy = { value, color in
+            guard ClipboardAndSave.copyText(value) else {
+                ToastHUD.show(message: L("复制色值失败，请重试"))
+                return
+            }
+            ToastHUD.show(message: L("色值 %@ 已复制", value), swatch: color)
+        }
+
         caliperView.ownerOverlay = self
         caliperView.frame = bounds
 
@@ -415,6 +440,7 @@ extension OverlayView {
         saveMenu.attach(to: self)
         addSubview(caliperView)
         magnifierView.attach(to: self, radius: 8)
+        colorPickCard.attach(to: self)
     }
 
     /// 按需扩容并绑定第 `index` 个二维码原位气泡视图（始终置于工具栏与弹窗下方，避免遮挡操作面板）

@@ -11,6 +11,34 @@ func testColorSamplingAndRoundedBake() {
     check(c.formatted(as: .hsv) == "hsv(215, 80%, 100%)", "HSV 格式应为 hsv(215, 80%, 100%)，实际: \(c.formatted(as: .hsv))")
     check(ColorCopyFormat.hex.next == .rgb && ColorCopyFormat.hsv.next == .hex, "Shift 色值格式循环顺序应闭环")
 
+    for (channel, hex, hsl) in [(UInt8(0), "#000000", "hsl(0, 0%, 0%)"),
+                                (128, "#808080", "hsl(0, 0%, 50%)"),
+                                (255, "#FFFFFF", "hsl(0, 0%, 100%)")] {
+        let gray = RGBAColor(channel, channel, channel)
+        check(gray.formatted(as: .hex) == hex && gray.formatted(as: .hsl) == hsl, "灰阶色值应为 \(hex) 和 \(hsl)")
+    }
+
+    let cardSize = CGSize(width: 224, height: 108)
+    let canvas = CGRect(x: 0, y: 0, width: 800, height: 600)
+    func place(_ x: CGFloat, _ y: CGFloat, avoiding panels: [CGRect] = []) -> CGRect {
+        let origin = ColorPickCardLayout.place(point: CGPoint(x: x, y: y), cardSize: cardSize,
+                                               canvas: canvas, safeTop: 32, safeBottom: 560, obstacles: panels)
+        return CGRect(origin: origin, size: cardSize)
+    }
+    check(place(300, 200).origin == CGPoint(x: 314, y: 214), "色值卡片默认在右下方")
+    check(place(790, 200).maxX == 776 && place(300, 550).maxY == 536, "贴边时向左或向上翻转")
+    let bar = CGRect(x: 200, y: 220, width: 580, height: 34)
+    check(place(300, 200, avoiding: [bar]).maxY < bar.minY, "色值卡片应翻到工具栏上方")
+    let side = CGRect(x: 555, y: 400, width: 36, height: 100)
+    let corner = place(799, 599, avoiding: [side])
+    check(CGRect(x: 8, y: 32, width: 784, height: 528).contains(corner) && !corner.intersects(side),
+          "右下角遇到侧栏时仍要避开并留在安全区")
+
+    let topLeft = place(100, 100)
+    let loupe = ColorPickCardLayout.place(point: CGPoint(x: 100, y: 100), cardSize: CGSize(width: 150, height: 156),
+                                         canvas: canvas, safeTop: 8, safeBottom: 592, obstacles: [topLeft])
+    check(loupe.x < topLeft.maxX && loupe.y == topLeft.maxY + 4, "左上角放大镜应紧贴卡片下沿，不跳到远处")
+
     // 2) 验证剪贴板色值文本解析与色彩贴图卡渲染
     check(RGBAColor.parseColorString(" #3388ff ") == c, "应支持大小写 #RRGGBB 解析")
     check(RGBAColor.parseColorString("#38F") == c, "应支持简写 #RGB 解析")
