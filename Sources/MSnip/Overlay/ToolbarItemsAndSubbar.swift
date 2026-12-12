@@ -189,7 +189,11 @@ extension ToolbarView {
                 action: .save
             ))
             list.append(iconAction(x: &x, y: y, h: h, symbol: "xmark", tip: L("直接退出截图 (%@)", keyUpper(.cancel)), enabled: true, tint: MSnipUITheme.danger, action: .cancel))
-            list.append(primaryConfirmItem(x: &x, y: y, h: h, label: L("复制"), tip: L("复制到剪贴板 (%@ / ↩ / 双击选区)", keyUpper(.copy))))
+            list.append(iconAction(
+                x: &x, y: y, h: h, symbol: "doc.on.doc",
+                tip: L("复制到剪贴板 (%@ / ↩ / 双击选区)", keyUpper(.copy)),
+                enabled: true, tint: MSnipUITheme.accent, action: .confirmCopy
+            ))
         }
 
         items = list
@@ -253,10 +257,9 @@ extension ToolbarView {
         enabled: Bool,
         active: Bool = false,
         tint: NSColor = MSnipUITheme.toolbarInk,
-        prominent: Bool = false,
         action: Action
     ) -> HitItem {
-        let w: CGFloat = prominent ? 31 : 27
+        let w: CGFloat = 27
         let rect = CGRect(x: x, y: y, width: w, height: h)
         x += w + 2
         return HitItem(
@@ -264,7 +267,7 @@ extension ToolbarView {
             tooltip: tip,
             enabled: enabled,
             draw: { ctx, r, hov in
-                Self.drawButtonBg(ctx: ctx, rect: r, active: active || prominent, hovered: hov && enabled)
+                Self.drawButtonBg(ctx: ctx, rect: r, active: active, hovered: hov && enabled)
                 Self.drawToolbarIcon(symbol, in: r, alpha: enabled ? 0.96 : 0.30, tint: tint)
             },
             action: action
