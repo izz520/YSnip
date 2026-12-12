@@ -7,6 +7,7 @@ import QuartzCore
 /// 高优先级非激活悬浮通知面板（四周预留真实投影边距，首击直达不吞事件）
 final class ToastPanel: NSPanel {
     let interactive: Bool
+    fileprivate weak var toastCard: ToastCardView?
 
     init(frame: NSRect, interactive: Bool) {
         self.interactive = interactive
@@ -173,7 +174,7 @@ enum ToastHUD {
         }
 
         private var isScheduled: Bool { !isDismissed && scheduledPending === self }
-        var isVisible: Bool { view.map { activePanel?.contentView === $0 } ?? false }
+        var isVisible: Bool { view.map { activePanel?.toastCard === $0 } ?? false }
         var isActive: Bool { isScheduled || isVisible }
 
         /// 原地换文字：卡片宽度不变，较长的说明放进副标题
@@ -196,7 +197,7 @@ enum ToastHUD {
     /// 持久进度提示卡（下载/校验等耗时操作）：原地更新文字与底部进度条，不闪屏、不自动消失，直到下一次 `show` 或 `dismissImmediate` 替换
     @inline(never)
     static func showProgress(message: String, subtitle: String? = nil, progress: Double) {
-        if let panel = activePanel, let view = panel.contentView as? ToastCardView {
+        if let panel = activePanel, let view = panel.toastCard {
             if view.isProgressMode {
                 dismissWorkItem?.cancel(); dismissWorkItem = nil
                 view.updateProgress(message: message, subtitle: subtitle, progress: progress)
@@ -245,7 +246,8 @@ enum ToastHUD {
         activeTargetFrame = targetFrame
         isHovering = false
         let panel = ToastPanel(frame: startFrame, interactive: interactive)
-        panel.contentView = contentView
+        panel.toastCard = contentView
+        panel.contentView = contentView.glassPanelContent(radius: contentView.cardRadius, rect: contentView.cardRect)
         panel.alphaValue = (screenPoint == nil) ? 0.85 : 1.0
         panel.orderFrontRegardless()
         if screenPoint == nil {
@@ -262,7 +264,7 @@ enum ToastHUD {
 
     static func refreshAppearanceIfVisible() {
         activePanel?.appearance = GeekTheme.windowAppearance
-        activePanel?.contentView?.needsDisplay = true
+        activePanel?.toastCard?.needsDisplay = true
     }
 
     static func dismissImmediate() {
@@ -275,7 +277,7 @@ enum ToastHUD {
 
     private static func handleHoverChanged(_ hovering: Bool, holdSeconds: TimeInterval) {
         isHovering = hovering
-        guard let panel = activePanel, let view = panel.contentView as? ToastCardView else { return }
+        guard let panel = activePanel, let view = panel.toastCard else { return }
         if hovering {
             dismissWorkItem?.cancel(); dismissWorkItem = nil
             panel.setFrame(activeTargetFrame, display: true)
@@ -332,7 +334,8 @@ private final class ToastCardView: NSView {
     private let onHoverChanged: ((Bool) -> Void)?
 
     var hasAction: Bool { actionTitle != nil }
-    private var cardRect: CGRect = .zero
+    private(set) var cardRect: CGRect = .zero
+    var cardRadius: CGFloat { compact ? cardRect.height * 0.5 : (hasAction ? 15.5 : 12.0) }
     private var actionBtnRect: CGRect = .zero
     private var closeBtnRect: CGRect = .zero
     private var hoveredAction = false { didSet { if oldValue != hoveredAction { needsDisplay = true } } }
@@ -406,7 +409,7 @@ private final class ToastCardView: NSView {
 
     private func setupProgressLayerIfNeeded() {
         guard (hasAction || isProgressMode), let rootLayer = layer else { return }
-        let radius: CGFloat = compact ? cardRect.height * 0.5 : (hasAction ? 15.5 : 12.0)
+        let radius = cardRadius
         let barH: CGFloat = isProgressMode ? 3.0 : (compact ? 2.0 : 2.5)
         let clip = CALayer()
         clip.frame = cardRect; clip.cornerRadius = radius; clip.cornerCurve = .continuous; clip.masksToBounds = true
@@ -518,7 +521,7 @@ private final class ToastCardView: NSView {
         recomputeRects()
         guard let ctx = NSGraphicsContext.current?.cgContext, cardRect.width > 10 else { return }
         let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        let radius: CGFloat = compact ? cardRect.height * 0.5 : (hasAction ? 15.5 : 12.0)
+        let radius = cardRadius
         let cardPath = CGPath(roundedRect: cardRect, cornerWidth: radius, cornerHeight: radius, transform: nil)
         let cardFill = MSnipUITheme.cardBg
         let borderColor = MSnipUITheme.borderStrong
@@ -530,7 +533,7 @@ private final class ToastCardView: NSView {
 
         // 1) 卡片底色与描边
         ctx.saveGState()
-        ctx.setFillColor(cardFill.cgColor)
+        ctx.setFillColor(MSnipUITheme.glassTint.cgColor)
         ctx.addPath(cardPath); ctx.fillPath()
         ctx.restoreGState()
 

@@ -232,7 +232,6 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
         win.standardWindowButton(.miniaturizeButton)?.isHidden = true
         win.standardWindowButton(.zoomButton)?.isHidden = true
         win.appearance = GeekTheme.windowAppearance
-        win.backgroundColor = GeekTheme.windowBg
         win.level = .normal
         win.collectionBehavior = [.moveToActiveSpace]
         win.autorecalculatesKeyViewLoop = true // 打开「键盘导航」后按位置顺序 Tab 经过各控件
@@ -241,9 +240,9 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
             self?.handleInlineHotKeyEvent(ev) ?? false
         }
 
-        let root = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: W, height: H), fill: GeekTheme.windowBg)
+        let root = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: W, height: H))
         root.autoresizingMask = [.width, .height]
-        win.contentView = root
+        win.setGlassRoot(root)
 
         buildTopBar(in: root, width: W)
         buildFooterBar(in: root, width: W, y: H - 42)
@@ -258,7 +257,7 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
     }
 
     private func buildTopBar(in root: GeekFlippedView, width W: CGFloat) {
-        let bar = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: W, height: 58), fill: GeekTheme.barBg)
+        let bar = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: W, height: 58))
         bar.autoresizingMask = [.width]
         topBarView = bar
         root.addSubview(bar)
@@ -323,7 +322,7 @@ final class TranslationSettingsWindow: NSObject, NSWindowDelegate, NSTableViewDa
     }
 
     private func buildFooterBar(in root: GeekFlippedView, width W: CGFloat, y: CGFloat) {
-        let foot = GeekSurfaceView(frame: NSRect(x: 0, y: y, width: W, height: 42), fill: GeekTheme.barBg)
+        let foot = GeekSurfaceView(frame: NSRect(x: 0, y: y, width: W, height: 42))
         foot.autoresizingMask = [.width, .minYMargin]
         footerBarView = foot
         root.addSubview(foot)

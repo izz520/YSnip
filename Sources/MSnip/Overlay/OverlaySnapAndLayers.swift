@@ -649,7 +649,7 @@ final class OverlayDimAndSnapView: NSView {
 }
 
 /// 独立 GPU 缓存的快捷键提示卡（内容仅在模式切换时绘制一次，避让移动零 `blur: 22` 重绘）
-final class OverlayShortcutTipsView: NSView {
+final class OverlayShortcutTipsView: GlassBarView {
     private static let keycapKeyAttrs: [NSAttributedString.Key: Any] = [
         .font: NSFont.systemFont(ofSize: 12.5, weight: .bold),
         .foregroundColor: MSnipUITheme.inkPrimary
@@ -716,7 +716,7 @@ final class OverlayShortcutTipsView: NSView {
         guard !rows.isEmpty, let ctx = NSGraphicsContext.current?.cgContext else { return }
         let rect = bounds
         let path = CGPath(roundedRect: rect.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 12, cornerHeight: 12, transform: nil)
-        ctx.setFillColor(MSnipUITheme.cardBg.cgColor)
+        ctx.setFillColor(MSnipUITheme.glassTint.cgColor)
         ctx.addPath(path); ctx.fillPath()
         ctx.setStrokeColor(MSnipUITheme.borderStrong.cgColor)
         ctx.setLineWidth(1.0)

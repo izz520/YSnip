@@ -6,7 +6,7 @@ import MSnipCore
 // MARK: - 选区原位二维码悬浮结果胶囊
 
 /// 截图选区命中二维码 / 条形码后展示的原位极简瓷白微胶囊（每张码独立贴于其中心正上方）
-final class OverlayQRBannerView: NSView {
+final class OverlayQRBannerView: GlassBarView {
     var item: DetectedBarcode? {
         didSet { rebuildLayout() }
     }
@@ -292,7 +292,7 @@ final class OverlayQRBannerView: NSView {
 // MARK: - 截图右侧快捷水印悬浮控制面板
 
 /// 紧贴选区右侧水印圆钮的紧凑浮层（关 / 角标 / 平铺 + 日期 + 实时文案输入框 + 大小/透明度双滑块）
-final class OverlayWatermarkPanelView: NSView, NSTextFieldDelegate {
+final class OverlayWatermarkPanelView: GlassBarView, NSTextFieldDelegate {
     var activeStyle: CollageWatermarkStyle = .none { didSet { if oldValue != activeStyle { needsDisplay = true } } }
     var textValue: String = "" {
         didSet {

@@ -88,7 +88,7 @@ final class HotKeyConflictPopover: NSObject, NSPopoverDelegate, NSTextFieldDeleg
         let title = NSTextField(labelWithString: L("热键冲突体检与占用一览"))
         title.font = .systemFont(ofSize: 14.5, weight: .semibold); title.textColor = GeekTheme.inkPrimary
         summaryLabel = NSTextField(labelWithString: "")
-        summaryLabel.font = .systemFont(ofSize: 11.5, weight: .regular); summaryLabel.textColor = GeekTheme.inkMuted
+        summaryLabel.font = .systemFont(ofSize: 11.5, weight: .regular); summaryLabel.textColor = MSnipUITheme.toolbarInk
         summaryLabel.lineBreakMode = .byTruncatingTail
         GeekTheme.placeTwoLineStack(title, summaryLabel, x: 16, width: W - 116, centerY: 29, gap: 2)
         root.addSubview(title); root.addSubview(summaryLabel)
@@ -560,7 +560,7 @@ enum HotKeyConflictProbeStage {
         if history.count > 1 {
             let hdr = NSTextField(labelWithString: L("最近实测记录"))
             hdr.font = .systemFont(ofSize: 11.5, weight: .semibold)
-            hdr.textColor = GeekTheme.inkMuted
+            hdr.textColor = MSnipUITheme.toolbarInk
             GeekTheme.placeCentered(hdr, x: 16, width: 120, centerY: y + 10)
             container.addSubview(hdr)
 

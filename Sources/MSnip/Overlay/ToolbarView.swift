@@ -3,8 +3,8 @@ import CoreGraphics
 import Foundation
 import MSnipCore
 
-/// 截图选区下方的浅色紧凑悬浮主工具栏（复刻 PixPin 单行清爽工具条，支持左侧手柄自由拖拽位置）
-final class ToolbarView: NSView {
+/// 截图选区下方的悬浮主工具栏，支持左侧手柄自由拖拽位置。
+final class ToolbarView: GlassBarView {
     enum Action {
         case selectTool(ToolKind?)
         case toggleTextCapsule

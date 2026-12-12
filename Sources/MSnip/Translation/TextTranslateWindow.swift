@@ -268,7 +268,7 @@ final class TextTranslateWindowController: NSObject, NSWindowDelegate, NSTextVie
 
         let root = NSView(frame: panel.contentRect(forFrameRect: panel.frame))
         root.wantsLayer = true
-        panel.contentView = root
+        panel.setGlassRoot(root)
         self.window = panel
 
         speechPronouncer.onStateChanged = { [weak self] activeOwner in

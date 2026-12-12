@@ -97,8 +97,10 @@ final class RegionRecordingSession {
         )
         let bWin = Self.makePanel(frame: bFrame, ignoresMouse: true, contentView: borderView)
         let dWin = Self.makeDrawPanel(frame: screenRect, contentView: drawOverlayView)
-        let cWin = Self.makePanel(frame: controlBar.frame, ignoresMouse: false, aboveCanvas: true, contentView: controlBar)
-        let aWin = Self.makePanel(frame: annotationBar.frame, ignoresMouse: false, aboveCanvas: true, contentView: annotationBar)
+        let cWin = Self.makePanel(frame: controlBar.frame, ignoresMouse: false, aboveCanvas: true,
+                                  contentView: controlBar.glassPanelContent(inset: RecordingControlBarView.shadowPad))
+        let aWin = Self.makePanel(frame: annotationBar.frame, ignoresMouse: false, aboveCanvas: true,
+                                  contentView: annotationBar.glassPanelContent(inset: RecordingAnnotationBarView.shadowPad))
         self.borderWindow = bWin; self.drawWindow = dWin; self.controlWindow = cWin; self.annotationBarWindow = aWin
         setupDrawOverlayCallbacks()
         repositionControlWindow(around: screenRect, on: screen)

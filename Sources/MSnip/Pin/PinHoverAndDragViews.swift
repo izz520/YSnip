@@ -392,7 +392,7 @@ final class PinHoverBarPanel: NSPanel {
         case annotate, ocr, translate, copy, save, close
     }
 
-    let barView = PinHoverBarView()
+    let barView = PinHoverBarView(frame: NSRect(origin: .zero, size: PinHoverBarView.barSize))
 
     init() {
         super.init(
@@ -412,7 +412,7 @@ final class PinHoverBarPanel: NSPanel {
         self.hasShadow = true
         self.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         AppAppearanceCoordinator.bindFloatingPanelAppearance(self)
-        self.contentView = barView
+        self.contentView = barView.glassPanelContent()
     }
 
     override var canBecomeKey: Bool { false }
@@ -476,7 +476,7 @@ final class PinHoverBarView: NSView {
     private var isMouseInsideBar = false
     override var isFlipped: Bool { true }
 
-    override init(frame frameRect: NSRect = NSRect(origin: .zero, size: PinHoverBarView.barSize)) {
+    override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         updateTrackingAreas()
     }

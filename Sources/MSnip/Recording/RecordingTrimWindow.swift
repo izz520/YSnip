@@ -170,7 +170,6 @@ final class RecordingTrimWindowController: NSObject, NSWindowDelegate {
         win.hidesOnDeactivate = false
         win.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         win.appearance = GeekTheme.windowAppearance
-        win.backgroundColor = GeekTheme.windowBg
         win.level = .floating
         win.delegate = self
         win.onEscapePressed = { [weak self] in self?.handleEscapePriority() ?? false }
@@ -184,7 +183,7 @@ final class RecordingTrimWindowController: NSObject, NSWindowDelegate {
 
         let root = NSView(frame: NSRect(origin: .zero, size: frame.size))
         root.wantsLayer = true
-        win.contentView = root
+        win.setGlassRoot(root)
 
         // 1) 预览舞台 + 所见即所得裁切视口 + 剪映式 L 型手柄裁剪覆盖层
         let stageFrame = NSRect(x: 16, y: 178, width: W - 32, height: H - 214)
@@ -595,7 +594,6 @@ final class RecordingTrimWindowController: NSObject, NSWindowDelegate {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.window?.appearance = GeekTheme.windowAppearance
-                self.window?.backgroundColor = GeekTheme.windowBg
                 self.window?.contentView?.needsDisplay = true
                 self.timelineView?.needsDisplay = true
                 self.cropOverlay?.needsDisplay = true

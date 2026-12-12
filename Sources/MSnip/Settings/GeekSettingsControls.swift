@@ -455,7 +455,6 @@ extension TranslationSettingsWindow {
         MSnipOptionPopover.shared.closeIfShown()
         if let win = window {
             win.appearance = GeekTheme.windowAppearance
-            win.backgroundColor = GeekTheme.windowBg
             if let root = win.contentView { ResultWindowChrome.invalidateSubtree(root) }
         }
         tableView?.reloadData()

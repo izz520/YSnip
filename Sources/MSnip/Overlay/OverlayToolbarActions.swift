@@ -405,16 +405,16 @@ extension OverlayView {
         caliperView.ownerOverlay = self
         caliperView.frame = bounds
 
-        addSubview(hudPillView)
-        addSubview(shortcutTipsView)
-        addSubview(sidePills)
-        addSubview(cornerSlider)
-        addSubview(watermarkPanel)
-        addSubview(toolbar)
-        addSubview(subbar)
-        addSubview(saveMenu)
+        hudPillView.attach(to: self, radius: 5.5)
+        shortcutTipsView.attach(to: self, radius: 12)
+        sidePills.attach(to: self, radius: OverlaySidePillsView.barWidth * 0.5)
+        cornerSlider.attach(to: self)
+        watermarkPanel.attach(to: self)
+        toolbar.attach(to: self)
+        subbar.attach(to: self)
+        saveMenu.attach(to: self)
         addSubview(caliperView)
-        addSubview(magnifierView)
+        magnifierView.attach(to: self, radius: 8)
     }
 
     /// 按需扩容并绑定第 `index` 个二维码原位气泡视图（始终置于工具栏与弹窗下方，避免遮挡操作面板）
@@ -449,7 +449,7 @@ extension OverlayView {
                     self.needsDisplay = true
                 }
             }
-            addSubview(banner, positioned: .below, relativeTo: toolbar)
+            banner.attach(to: self, radius: OverlayQRBannerView.barHeight * 0.5, below: toolbar.backdrop)
             qrBanners.append(banner)
         }
         return qrBanners[index]

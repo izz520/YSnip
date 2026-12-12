@@ -78,10 +78,11 @@ final class CollageInlineEditorView: NSView {
         well.addSubview(imgV)
 
         let bDiv = GeekSurfaceView(frame: .zero, fill: GeekTheme.divider); addSubview(bDiv)
-        let bDock = GeekSurfaceView(frame: .zero, fill: GeekTheme.barBg); addSubview(bDock)
+        let bDock = GeekSurfaceView(frame: .zero); addSubview(bDock)
         toolbarView.isPinEditorMode = true; toolbarView.showsDragHandle = false; toolbarView.activeTool = .arrow
         subbarView.isPinEditorMode = true; subbarView.activeTool = .arrow
-        bDock.addSubview(toolbarView); bDock.addSubview(subbarView)
+        toolbarView.attach(to: bDock)
+        subbarView.attach(to: bDock)
 
         let handleBar: (ToolbarView.Action) -> Void = { [weak self] act in self?.handleToolbarAction(act) }
         toolbarView.onAction = handleBar; subbarView.onAction = handleBar

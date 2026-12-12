@@ -28,9 +28,8 @@ enum MSnipUITheme {
     static let borderHairline = dyn(light: rgb(0xEEEEEE), dark: rgb(0x2E2E2E))
     static let borderStrong   = dyn(light: .black.withAlphaComponent(0.16), dark: .white.withAlphaComponent(0.16))
 
-    static let menuBg         = dyn(light: .white, dark: rgb(0x1F1F1F))
+    static let glassTint      = dyn(light: .white.withAlphaComponent(0.78), dark: rgb(0x1E1E1F, alpha: 0.36))
     static let menuSelection  = dyn(light: rgb(0xF4F4F5), dark: rgb(0x363635))
-    static let toolbarBg      = dyn(light: .white, dark: rgb(0x1E1E1F))
     static let toolbarHover   = dyn(light: rgb(0xE5E5E5), dark: rgb(0x333333))
     static let toolbarInk     = dyn(light: rgb(0x515151), dark: rgb(0xE0E0E5))
     static let hudBg          = rgb(0x1E1E1E, alpha: 0.75)
@@ -58,7 +57,7 @@ enum MSnipUITheme {
         let r = bounds.insetBy(dx: 0.5, dy: 0.5)
         let cr = min(radius, min(r.width, r.height) * 0.5)
         ctx.saveGState()
-        ctx.setFillColor(toolbarBg.cgColor)
+        ctx.setFillColor(glassTint.cgColor)
         ctx.setStrokeColor(toolbarInk.withAlphaComponent(0.15).cgColor)
         ctx.setLineWidth(1)
         ctx.addPath(CGPath(roundedRect: r, cornerWidth: cr, cornerHeight: cr, transform: nil))
@@ -71,6 +70,7 @@ enum MSnipUITheme {
         guard view.window != nil,
               !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
               let layer = view.layer else { return }
+        if let bar = view as? GlassBarView { animateFloatingReveal(bar.backdrop, dy: dy) }
         let timing = CAMediaTimingFunction(controlPoints: 0.22, 1.0, 0.36, 1.0)
         let fade = CABasicAnimation(keyPath: "opacity")
         fade.fromValue = 0.0

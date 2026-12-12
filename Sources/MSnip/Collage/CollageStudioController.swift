@@ -132,7 +132,7 @@ final class CollageStudioController: NSObject, NSWindowDelegate, NSTextFieldDele
         win.isMovableByWindowBackground = true
         win.minSize = NSSize(width: 780, height: 504); win.isReleasedWhenClosed = false
         win.quickLook = quickLook
-        win.appearance = GeekTheme.windowAppearance; win.backgroundColor = GeekTheme.windowBg; win.delegate = self
+        win.appearance = GeekTheme.windowAppearance; win.delegate = self
         if appearanceObserver == nil {
             appearanceObserver = NotificationCenter.default.addObserver(forName: .msnipAppearanceDidChange, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor [weak self] in self?.applyTheme() }
@@ -157,8 +157,8 @@ final class CollageStudioController: NSObject, NSWindowDelegate, NSTextFieldDele
             } else { self.exportCollage(action: .save) }
         }
 
-        let root = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: 920, height: 600), fill: GeekTheme.windowBg)
-        let tBar = GeekSurfaceView(frame: .zero, fill: GeekTheme.barBg); root.addSubview(tBar)
+        let root = GeekSurfaceView(frame: NSRect(x: 0, y: 0, width: 920, height: 600))
+        let tBar = GeekSurfaceView(frame: .zero); root.addSubview(tBar)
         let tDiv = GeekSurfaceView(frame: .zero, fill: GeekTheme.divider); root.addSubview(tDiv)
         let tLbl = NSTextField(labelWithString: L("拼图")); tLbl.font = .systemFont(ofSize: 12.5, weight: .medium); tBar.addSubview(tLbl)
         let mPill = CollageMetaPillView(frame: .zero); tBar.addSubview(mPill)
@@ -298,7 +298,7 @@ final class CollageStudioController: NSObject, NSWindowDelegate, NSTextFieldDele
         let pnBtn = addBtn(in: iCard, L("贴图"), sym: "pin", style: .subtle, tip: L("将合成拼图贴到桌面")) { [weak self] in self?.exportCollage(action: .pin) }
         let svBtn = addBtn(in: iCard, L("保存"), sym: "square.and.arrow.down", style: .subtle, tip: L("保存高清拼图文件 (⌘S)")) { [weak self] in self?.exportCollage(action: .save) }
 
-        win.contentView = root
+        win.setGlassRoot(root)
         window = win; rootView = root; topBarView = tBar; topBarDivider = tDiv; titleLabel = tLbl; metaPill = mPill
         canvasView = canvas; stripCard = sCard; stripScrollView = sv; stripDocView = doc; stripDivider = sDiv
         addClipBtn = cBtn; addRecentBtn = rBtn; clearBtn = clrBtn; inspectorCard = iCard
@@ -428,7 +428,7 @@ extension CollageStudioController {
     }
 
     func applyTheme() {
-        window?.appearance = GeekTheme.windowAppearance; window?.backgroundColor = GeekTheme.windowBg
+        window?.appearance = GeekTheme.windowAppearance
         titleLabel?.textColor = GeekTheme.inkPrimary
         [layoutHeader, styleSection, labelsSection, exportSection].forEach { $0?.textColor = GeekTheme.inkPrimary }
         [alignLabel, aspectLabel, badgeLabel, watermarkLabel].forEach { $0?.textColor = GeekTheme.inkSecondary }

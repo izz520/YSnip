@@ -122,6 +122,8 @@ final class PermissionGuideController: NSObject, NSWindowDelegate, ReleasableWin
 
         let root = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: w, height: h))
         root.material = .popover; root.blendingMode = .behindWindow; root.state = .active
+        p.isOpaque = false
+        root.addGlassTint()
         p.contentView = root
 
         let header = buildHeaderView()

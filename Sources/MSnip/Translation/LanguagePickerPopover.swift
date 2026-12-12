@@ -27,7 +27,6 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
     private var tableView: NSTableView!
     private var rows: [RowItem] = []
     private var mode: PickerMode = .target(current: .autoZhEn, onPick: { _ in })
-    private var isDark = true
 
     private override init() {
         super.init()
@@ -62,7 +61,6 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
     private func present(anchoredTo anchorView: NSView, mode: PickerMode, dark: Bool) {
         if popover.isShown { popover.performClose(nil) }
         self.mode = mode
-        self.isDark = dark
 
         let isSourceMode: Bool
         switch mode {
@@ -74,7 +72,7 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
         let vc = NSViewController()
         let root = PickerRootView(frame: NSRect(x: 0, y: 0, width: W, height: H))
         root.wantsLayer = true
-        root.layer?.backgroundColor = ResultTheme.cgColor(MSnipUITheme.menuBg, dark: dark)
+        root.layer?.backgroundColor = ResultTheme.cgColor(MSnipUITheme.glassTint, dark: dark)
         vc.view = root
         popover.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         popover.contentSize = NSSize(width: W, height: H)
@@ -115,7 +113,7 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
             ? L("手动指定源语种可避免短词或小语种误判")
             : L("支持中英文与代码搜索 · 可直接输入粤语口语、文言文等"))
         tipLbl.font = .systemFont(ofSize: 11.0, weight: .regular)
-        tipLbl.textColor = dark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted
+        tipLbl.textColor = MSnipUITheme.toolbarInk
         tipLbl.lineBreakMode = .byTruncatingTail
         GeekTheme.placeCentered(tipLbl, x: 14, width: W - 28, centerY: 58.0)
         root.addSubview(tipLbl)
@@ -260,7 +258,7 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
         guard rows.indices.contains(row) else { return nil }
         switch rows[row] {
         case .header(let title):
-            return LangHeaderView(title: title, dark: isDark)
+            return LangHeaderView(title: title)
 
         case .option(let raw, let title, let sub, let isCustomAct):
             let currentRaw: String
@@ -269,7 +267,7 @@ final class LanguagePickerPopover: NSObject, NSTableViewDataSource, NSTableViewD
             case .source(let lang, _): currentRaw = lang.rawValue
             }
             let selected = (!isCustomAct && raw == currentRaw)
-            return LangRowView(title: title, subtitle: sub, selected: selected, highlightAccent: isCustomAct, dark: isDark)
+            return LangRowView(title: title, subtitle: sub, selected: selected, highlightAccent: isCustomAct)
         }
     }
 }
@@ -287,12 +285,12 @@ private final class PickerSymbolIcon: NSView {
 }
 
 private final class LangHeaderView: NSView {
-    let title: String; let dark: Bool
+    let title: String
     override var isFlipped: Bool { true }
-    init(title: String, dark: Bool) { self.title = title; self.dark = dark; super.init(frame: .zero) }
+    init(title: String) { self.title = title; super.init(frame: .zero) }
     @available(*, unavailable) required convenience init?(coder: NSCoder) { fatalError() }
     override func draw(_ dirtyRect: NSRect) {
-        let fg = dark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted
+        let fg = MSnipUITheme.toolbarInk
         GeekTheme.drawText(title, in: CGRect(x: 16, y: 2, width: max(40, bounds.width - 32), height: bounds.height - 2), font: .systemFont(ofSize: 11.0, weight: .semibold), color: fg)
     }
 }
@@ -306,12 +304,12 @@ private final class ClickableLangTableView: NSTableView {
 }
 
 private final class LangRowView: NSView {
-    let title: String; let subtitle: String?; let selected: Bool; let highlightAccent: Bool; let dark: Bool
+    let title: String; let subtitle: String?; let selected: Bool; let highlightAccent: Bool
     private var hovered = false { didSet { if oldValue != hovered { needsDisplay = true } } }
     override var isFlipped: Bool { true }
 
-    init(title: String, subtitle: String?, selected: Bool, highlightAccent: Bool, dark: Bool) {
-        self.title = title; self.subtitle = subtitle; self.selected = selected; self.highlightAccent = highlightAccent; self.dark = dark
+    init(title: String, subtitle: String?, selected: Bool, highlightAccent: Bool) {
+        self.title = title; self.subtitle = subtitle; self.selected = selected; self.highlightAccent = highlightAccent
         super.init(frame: .zero)
         self.toolTip = subtitle.map { "\($0.isEmpty ? title : "\(title) · \($0)")" } ?? title
         addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
@@ -344,7 +342,7 @@ private final class LangRowView: NSView {
             let subW = GeekTheme.measureTextWidth(sub, font: subFont)
             let titleW = GeekTheme.measureTextWidth(title, font: titleFont)
             if leftX + min(titleW, 180) + 12 + subW <= bounds.width - 14 {
-                GeekTheme.drawText(sub, in: CGRect(x: bounds.width - subW - 16, y: 0, width: subW + 2, height: bounds.height), font: subFont, color: dark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted, align: .right)
+                GeekTheme.drawText(sub, in: CGRect(x: bounds.width - subW - 16, y: 0, width: subW + 2, height: bounds.height), font: subFont, color: MSnipUITheme.toolbarInk, align: .right)
                 maxTitleRight = bounds.width - subW - 24
             }
         }

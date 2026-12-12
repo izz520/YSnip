@@ -90,8 +90,6 @@ enum ResultWindowChrome {
     @MainActor
     static func applyAppearance(to window: NSWindow, dark: Bool) {
         window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-        window.backgroundColor = ResultTheme.canvasBg
-        window.contentView?.layer?.backgroundColor = ResultTheme.cgColor(ResultTheme.canvasBg, dark: dark)
     }
 
     /// 高于置顶贴图（.floating=3）与贴图操作/编辑条（.floating+1=4），低于系统模态弹窗（.modalPanel=8）与菜单栏（.mainMenu=24）
@@ -182,7 +180,7 @@ enum ResultWindowChrome {
     }
 
     static func styleCardLayer(_ view: NSView?, dark: Bool) {
-        view?.layer?.backgroundColor = ResultTheme.cgColor(ResultTheme.cardSolid, dark: dark)
+        view?.layer?.backgroundColor = ResultTheme.cgColor(ResultTheme.glassTint, dark: dark)
         view?.layer?.borderColor = ResultTheme.cgColor(ResultTheme.borderHairline, dark: dark)
     }
 

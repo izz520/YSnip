@@ -250,7 +250,7 @@ extension LatexResultController {
         let root = NSView(frame: NSRect(x: 0, y: 0, width: 840, height: 540))
         root.wantsLayer = true
         root.autoresizingMask = [.width, .height]
-        win.contentView = root
+        win.setGlassRoot(root)
         buildUI(in: root)
         self.window = win
         applyWindowTheme(dark: ResultWindowChrome.prefersDarkAppearance)

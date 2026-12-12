@@ -310,7 +310,7 @@ extension ToolbarView {
 // MARK: - 二级属性工具栏视图
 
 /// 二级标注样式悬浮子栏：承载「子形态切换 + 连续可拖拽大小进度条（支持方向键/滚轮同步）+ 预设颜色 + 吸管」
-final class ToolbarSubbarView: NSView {
+final class ToolbarSubbarView: GlassBarView {
     var onAction: ((ToolbarView.Action) -> Void)?
 
     var activeTool: ToolKind? { didSet { if oldValue != activeTool { refresh() } } }

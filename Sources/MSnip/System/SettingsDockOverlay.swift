@@ -44,6 +44,7 @@ private final class SettingsAccessoryCardView: NSView {
         effectView.layer?.cornerRadius = 13
         effectView.layer?.cornerCurve = .continuous
         effectView.layer?.masksToBounds = true
+        effectView.addGlassTint()
         addSubview(effectView)
 
         borderOverlay.frame = bounds

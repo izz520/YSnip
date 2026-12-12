@@ -165,7 +165,7 @@ final class OptionRowView: NSView {
                     sub,
                     in: CGRect(x: bounds.width - subW - 14, y: 0, width: subW + 2, height: bounds.height),
                     font: subFont,
-                    color: dark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted,
+                    color: MSnipUITheme.toolbarInk,
                     align: .right
                 )
                 maxTitleRight = bounds.width - subW - 22

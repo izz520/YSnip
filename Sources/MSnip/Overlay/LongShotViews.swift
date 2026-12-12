@@ -512,7 +512,7 @@ extension LongShotSession {
 
         let pp = makeLongShotPanel(frame: NSRect(x: 0, y: 0, width: 200, height: 260), ignoresMouse: true)
         let pv = LongShotPreviewView(frame: NSRect(x: 0, y: 0, width: 200, height: 260))
-        pp.contentView = pv
+        pp.contentView = pv.glassPanelContent()
         self.previewPanel = pp
         self.previewView = pv
 
@@ -527,7 +527,7 @@ extension LongShotSession {
         let cv = LongShotControlBarView()
         cv.pinHint = pinHint
         cv.onAction = { [weak self] act in self?.handleControlAction(act) }
-        cp.contentView = cv
+        cp.contentView = cv.glassPanelContent()
         self.controlPanel = cp
         self.controlView = cv
 

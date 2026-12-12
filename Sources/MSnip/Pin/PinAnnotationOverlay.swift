@@ -386,8 +386,8 @@ final class PinToolbarPanel: NSPanel {
         self.hasShadow = false
         self.acceptsMouseMovedEvents = true
         AppAppearanceCoordinator.bindFloatingPanelAppearance(self)
-        container.addSubview(subbarView)
-        container.addSubview(barView)
+        subbarView.attach(to: container, blending: .behindWindow)
+        barView.attach(to: container, blending: .behindWindow)
         self.contentView = container
         barView.onDraggedOrigin = { [weak self] barOrigin in
             guard let self else { return }

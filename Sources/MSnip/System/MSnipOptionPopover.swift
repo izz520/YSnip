@@ -247,7 +247,7 @@ final class MSnipOptionPopover: NSObject, NSPopoverDelegate, NSTableViewDataSour
         let root = OptionPopoverRootView(frame: NSRect(x: 0, y: 0, width: popoverWidth, height: totalH))
         root.autoresizesSubviews = false
         root.wantsLayer = true
-        root.layer?.backgroundColor = ResultTheme.cgColor(MSnipUITheme.menuBg, dark: isDark)
+        root.layer?.backgroundColor = ResultTheme.cgColor(MSnipUITheme.glassTint, dark: isDark)
         vc.view = root
 
         buildContent(in: root)
@@ -331,7 +331,7 @@ final class MSnipOptionPopover: NSObject, NSPopoverDelegate, NSTableViewDataSour
             if let sub = headerSubtitle, !sub.isEmpty {
                 let sLbl = NSTextField(labelWithString: sub)
                 sLbl.font = .systemFont(ofSize: 10.5, weight: .regular)
-                sLbl.textColor = isDark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted
+                sLbl.textColor = MSnipUITheme.toolbarInk
                 sLbl.lineBreakMode = .byTruncatingTail
                 GeekTheme.placeCentered(sLbl, x: 12, width: W - 24, centerY: 32.0)
                 root.addSubview(sLbl)
@@ -413,7 +413,7 @@ final class MSnipOptionPopover: NSObject, NSPopoverDelegate, NSTableViewDataSour
 
         let empty = NSTextField(labelWithString: emptyMessage)
         empty.font = .systemFont(ofSize: 12.0, weight: .regular)
-        empty.textColor = isDark ? GeekTheme.inkMuted : MSnipUITheme.inkMuted
+        empty.textColor = MSnipUITheme.toolbarInk
         empty.alignment = .center
         empty.isHidden = true
         GeekTheme.placeCentered(empty, x: 12, width: W - 24, centerY: listTopY + fixedListHeight * 0.5)

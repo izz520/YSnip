@@ -331,7 +331,7 @@ extension OverlayView {
 // MARK: - 快存目标目录弹出菜单
 
 /// 截图工具栏「下载保存」按钮的悬浮快捷目录选择弹层（渲染在 OverlayView 内部，零层级遮挡、点击目录秒存）
-final class OverlaySaveMenuView: NSView {
+final class OverlaySaveMenuView: GlassBarView {
     enum Choice {
         case folder(String)
         case saveAsPanel
@@ -496,7 +496,7 @@ final class OverlaySaveMenuView: NSView {
 }
 
 /// 独立缓存的尺寸/状态胶囊视图（主次分色 + 四向外部避让 + 静态 `shadowPath`，过渡滑行期间仅 GPU 移动坐标，零文本重绘）
-final class OverlayHudPillView: NSView {
+final class OverlayHudPillView: GlassBarView {
     private static let primaryFont = NSFont.monospacedDigitSystemFont(ofSize: 11.5, weight: .semibold)
     private static let detailFont = NSFont.monospacedDigitSystemFont(ofSize: 11.0, weight: .medium)
     private static let primaryAttrs: [NSAttributedString.Key: Any] = [.font: primaryFont]
@@ -566,17 +566,17 @@ final class OverlayHudPillView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard !currentPrimary.isEmpty, let ctx = NSGraphicsContext.current?.cgContext else { return }
         let pill = CGPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 5.5, cornerHeight: 5.5, transform: nil)
-        ctx.setFillColor(MSnipUITheme.hudBg.cgColor)
+        ctx.setFillColor(MSnipUITheme.glassTint.cgColor)
         ctx.addPath(pill); ctx.fillPath()
         ctx.setStrokeColor(MSnipUITheme.borderStrong.cgColor)
         ctx.setLineWidth(1.0)
         ctx.addPath(pill); ctx.strokePath()
         let x: CGFloat = 7
         GeekTheme.drawText(currentPrimary, in: CGRect(x: x, y: 0, width: primaryW + 1, height: bounds.height),
-                           font: Self.primaryFont, color: MSnipUITheme.hudInk, align: .left)
+                           font: Self.primaryFont, color: MSnipUITheme.inkPrimary, align: .left)
         if !currentDetail.isEmpty {
             GeekTheme.drawText(currentDetail, in: CGRect(x: x + primaryW + 5, y: 0, width: detailW + 1, height: bounds.height),
-                               font: Self.detailFont, color: MSnipUITheme.hudInk, align: .left)
+                               font: Self.detailFont, color: MSnipUITheme.inkPrimary, align: .left)
         }
     }
 }

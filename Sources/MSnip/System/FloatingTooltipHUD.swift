@@ -136,7 +136,9 @@ enum FloatingTooltipHUD {
             np.backgroundColor = .clear
             np.hasShadow = false
             np.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
-            np.contentView = bv
+            AppAppearanceCoordinator.bindFloatingPanelAppearance(np)
+            bv.autoresizingMask = [.width, .height]
+            np.contentView = bv.glassPanelContent(radius: TooltipBubbleView.corner, inset: pad)
             panel = np
             p = np
         }
@@ -172,11 +174,12 @@ private final class TooltipBubbleView: NSView {
     private static let font = NSFont.systemFont(ofSize: 11.5, weight: .medium)
     private static let titleFont = NSFont.systemFont(ofSize: 12.0, weight: .semibold)
     private static let bodyFont = NSFont.systemFont(ofSize: 11.5, weight: .regular)
-    private static let textColor = MSnipUITheme.rgb(0xFAFAFA)
-    private static let bodyColor = MSnipUITheme.rgb(0xE5E5E5)
+    private static let textColor = MSnipUITheme.inkPrimary
+    private static let bodyColor = MSnipUITheme.toolbarInk
 
     var text: String = ""
     var maxCardWidth: CGFloat = 560
+    static let corner: CGFloat = 8
     override var isFlipped: Bool { true }
 
     private func buildRichAttributedString() -> NSAttributedString {
@@ -256,18 +259,17 @@ private final class TooltipBubbleView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext, !text.isEmpty else { return }
         let r = bounds.insetBy(dx: Self.shadowPad, dy: Self.shadowPad)
-        let corner: CGFloat = text.contains("\n\n") ? 9.0 : 7.5
-        let path = CGPath(roundedRect: r, cornerWidth: corner, cornerHeight: corner, transform: nil)
+        let path = CGPath(roundedRect: r, cornerWidth: Self.corner, cornerHeight: Self.corner, transform: nil)
         ctx.saveGState()
         ctx.setShadow(offset: CGSize(width: 0, height: -3), blur: 8, color: NSColor.black.withAlphaComponent(0.28).cgColor)
-        ctx.setFillColor(MSnipUITheme.rgb(0x1E1E1E, alpha: 0.95).cgColor)
+        ctx.setFillColor(MSnipUITheme.glassTint.cgColor)
         ctx.addPath(path); ctx.fillPath()
         ctx.restoreGState()
 
         ctx.saveGState()
-        ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.16).cgColor)
+        ctx.setStrokeColor(MSnipUITheme.borderStrong.cgColor)
         ctx.setLineWidth(0.75)
-        ctx.addPath(CGPath(roundedRect: r.insetBy(dx: 0.4, dy: 0.4), cornerWidth: corner, cornerHeight: corner, transform: nil))
+        ctx.addPath(CGPath(roundedRect: r.insetBy(dx: 0.4, dy: 0.4), cornerWidth: Self.corner, cornerHeight: Self.corner, transform: nil))
         ctx.strokePath()
         ctx.restoreGState()
 

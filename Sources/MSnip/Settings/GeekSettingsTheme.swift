@@ -36,7 +36,7 @@ enum GeekTheme {
 
     static let windowBg     = MSnipUITheme.canvasBg
     static let barBg        = windowBg
-    static let cardBg       = MSnipUITheme.cardBg
+    static let cardBg       = MSnipUITheme.glassTint
     static let controlBg    = MSnipUITheme.dyn(light: .white, dark: MSnipUITheme.rgb(0x262626))
     static let controlHover = MSnipUITheme.hoverFill
     static let segTrackBg   = MSnipUITheme.dyn(light: MSnipUITheme.rgb(0xE5E5E5), dark: MSnipUITheme.rgb(0x232323))

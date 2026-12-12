@@ -58,7 +58,7 @@ final class DelayedCaptureController {
         p.hasShadow = true
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
         AppAppearanceCoordinator.bindFloatingPanelAppearance(p)
-        p.contentView = view
+        p.contentView = view.glassPanelContent(radius: sz.height * 0.5)
         p.orderFrontRegardless()
 
         self.panel = p

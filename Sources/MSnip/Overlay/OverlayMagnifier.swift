@@ -8,7 +8,7 @@ import QuartzCore
 /// 零 `NSView.draw` 纯 GPU 分层光标放大镜视图：
 /// - 卡片圆角底衬、静态阴影路径、十字准星网格、底部快捷键图例全部预烘焙进独立 GPU `CALayer`（移动过程 0 重绘）；
 /// - 15×9（540 字节）微切片直投 `magnificationFilter = .nearest` 硬件放大，仅 180×44 读数条通过 CoreText `CTLineDraw` 更新（~0.03ms）。
-final class OverlayMagnifierLayerView: NSView {
+final class OverlayMagnifierLayerView: GlassBarView {
     private static let srgb = ColorSpaces.sRGB
     private static let coordFont = NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .semibold)
     private static let coordRelFont = NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .bold)
@@ -102,10 +102,10 @@ final class OverlayMagnifierLayerView: NSView {
 
     private func syncAppearanceLayers() {
         effectiveAppearance.performAsCurrentDrawingAppearance {
-            cardLayer.backgroundColor = MSnipUITheme.hudBg.cgColor
-            swatchLayer.borderColor = NSColor.white.withAlphaComponent(0.16).cgColor
-            dividerLayer.backgroundColor = NSColor.white.withAlphaComponent(0.12).cgColor
-            borderLayer.borderColor = NSColor.white.withAlphaComponent(0.16).cgColor
+            cardLayer.backgroundColor = MSnipUITheme.glassTint.cgColor
+            swatchLayer.borderColor = MSnipUITheme.borderStrong.cgColor
+            dividerLayer.backgroundColor = MSnipUITheme.borderStrong.cgColor
+            borderLayer.borderColor = MSnipUITheme.borderStrong.cgColor
         }
     }
 
@@ -237,7 +237,7 @@ final class OverlayMagnifierLayerView: NSView {
 
         let cAttrs: [CFString: Any] = [
             kCTFontAttributeName: useRelative ? coordRelFont : coordFont,
-            kCTForegroundColorAttributeName: (useRelative ? MSnipUITheme.accent : MSnipUITheme.hudInk).cgColor
+            kCTForegroundColorAttributeName: (useRelative ? MSnipUITheme.accent : MSnipUITheme.inkPrimary).cgColor
         ]
         let line1 = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, coordText as CFString, cAttrs as CFDictionary)!)
         let w1 = CGFloat(CTLineGetTypographicBounds(line1, nil, nil, nil))
@@ -246,7 +246,7 @@ final class OverlayMagnifierLayerView: NSView {
 
         let vAttrs: [CFString: Any] = [
             kCTFontAttributeName: colorFont,
-            kCTForegroundColorAttributeName: MSnipUITheme.hudInk.cgColor
+            kCTForegroundColorAttributeName: MSnipUITheme.inkPrimary.cgColor
         ]
         let line2 = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, colorText as CFString, vAttrs as CFDictionary)!)
         let w2 = CGFloat(CTLineGetTypographicBounds(line2, nil, nil, nil))
@@ -269,11 +269,11 @@ extension OverlayView {
 
     private static let miniKeyAttrs: [NSAttributedString.Key: Any] = [
         .font: NSFont.systemFont(ofSize: 9.5, weight: .bold),
-        .foregroundColor: MSnipUITheme.hudInk
+        .foregroundColor: MSnipUITheme.inkPrimary
     ]
     private static let miniLabelAttrs: [NSAttributedString.Key: Any] = [
         .font: NSFont.systemFont(ofSize: 10.0, weight: .medium),
-        .foregroundColor: MSnipUITheme.hudInk
+        .foregroundColor: MSnipUITheme.inkPrimary
     ]
 
     var shouldShowMagnifier: Bool { isMagnifierVisible(at: lastMousePoint) }
@@ -432,9 +432,9 @@ extension OverlayView {
         let kNs = key as NSString, kSz = kNs.size(withAttributes: keyAttrs)
         let capRect = CGRect(x: x, y: y, width: max(16, ceil(kSz.width + 6)), height: 13.5)
         let capPath = CGPath(roundedRect: capRect.insetBy(dx: 0.5, dy: 0.5), cornerWidth: 3.0, cornerHeight: 3.0, transform: nil)
-        ctx.setFillColor((activeTint?.withAlphaComponent(0.14) ?? NSColor.white.withAlphaComponent(0.10)).cgColor)
+        ctx.setFillColor((activeTint?.withAlphaComponent(0.14) ?? MSnipUITheme.toolbarInk.withAlphaComponent(0.10)).cgColor)
         ctx.addPath(capPath); ctx.fillPath()
-        ctx.setStrokeColor((activeTint?.withAlphaComponent(0.75) ?? NSColor.white.withAlphaComponent(0.16)).cgColor)
+        ctx.setStrokeColor((activeTint?.withAlphaComponent(0.75) ?? MSnipUITheme.borderStrong).cgColor)
         ctx.setLineWidth(0.8); ctx.addPath(capPath); ctx.strokePath()
         kNs.draw(at: CGPoint(x: round(capRect.midX - kSz.width * 0.5), y: round(capRect.midY - kSz.height * 0.5)), withAttributes: keyAttrs)
         let lNs = label as NSString, lSz = lNs.size(withAttributes: lblAttrs)

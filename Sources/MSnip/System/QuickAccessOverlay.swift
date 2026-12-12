@@ -101,7 +101,7 @@ final class QuickAccessOverlayController {
         activeTargetFrame = target
 
         let panel = ToastPanel(frame: target.offsetBy(dx: 24, dy: 0), interactive: true)
-        panel.contentView = card
+        panel.contentView = card.glassPanelContent(radius: 12.5, inset: QuickAccessCardView.shadowPad)
         panel.alphaValue = 0.0
         panel.orderFrontRegardless()
         NSAnimationContext.runAnimationGroup { ctx in
@@ -446,7 +446,7 @@ final class QuickAccessCardView: NSView, NSDraggingSource {
         let c = cardRect(), path = CGPath(roundedRect: c, cornerWidth: 12.5, cornerHeight: 12.5, transform: nil)
 
         ctx.saveGState()
-        ctx.setFillColor(MSnipUITheme.cardBg.cgColor)
+        ctx.setFillColor(MSnipUITheme.glassTint.cgColor)
         ctx.addPath(path); ctx.fillPath()
         ctx.restoreGState()
 

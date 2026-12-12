@@ -319,7 +319,7 @@ private final class ProviderPickerHeaderView: NSView {
     init(title: String) { self.title = title; super.init(frame: .zero) }
     @available(*, unavailable) required convenience init?(coder: NSCoder) { fatalError() }
     override func draw(_ dirtyRect: NSRect) {
-        GeekTheme.drawText(title, in: CGRect(x: 12, y: 4, width: max(40, bounds.width - 24), height: bounds.height - 4), font: .systemFont(ofSize: 11.0, weight: .semibold), color: GeekTheme.inkMuted)
+        GeekTheme.drawText(title, in: CGRect(x: 12, y: 4, width: max(40, bounds.width - 24), height: bounds.height - 4), font: .systemFont(ofSize: 11.0, weight: .semibold), color: MSnipUITheme.toolbarInk)
     }
 }
 

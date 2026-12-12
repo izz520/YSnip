@@ -138,7 +138,7 @@ extension OverlayView {
             v.onSwitchTargetLang = { [weak self] lang in self?.activateInPlaceTranslate(targetLangOverride: lang) }
             v.onOpenDualPane = { [weak self] in self?.exportAndFinish(mode: .translateWindow) }
             v.onExitInPlace = { [weak self] in self?.deactivateInPlaceTranslate() }
-            addSubview(v, positioned: .below, relativeTo: toolbar)
+            addSubview(v, positioned: .below, relativeTo: toolbar.backdrop)
             inPlaceTranslateView = v
             return v
         }()

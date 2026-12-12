@@ -92,7 +92,9 @@ final class HistoryPreviewController: NSObject, NSWindowDelegate, ReleasableWind
         let view = LiveTextImageView(scaling: .scaleProportionallyUpOrDown)
         view.frame = NSRect(x: 0, y: 0, width: 640, height: 420)
         view.autoresizingMask = [.width, .height]
-        win.contentView = view
+        let root = NSView(frame: view.frame)
+        root.addSubview(view)
+        win.setGlassRoot(root)
         self.liveImageView = view
         self.window = win
         applyTheme()
@@ -108,7 +110,6 @@ final class HistoryPreviewController: NSObject, NSWindowDelegate, ReleasableWind
 
     private func applyTheme() {
         window?.appearance = GeekTheme.windowAppearance
-        window?.backgroundColor = GeekTheme.windowBg
     }
 
     private func step(by delta: Int) {

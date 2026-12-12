@@ -240,11 +240,12 @@ final class SelectionBubbleController: NSObject {
             guard let self, let view = bubbleView else { return }
             self.presentContextMenu(for: view, event: event)
         }
-        p.contentView = bubbleView
-        bubbleView.wantsLayer = true
+        let root = bubbleView.glassPanelContent(radius: bubbleView.bounds.height * 0.5, inset: 0.75)
+        root.wantsLayer = true
+        p.contentView = root
         p.alphaValue = 0
         p.orderFrontRegardless()
-        if let layer = bubbleView.layer {
+        if let layer = root.layer {
             let scaleAnim = CABasicAnimation(keyPath: "transform.scale")
             scaleAnim.fromValue = 0.88
             scaleAnim.toValue = 1.0
@@ -424,10 +425,13 @@ final class SelectionBubbleView: NSView {
         let r = bounds.insetBy(dx: 0.75, dy: 0.75)
         let path = CGPath(ellipseIn: r, transform: nil)
         ctx.saveGState()
-        let bg = (pressed || hovered) ? ResultTheme.activeSoftFill : ResultTheme.cardSolid.withAlphaComponent(0.96)
         let border = (pressed || hovered) ? ResultTheme.accent.withAlphaComponent(0.65) : ResultTheme.borderStrong
-        ctx.setFillColor(bg.cgColor)
+        ctx.setFillColor(ResultTheme.glassTint.cgColor)
         ctx.addPath(path); ctx.fillPath()
+        if pressed || hovered {
+            ctx.setFillColor(ResultTheme.activeSoftFill.cgColor)
+            ctx.addPath(path); ctx.fillPath()
+        }
         ctx.setStrokeColor(border.cgColor)
         ctx.setLineWidth(1.0)
         ctx.addPath(path); ctx.strokePath()

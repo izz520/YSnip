@@ -4,7 +4,7 @@ import Foundation
 import MSnipCore
 
 /// 选区右侧紧凑三联一体化竖向胶囊（停留在当前页面实时调节圆角比例、快捷水印与整窗对齐）
-final class OverlaySidePillsView: NSView {
+final class OverlaySidePillsView: GlassBarView {
     enum PillAction {
         case cycleCorner(optionHeld: Bool)
         case toggleWatermark(optionHeld: Bool)
@@ -491,7 +491,7 @@ private final class BarcodeMenuActionProxy: NSObject {
 // MARK: - 选区右侧圆角比例悬浮滑块（可拖拽 / 滚轮 / 数字直输）
 
 /// 选区右侧圆角比例悬浮胶囊（支持点击跳转、丝滑拖拽 0%~100%、滚轮微调与数字直接输入）
-final class OverlayCornerSliderView: NSView, NSTextFieldDelegate {
+final class OverlayCornerSliderView: GlassBarView, NSTextFieldDelegate {
     var ratio: CGFloat = 0 {
         didSet {
             let clamped = min(1.0, max(0.0, ratio))

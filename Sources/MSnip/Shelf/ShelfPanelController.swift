@@ -258,6 +258,7 @@ final class ShelfPanelController {
         ev.material = .popover; ev.blendingMode = .behindWindow; ev.state = .active
         ev.wantsLayer = true; ev.layer?.cornerRadius = 14; ev.layer?.cornerCurve = .continuous; ev.layer?.masksToBounds = true; ev.layer?.borderWidth = 0.75
 
+        ev.addGlassTint()
         let root = ShelfClotheslineView(frame: initRect)
         root.onPointerMoved = { [weak self] in self?.syncHoverWithCurrentMouse() }
         root.onPointerExited = { [weak self] in self?.clearAllHoverStates() }
