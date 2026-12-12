@@ -20,18 +20,14 @@ RES_DIR="$CONTENTS/Resources"
 
 HOST_ARCH="$(uname -m)"
 TARGET_ARCH="$HOST_ARCH"
-RELEASE=0
-LOCAL_CERT=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --native)     TARGET_ARCH="$HOST_ARCH"; shift ;;
         --arch)
             [ $# -ge 2 ] || { echo "❌ --arch 需要 arm64 或 x86_64" >&2; exit 1; }
             TARGET_ARCH="$2"; shift 2 ;;
-        --release)    RELEASE=1; shift ;;
-        --local-cert) LOCAL_CERT=1; shift ;;
         *)
-            echo "❌ 未知参数: $1（支持 --native / --arch arm64|x86_64 / --release / --local-cert）" >&2
+            echo "❌ 未知参数: $1（支持 --native / --arch arm64|x86_64）" >&2
             exit 1
             ;;
     esac
@@ -43,12 +39,6 @@ case "$TARGET_ARCH" in
     *) echo "❌ 不支持的架构: ${TARGET_ARCH}（arm64 / x86_64）" >&2; exit 1 ;;
 esac
 MIN_MACOS="14.0"
-
-# --release：用 Developer ID 证书签名并提交 Apple 公证（scripts/notarize.sh），证书或凭据缺失时在编译前就中断
-if [ "$RELEASE" = "1" ]; then
-    echo "==> 发版模式：检查 Developer ID 证书与公证凭据..."
-    bash "$ROOT_DIR/scripts/notarize.sh" --check
-fi
 
 echo "==> [1/5] 运行单文件行数守门检查 (≤ 800 行)..."
 OVER_LIMIT=0
@@ -224,31 +214,9 @@ cat > "$CONTENTS/Info.plist" << EOF
 </plist>
 EOF
 
-if [ "$RELEASE" = "1" ]; then
-    bash "$ROOT_DIR/scripts/notarize.sh" "$APP_BUNDLE"
-elif [ "$LOCAL_CERT" = "1" ]; then
-    SIGN_ID="${MSNIP_SIGN_IDENTITY:-}"
-    if [ -z "$SIGN_ID" ]; then
-        DETECTED_CERT="$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/MSnip Local Signer|Apple Development/ && !s {print $2; s=1}')"
-        SIGN_ID="${DETECTED_CERT:--}"
-    fi
-    if [ "$SIGN_ID" != "-" ]; then
-        echo "  ✓ 使用本机开发固定证书签名 ($SIGN_ID) — 仅限本机自用，升级免重授权限"
-        codesign --force --options runtime --identifier "$BUNDLE_ID" --sign "$SIGN_ID" "$APP_BUNDLE"
-    else
-        echo "  ✓ 未找到本机开发证书，回退 ad-hoc 签名"
-        codesign --force --options runtime --identifier "$BUNDLE_ID" --sign - "$APP_BUNDLE"
-    fi
-else
-    # 公开发布（非 --release 公证）默认强制使用 ad-hoc 签名：严禁把仅本机信任的自签名证书 MSnip Local Signer 签进分发包，
-    # 否则其他 Mac 的 macOS TCC 校验不受信任根证书会永远失败，导致用户陷入「反复提示授权」死循环。
-    echo "  ✓ 使用通用 ad-hoc 签名（可跨机器正常授权；本机开发免重授权限请走 scripts/install.sh --rebuild）"
-    codesign --force --options runtime --identifier "$BUNDLE_ID" --sign - "$APP_BUNDLE"
-    if codesign -dvvv "$APP_BUNDLE" 2>&1 | grep -q "Authority=MSnip Local Signer"; then
-        echo "  ❌ 守门拦截：公开发布包误含本机自签名证书 MSnip Local Signer" >&2
-        exit 1
-    fi
-fi
+echo "  ✓ 使用临时签名（ad-hoc），无需开发者证书"
+codesign --force --options runtime --identifier "$BUNDLE_ID" --sign - "$APP_BUNDLE"
+codesign --verify --deep --strict "$APP_BUNDLE"
 
 echo "==> [5/5] 校验体积红线并生成分发产物..."
 APP_KB="$(du -sk "$APP_BUNDLE" | awk '{print $1}')"
@@ -257,11 +225,8 @@ if [ "$APP_KB" -gt "$SIZE_LIMIT_KB" ]; then
     exit 1
 fi
 
-ZIP_PATH=""
-if [ "$LOCAL_CERT" = "0" ]; then
-    ZIP_PATH="$DIST_DIR/${APP_NAME}-v${VERSION}-macOS-${TARGET_ARCH}.zip"
-    ditto -c -k --keepParent "$APP_BUNDLE" "$ZIP_PATH"
-fi
+ZIP_PATH="$DIST_DIR/${APP_NAME}-v${VERSION}-macOS-${TARGET_ARCH}.zip"
+ditto -c -k --keepParent "$APP_BUNDLE" "$ZIP_PATH"
 
 echo ""
 echo "=========================================="
@@ -270,13 +235,6 @@ echo "  App 路径: $APP_BUNDLE"
 echo "  二进制架构: $(file "$MACOS_DIR/$APP_NAME" | sed 's/.*: //')"
 echo "  图标大小: $(du -sh "$RES_DIR/AppIcon.icns" | awk '{print $1}')"
 echo "  App 总大小: $(du -sh "$APP_BUNDLE" | awk '{print $1}') (${APP_KB} KB ≤ ${SIZE_LIMIT_KB} KB)"
-if [ -n "$ZIP_PATH" ]; then
-    echo "  Zip 包大小: $(du -sh "$ZIP_PATH" | awk '{print $1}') ($(basename "$ZIP_PATH"))"
-    echo "  Zip SHA256: $(shasum -a 256 "$ZIP_PATH" | awk '{print $1}')"
-else
-    echo "  本机自用模式（--local-cert）：已跳过生成公开分发 Zip，防止本机自签名证书外泄"
-fi
+echo "  Zip 包大小: $(du -sh "$ZIP_PATH" | awk '{print $1}') ($(basename "$ZIP_PATH"))"
+echo "  Zip SHA256: $(shasum -a 256 "$ZIP_PATH" | awk '{print $1}')"
 echo "=========================================="
-if [ "$RELEASE" = "1" ]; then
-    echo "  已用 Developer ID 签名并完成 Apple 公证与盖章"
-fi

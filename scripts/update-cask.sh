@@ -4,10 +4,9 @@
 #
 # 哈希必须取自用户实际会下载的那个文件：本机重新打包得到的 Zip 字节不同，用本机哈希会让所有 brew 用户安装失败。
 #
-# 用法：bash scripts/update-cask.sh [版本号] [--dir <目录>] [--notarized]
+# 用法：bash scripts/update-cask.sh [版本号] [--dir <目录>]
 #   版本号        省略时读取仓库根目录的 VERSION
 #   --dir <目录>  不下载，直接用该目录下的两个 Zip；只能是与上传到 Release 的完全相同的文件（发版 workflow 用）
-#   --notarized   发布包已经过 Apple 公证：不再生成清除隔离属性的 postflight
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,7 +15,6 @@ REPO_URL="https://github.com/izz520/YSnip"
 
 VERSION=""
 LOCAL_DIR=""
-NOTARIZED=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --dir)
@@ -24,7 +22,6 @@ while [ $# -gt 0 ]; do
             LOCAL_DIR="$2"
             shift 2
             ;;
-        --notarized) NOTARIZED=1; shift ;;
         -*) echo "❌ 未知参数: $1" >&2; exit 1 ;;
         *) VERSION="$1"; shift ;;
     esac
@@ -79,20 +76,6 @@ sha_for_arch() {
 SHA_ARM="$(sha_for_arch arm64)"
 SHA_INTEL="$(sha_for_arch x86_64)"
 
-POSTFLIGHT=""
-if [ "$NOTARIZED" != "1" ]; then
-    # 未公证的包从浏览器下载会带隔离标记；Homebrew 安装后顺手清除，用户首次打开不被 Gatekeeper 拦下
-    # Homebrew 7 起旧的 postflight 块已弃用，改用声明式 postflight_steps（run 需声明可写路径）
-    POSTFLIGHT='
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/YSnip.app"],
-        writable_paths: ["YSnip.app"],
-        writable_base:  :appdir
-  end
-'
-fi
-
 cat > "$TMP_DIR/ysnip.rb" <<EOF
 cask "ysnip" do
   arch arm: "arm64", intel: "x86_64"
@@ -109,7 +92,7 @@ cask "ysnip" do
   depends_on macos: :sonoma
 
   app "YSnip.app"
-${POSTFLIGHT}
+
   zap trash: [
     "~/Library/Application Support/MSnip",
     "~/Library/Caches/com.yasol.ysnip",

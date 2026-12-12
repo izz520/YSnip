@@ -150,7 +150,7 @@ extension TranslationSettingsWindow {
         ) { [weak self] on in self?.onAppConfigMutated? { $0.terminalPasteAdaptEnabled = on } }
         let kcTip = CredentialVault.hasStableCodeSignature()
             ? L("将翻译与公式 API 密钥存入 macOS 登录钥匙串，本地 JSON 自动脱敏留空")
-            : L("将密钥转存至系统钥匙串（提示：建议先运行 scripts/setup-cert.sh 配置固定证书以免升级弹窗）")
+            : L("将密钥存入系统钥匙串。更新应用后，macOS 可能再次询问是否允许访问。")
         keychainSwitch = addSwitchRow(L("钥匙串加密存储 API 密钥"), row: 3, tip: kcTip, in: fmtCard) { [weak self] on in self?.changeCredentialStorage(to: on) }
 
         let bottomY = appendRecordingAndBackupCards(in: content, startY: fmtCard.frame.maxY + sectionGap, cardX: cardX, cardW: cardW)

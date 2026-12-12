@@ -271,7 +271,7 @@ brew install --cask izz520/ysnip/ysnip
 - `YSnip-v*-macOS-arm64.zip`：Apple 芯片（M1 及以上，解压约 3 MB）
 - `YSnip-v*-macOS-x86_64.zip`：Intel 芯片（解压约 4–5 MB）
 
-解压拖入「应用程序」即可。安装包暂未经过 Apple 公证，浏览器下载后首次打开若提示「已损坏」或「无法验证开发者」，在终端执行一次 `xattr -cr /Applications/YSnip.app` 即可；后续发现新版本时，在菜单栏或设置窗左上角点击更新即可在应用内自动下载校验、覆盖并重启，无需再手动下载或再次执行命令行。
+解压后将 `YSnip.app` 拖入「应用程序」。安装包使用临时签名，未经 Apple 公证。请核对下载来源和 SHA-256，并按系统提示确认是否打开。后续可从菜单栏或设置窗口检查更新，应用会先校验安装包和签名。
 
 > [!IMPORTANT]
 > YSnip 的应用标识为 `com.yasol.ysnip`。从 `top.xy.msnip` 升级时，请先退出旧版，手动安装一次新版。两者共用配置目录，请勿同时运行。按系统提示重新授权，如有开机自启，请关闭旧登录项并在 YSnip 中重新开启。
@@ -289,7 +289,7 @@ cd YSnip
 bash scripts/install.sh --rebuild
 ```
 
-经常重新编译可先运行一次 `bash scripts/setup-cert.sh` 生成本机固定签名证书，后续升级无需重复授予系统权限。
+编译和安装无需开发者证书。重新构建后，系统可能要求重新授权。
 
 </details>
 
@@ -324,14 +324,14 @@ YSnip 常驻菜单栏、不占程序坞，零第三方依赖，待机 CPU 为 0%
 <details>
 <summary><strong>首次打开提示「已损坏，无法打开」或「无法验证开发者」？</strong></summary>
 
-安装包目前还没有经过 Apple 公证，macOS 会给从浏览器下载的文件加上隔离标记。在终端执行一次 `xattr -cr /Applications/YSnip.app` 就能正常打开。用 Homebrew 安装或从源码编译不会遇到这个提示。
+请先确认安装包来自本仓库的正式发布页，并核对 SHA-256。如果文件损坏或校验不一致，请重新下载。若提示无法验证开发者，请参阅 [Apple 的打开应用说明](https://support.apple.com/zh-cn/102445)。本地安装脚本和 Homebrew 均不自动清除隔离标记。
 
 </details>
 
 <details>
 <summary><strong>升级后需要重新授予「屏幕录制」和「辅助功能」权限吗？</strong></summary>
 
-日常使用和重启电脑都不会丢失权限。如果你经常从源码重新编译，先运行一次 `bash scripts/setup-cert.sh` 生成本机固定证书，之后每次 `bash scripts/install.sh --rebuild` 升级都不用重新授权。
+临时签名会随应用内容变化。更新或重新编译后，macOS 可能要求你重新授予屏幕录制、辅助功能或钥匙串访问权限。
 
 </details>
 
@@ -414,7 +414,7 @@ Sources/
 ├── MSnipCore/      # 几何与吸附探测、标注模型、图像渲染、长图拼接、GIF / MP4 编码、OCR 与翻译配置
 ├── MSnip/          # 菜单栏、截图界面、贴图、暂存架、拼图、录屏、OCR / 翻译窗口与设置
 └── MSnipTests/     # 不依赖外部框架的单元测试
-scripts/            # bundle.sh / generate-icon.swift / install.sh / notarize.sh / setup-cert.sh / update-cask.sh
+scripts/            # bundle.sh / generate-icon.swift / install.sh / update-cask.sh
 ```
 
 #### 体积与性能实测

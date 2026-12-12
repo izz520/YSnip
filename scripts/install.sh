@@ -14,7 +14,7 @@ LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchS
 
 if [ "${1:-}" = "--rebuild" ] || [ "$(plutil -extract CFBundleIdentifier raw "$SRC_APP/Contents/Info.plist" 2>/dev/null || true)" != "$BUNDLE_ID" ]; then
     echo "==> 构建最新本机 Release 应用包..."
-    bash "$ROOT_DIR/scripts/bundle.sh" --local-cert
+    bash "$ROOT_DIR/scripts/bundle.sh"
 fi
 
 OLD_APP="$DEST_APP"
@@ -45,7 +45,6 @@ fi
 echo "==> 安装至 ${DEST_APP} 并清理构建目录重复副本..."
 rm -rf "$DEST_APP"
 ditto "$SRC_APP" "$DEST_APP"
-xattr -cr "$DEST_APP" 2>/dev/null || true
 
 # 移除 dist/YSnip.app 防止 LaunchServices / 系统设置将权限绑定到编译临时目录
 "$LSREGISTER" -u "$SRC_APP" 2>/dev/null || true
@@ -58,5 +57,5 @@ open "$DEST_APP"
 
 echo "✅ 已安装并启动：${DEST_APP}"
 if [ "$IS_ADHOC" -gt 0 ]; then
-    echo "💡 提示：日常使用或重启电脑不会掉权限；若后续你经常重新编译源码，可运行一次 'bash scripts/setup-cert.sh' 生成本机固定证书，此后重编升级也永久免重授权限。"
+    echo "临时签名版本更新后，macOS 可能要求重新授予屏幕录制和辅助功能权限。"
 fi

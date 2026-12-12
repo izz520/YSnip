@@ -271,7 +271,7 @@ Download from [Releases](https://github.com/izz520/YSnip/releases) (check Apple 
 - `YSnip-v*-macOS-arm64.zip`: Apple silicon (M1 and later, ~3 MB unpacked)
 - `YSnip-v*-macOS-x86_64.zip`: Intel Macs (~4–5 MB unpacked)
 
-Unzip and drag into Applications. Because the app is not notarized by Apple yet, if macOS says it is damaged or from an unidentified developer on first launch, run `xattr -cr /Applications/YSnip.app` once. Future updates can be installed directly in-app with one click from the menu bar or Settings (with SHA-256 and signature verification), without re-downloading in a browser or running `xattr` again.
+Unzip the archive and drag `YSnip.app` into Applications. The app uses an ad hoc signature and is not notarized by Apple. Verify the download source and SHA-256 digest before following the macOS prompts. Later updates from the menu bar or Settings check the package and its signature.
 
 > [!IMPORTANT]
 > YSnip uses the bundle ID `com.yasol.ysnip`. If upgrading from `top.xy.msnip`, quit the old app and install this version manually once. Both use the same settings folder. Run only one copy. Grant permissions again if prompted and switch any previous login item to YSnip.
@@ -289,7 +289,7 @@ cd YSnip
 bash scripts/install.sh --rebuild
 ```
 
-If you rebuild often, run `bash scripts/setup-cert.sh` once to create a persistent local signing certificate so updates keep your Screen Recording and Accessibility permissions.
+Building and installing requires no developer certificate. macOS may ask for permissions again after a rebuild.
 
 </details>
 
@@ -324,14 +324,14 @@ YSnip lives in the menu bar and stays out of the Dock, with zero third-party dep
 <details>
 <summary><strong>macOS says the app is damaged or from an unidentified developer</strong></summary>
 
-The app is not notarized by Apple yet, so macOS quarantines files downloaded in a browser. Run `xattr -cr /Applications/YSnip.app` once and it opens normally. Homebrew installs and builds from source don't hit this.
+Check that you downloaded the archive from this repository’s Releases page and verify its SHA-256 digest. Download it again if it is damaged or the digest differs. If macOS cannot verify the developer, see [Apple’s guide](https://support.apple.com/en-us/102445). The install script and Homebrew Cask leave quarantine handling to you.
 
 </details>
 
 <details>
 <summary><strong>Do I need to grant Screen Recording and Accessibility again after updating?</strong></summary>
 
-Everyday use and restarts keep your permissions. If you rebuild from source often, run `bash scripts/setup-cert.sh` once to create a persistent local certificate; after that, `bash scripts/install.sh --rebuild` updates never need re-granting.
+An ad hoc signature changes when the app changes. After an update or rebuild, macOS may ask again for Screen Recording, Accessibility or keychain access.
 
 </details>
 
@@ -414,7 +414,7 @@ Sources/
 ├── MSnipCore/      # geometry and snapping, annotation models, rendering, scroll stitching, GIF / MP4 encoding, OCR and translation config
 ├── MSnip/          # menu bar, capture overlay, pins, Shelf, collage, recording, OCR / translation windows and settings
 └── MSnipTests/     # unit tests with no external framework
-scripts/            # bundle.sh / generate-icon.swift / install.sh / notarize.sh / setup-cert.sh / update-cask.sh
+scripts/            # bundle.sh / generate-icon.swift / install.sh / update-cask.sh
 ```
 
 #### Size and performance
